@@ -2,7 +2,7 @@
    Viesigners tools API — shared settings for the internal HTML tools (/tools/).
    Cloudflare Worker + KV. Runs on https://viesigners.com/tools-api/*
 
-   GET  /tools-api/settings/<tool>   → { settings, updatedAt } (or { settings: null })   public read
+   GET  /tools-api/settings/<tool>   → { settings, updatedAt } (or { settings: null })   needs the password
    PUT  /tools-api/settings/<tool>   body { settings }                                    needs the edit password
    GET  /tools-api/check             → 204 if the password is right                      needs the edit password
 
@@ -60,6 +60,7 @@ export default {
     const key = `settings:${m[1]}`;
 
     if (request.method === 'GET') {
+      if (!(await authorized(request, env))) return json(request, { error: 'Mot de passe invalide' }, 401); // the tool is password-gated: reads too
       const stored = await env.TOOLS_KV.get(key, 'json');
       return json(request, stored || { settings: null, updatedAt: null });
     }
