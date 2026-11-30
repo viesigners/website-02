@@ -159,7 +159,7 @@
       },
       {
        "h": "Navigation that intimidated",
-       "p": "The main menu held almost every feature, actions included. New users didn’t know where to go.",
+       "p": "The main menu held almost every feature, actions included. New users didn’t know where to go, and the learning curve was daunting.",
        "icon": "menu"
       },
       {
@@ -209,7 +209,7 @@
    "type": "cd-cards",
    "theme": "light",
    "label": "The plan",
-   "h2": "Four pillars *to change leagues*",
+   "h2": "Four pillars *to become a world-class platform*",
    "groups": [
     {
      "h": "",
@@ -218,22 +218,22 @@
       {
        "h": "Data visualization system",
        "to": "dashboards",
-       "p": "Create a reusable dashboard template for every channel."
+       "p": "Create a reusable dashboard template for every channel, especially new ones, which start with ~80% of the work already done."
       },
       {
        "h": "Information architecture overhaul",
        "to": "navigation",
-       "p": "Pick up a redesign started by others and carry it through to retiring the old menu."
+       "p": "Pick up thinking started by others and carry it through to retiring the old menu."
       },
       {
        "h": "Core functionality redesign",
        "to": "import",
-       "p": "Replace a generic import tool with a step-by-step flow that explains the platform as you use it."
+       "p": "Replace a generic import tool with a step-by-step flow that guides you and teaches the platform as you use it."
       },
       {
        "h": "Design system & tooling leadership",
        "to": "design-system",
-       "p": "Bring in Figma, structure the design system and bring it closer to the developers’ Storybook."
+       "p": "Bring in Figma, structure the design system and evolve it in step with the developers’ Storybook."
       }
      ]
     }
@@ -241,40 +241,39 @@
   },
   {
    "type": "cd-decisions",
-   "label": "Key decisions",
-   "h2": "What I decided, *and why*",
+   "label": "The pillars",
+   "h2": "Four pillars, *in short*",
    "items": [
     {
      "id": "dashboards",
      "tag": "Pillar 1 · Data visualization system",
      "h": "One dashboard template for every channel",
-     "p": "Rather than starting over from the last dashboard shipped, I created *a reusable template*. It sets the logic shared by every channel: header, tabs, campaign summary, chart types and components. Developers could then build a new channel’s dashboard with confidence. Designers only handled what differs from one channel to another, about 20% of the interface. *Fewer back-and-forths, fewer open questions, and more velocity for the team.*",
-     "notes": [
+     "parts": [
       {
-       "k": "Alternatives",
-       "list": [
-        "A custom dashboard for each channel.",
-        {
-         "t": "One template for every channel.",
-         "pill": "My recommendation"
-        }
+       "h": "The problems",
+       "p": [
+        "Each new dashboard started from the latest one, and everything had to be reassessed: structure, charts, content. There was no system to standardize or speed up the work."
        ]
       },
       {
-       "k": "Why",
-       "v": "I analyzed the platform’s dashboards and those of the biggest players to draw out the shared patterns."
+       "h": "The solution",
+       "p": [
+        "*A reusable template* that sets the logic shared by every channel: header, tabs, summary, charts and components. Designers only handle what differs from one channel to the next."
+       ]
       },
       {
-       "k": "Trade-off",
-       "v": "The template had to keep some flexibility to adapt to each channel’s specifics, such as the two click tables of an RCS carousel."
+       "h": "The results",
+       "p": [
+        "~80% of a new dashboard comes from the template, which matters most for new channels. *Fewer back-and-forths, fewer questions, more velocity for the team.*"
+       ]
       }
      ],
      "shots": [
       {
-       "label": "Overview: shared template, ~80% · channel-specific, ~20% (in pink). On the left, the new use-case navigation.",
-       "alt": "Overview of an RCS campaign’s statistics. The channel-specific areas are outlined in pink: the carousel message preview, the message type, and the fallback SMS card and column. Everything else comes from the shared template.",
-       "img": "work/market-overview-en.webp",
-       "full": "work/market-overview-en.webp"
+       "label": "Overview of an RCS campaign. Only the carousel preview, the message type and the fallback SMS data are channel-specific; everything else comes from the shared template. On the left, the new use-case navigation.",
+       "alt": "Overview of an RCS campaign’s statistics: campaign header with the carousel preview, return on investment, performance cards including fallback SMS, and a results table by segment.",
+       "img": "work/market-hero.webp",
+       "full": "work/market-hero.webp"
       },
       {
        "label": "Overview by volume",
@@ -297,25 +296,24 @@
      "id": "navigation",
      "tag": "Pillar 2 · Information architecture overhaul",
      "h": "Organize the menu by use case: think like a marketer, not a developer",
-     "p": "The menu now only holds *sections by use case*: Audience, Communications, Automation and Acquisitions. Actions (add, import, search) move into the page headers. This is the menu you see on the left in the dashboard mockups; I redid its visual for this case study.",
-     "notes": [
+     "parts": [
       {
-       "k": "Alternatives",
-       "list": [
-        "A menu modeled on how the system works.",
-        {
-         "t": "A menu modeled on what marketers need.",
-         "pill": "My recommendation"
-        }
+       "h": "The problems",
+       "p": [
+        "The main menu held almost every feature, actions included. New users didn’t know where to go, and the learning curve was daunting."
        ]
       },
       {
-       "k": "Why",
-       "v": "The best in the industry keep navigation light. I validated the architecture in Miro with every team, then through task-based tests with more than 25 users."
+       "h": "The solution",
+       "p": [
+        "*A menu organized by use case* (Audience, Communications, Automation, Acquisitions), with actions moved to page headers. Validated with every team and through task tests with 25+ users, then launched alongside the old menu for several months."
+       ]
       },
       {
-       "k": "Trade-off",
-       "v": "We had to prioritize which pages to modernize and accept interim links to legacy pages."
+       "h": "The results",
+       "p": [
+        "When the old menu was retired, *support received practically no requests*."
+       ]
       }
      ],
      "shots": [
@@ -328,85 +326,35 @@
      ]
     },
     {
-     "id": "navigation-launch",
-     "tag": "Pillar 2 · Information architecture overhaul",
-     "h": "Launch alongside the old version to reduce risk",
-     "p": "For several months, *customers could switch between both menus*, with in-app announcements and support from the CSMs.",
-     "notes": [
-      {
-       "k": "Alternatives",
-       "list": [
-        "Replace the old menu all at once.",
-        {
-         "t": "Replace the old menu gradually, with both side by side.",
-         "pill": "My recommendation"
-        }
-       ]
-      },
-      {
-       "k": "Why",
-       "v": "Customers were expert and demanding. More than 25 interviews, run with marketing, shaped the message of the banners and modals."
-      },
-      {
-       "k": "Trade-off",
-       "v": "Two menus to maintain for months. In return, when the old menu was retired, support received practically no requests."
-      }
-     ]
-    },
-    {
      "id": "import",
      "tag": "Pillar 3 · Core functionality redesign",
      "h": "Replace a generic import with an optimized flow that teaches the platform",
-     "summary": "The import feature, one of the most used, relied on a generic interface that confused newcomers and clogged support. Backed by my market research, I replaced it with a guided, step-by-step wizard that adapts to what you import and teaches the platform. The result: *power users prefer it* and, according to the CSMs, *onboarding new customers is much easier*.",
      "parts": [
       {
-       "h": "Problem",
+       "h": "The problems",
        "p": [
-        "The import feature was confusing:",
-        {
-         "list": [
-          "A generic interface had to cover every type of import.",
-          "Options were misunderstood or hidden in an “advanced” mode.",
-          "Errors went unexplained."
-         ]
-        },
-        "New users got lost, and requests to support and the CSMs piled up."
+        "Whatever you imported, you landed on the same screen, with options that didn’t always apply and others hidden in an “advanced” mode. New users didn’t know what to pick and, without clear errors, had to go through support to get unstuck."
        ]
       },
       {
-       "h": "Solution",
+       "h": "The solution",
        "p": [
-        "Backed by my *market research*, I designed a wizard with guided steps that transformed the experience:"
-       ],
-       "cards": [
-        {
-         "icon": "entry",
-         "t": "I placed different entry points across the platform, depending on what you wanted to import, and the wizard adapted the options offered or the starting step to the user’s intent."
-        },
-        {
-         "icon": "cards",
-         "t": "The options, shown as cards, teach new users what the platform can do at each step."
-        },
-        {
-         "icon": "sliders",
-         "t": "Settings once hidden in an “advanced” mode were simplified so everyone could use them."
-        },
-        {
-         "icon": "parallel",
-         "t": "For regular users, the new import was rolled out alongside the old one, in iterations, to give them time to get familiar with it. It meant maintaining two interfaces, but it was the best way to deliver quality while keeping long-time customers happy."
-        }
+        "*A step-by-step wizard* that adapts to what you import and teaches the platform at each step, rolled out alongside the old import, iteration by iteration."
        ]
       },
       {
-       "h": "Results",
+       "h": "The results",
        "p": [
-        "Usability tests with journey mapping guided the iterations. A Clarity funnel, in-app surveys and close work with support, professional services and the CSMs helped improve the interface until the old version was retired.",
-        "One example of continuous optimization: the Clarity funnel showed many drop-offs after the first step. My hypothesis: people were landing in the wrong place for lack of information. After a look at the competition, a small fix (a few information links) was enough to get more people to the next step.",
-        "Within weeks, notably thanks to added debugging information and other well-liked features brought in in a simpler form, we *reduced import-related support requests* and *raised the import completion rate* with each iteration shipped.",
-        "Power users prefer the new import (internal message, August 2024) and, according to the CSMs, onboarding new customers is much easier."
+        "*Power users prefer the new import* (internal message, August 2024), and CSMs say onboarding new clients is much easier."
        ]
       }
      ],
+     "quote": {
+      "text": "Good job, I really like the interface. You can congratulate the dev team who worked on it too. I was discussing it with [a colleague], and he also finds it much easier to use.",
+      "note": "Translated from French.",
+      "name": "Director of Professional Services",
+      "role": "Market Inc., about the new import"
+     },
      "shots": [
       {
        "label": "1. Import type",
@@ -451,38 +399,33 @@
     {
      "id": "design-system",
      "tag": "Pillar 4 · Design system & tooling leadership",
-     "h": "Bring Figma and Storybook closer so design and code speak the same language",
-     "p": "I led *the move from Adobe XD to Figma*, then structured the design system with the team. I also worked to bring it closer to the developers’ Storybook, with procedures to update and document it on both sides.",
-     "notes": [
+     "h": "Evolve Figma and Storybook together so design and code speak the same language",
+     "parts": [
       {
-       "k": "Alternatives",
-       "list": [
-        "Stay on Adobe XD, rebuilding components as needed.",
-        {
-         "t": "Move to Figma, with a design system kept up to date in both Figma and Storybook.",
-         "pill": "My recommendation"
-        }
+       "h": "The problems",
+       "p": [
+        "Without a design system tied to the code, developers recreated components that were hard to maintain. Design was still done in Adobe XD."
        ]
       },
       {
-       "k": "Why",
-       "v": "Ship faster, without reinvented components. I convinced leadership, justified the costs and managed licences."
+       "h": "The solution",
+       "p": [
+        "*The move from Adobe XD to Figma*, a design system structured with the team, and a cleaned-up Storybook (component documentation, standard spacing and size tokens), so both evolve in step."
+       ]
       },
       {
-       "k": "Trade-off",
-       "v": "A migration run alongside ongoing projects."
+       "h": "The results",
+       "p": [
+        "*Fewer back-and-forths in the handoff to developers*, and smooth adoption on their side: they voiced their appreciation several times."
+       ]
       }
      ],
-     "lead": {
-      "img": "work/market-ds-perspective.webp",
-      "alt": "Market Inc.’s design system in perspective: foundations (colors, typography), components (buttons, tags, tabs) and data display patterns"
-     },
      "shots": [
       {
-       "label": "Close-up: Patterns · Data display",
-       "alt": "The design system’s Patterns · Data display page: stat cards, charts, cards and tables",
-       "img": "work/market-ds-data-display.webp",
-       "full": "work/market-ds-data-display.webp"
+       "label": "The design system: foundations, components and data display patterns",
+       "alt": "Market Inc.’s design system in perspective: foundations (colors, typography), components (buttons, tags, tabs) and data display patterns",
+       "img": "work/market-ds-perspective.webp",
+       "full": "work/market-ds-perspective.webp"
       }
      ]
     }
@@ -516,9 +459,9 @@
     }
    ],
    "quote": {
-    "text": "Good job, I really like the interface. You can congratulate the dev team who worked on it too. I was discussing it with [a colleague], and he also finds it much easier to use.",
+    "text": "Onboarding new clients is really easier with the new import. It’s something we show in the first meetings, and it used to take several meetings to make our clients autonomous. Now it’s really fast!",
     "note": "Translated from French.",
-    "name": "Director of Professional Services",
+    "name": "Customer Success Manager (CSM)",
     "role": "Market Inc., about the new import"
    },
    "foot": "Qualitative results, reported by the internal teams."

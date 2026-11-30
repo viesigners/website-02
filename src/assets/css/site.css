@@ -1414,7 +1414,7 @@ html { scroll-padding-top: 7rem; }
 /* a decision told as a short story: Problem / Solution / Results */
 .cd-parts { display: grid; gap: 1.4rem; }
 .cd-part > p { max-width: var(--measure); }
-.cd-part h4 { margin: 0 0 .45rem; font-family: var(--f-mono); font-size: .76rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--pink); }
+.cd-part h4 { margin: 0 0 .3rem; font-family: var(--f-mono); font-size: .7rem; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
 .cd-decisions .cd-part p + p { margin-top: .7rem; }
 /* the things I did, as a row of translucent cards */
 .cd-pcards { display: grid; gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
@@ -1574,3 +1574,4 @@ html { scroll-padding-top: 7rem; }
 .cd-shots--rail:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: var(--r-lg); }
 .cd-lead { margin: .4rem 0 1.4rem; }
 .cd-lead img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+.tcard.cd-quote--inline { margin: 1.5rem 0 0; max-width: var(--measure); }
