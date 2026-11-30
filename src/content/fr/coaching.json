@@ -15,7 +15,7 @@
    "tagH1": true,
    "tag": "Conseil d'affaires web",
    "h1": "Accélérez le lancement de *nouveaux services*",
-   "lead": "Nous avons bâti de zéro des tunnels générant jusqu'à 15 000 $/mois en récurrence, aidé nos clients, comme Sébastien et Julie, à signer 12 000 $ en 6 semaines sur une nouvelle offre de consultation ou obtenir 3 premiers clients Premium en 14 jours pour une offre d'accompagnement.",
+   "lead": "Nos tunnels bâtis de zéro génèrent jusqu'à 15 000 $/mois en récurrence. Grâce à notre accompagnement, Tomy a signé pour 75 000 $ en 13 sem., Sébastien pour 12 000 $ en 6 sem. et Julie a obtenu ses 3 premiers clients Premium en 14 jours.",
    "guarantee": "Résultats garantis!",
    "ctas": [
     {
@@ -35,7 +35,7 @@
     },
     {
      "b": "Preuve :",
-     "t": "jusqu'à 15 000 $/mois en récurrence; 12 000 $ signés en 6 semaines; 3 clients Premium en 14 jours."
+     "t": "jusqu'à 15 000 $/mois en récurrence; 75 000 $ signés en 13 semaines; 12 000 $ signés en 6 semaines; 3 clients Premium en 14 jours."
     },
     {
      "b": "Approche :",
@@ -56,29 +56,41 @@
    "type": "deliverables",
    "id": "inclus",
    "h2": "Ce que nous *bâtissons* avec vous",
-   "lead": "Les piliers qui mènent du concept à la première vente.",
+   "lead": "Les piliers qui mènent du concept à des clients qui reviennent.",
    "items": [
     {
-     "h": "Design d'offres et modèles d'affaires",
-     "p": "Une offre difficile à refuser et profitable : promesse, contenu, format, prix et modèle d'affaires qui se tiennent ensemble."
+     "h": "Offre irrésistible et modèle d'affaires",
+     "p": "Nous clarifions votre niche, fixons votre prix et formulons votre pitch. Nous vous guidons dans la définition de votre programme ou service et la conception d'une échelle de valeur (ex. formation, groupe, 1-à-1) qui augmente vos revenus sans multiplier vos heures."
     },
     {
-     "h": "Stratégie de lancement et validation de marché",
-     "p": "Nous testons l'intérêt réel avant d'investir des mois de travail, puis nous planifions un lancement qui accélère votre succès."
+     "h": "Validation de marché et stratégie de lancement",
+     "p": "Nous testons l'intérêt réel avant d'investir des mois de travail dans le vide, puis planifions un lancement qui évite les pièges classiques."
     },
     {
-     "h": "Création de tunnels de vente en ligne",
-     "p": "Page d'atterrissage, formulaire, confirmation et suivi : un parcours simple et authentique, de l'intérêt à la décision."
+     "h": "Tunnels à clients et aimants à clients",
+     "p": "Page d'atterrissage, aimant à clients, suivis automatisés : le parcours le plus simple, de l'intérêt à la décision."
     },
     {
-     "h": "Plan d'action validé",
-     "p": "Des priorités claires, dans le bon ordre, pour savoir quoi faire cette semaine plutôt que d'essayer de tout faire."
+     "h": "Visibilité et prospection authentiques",
+     "p": "Un message marketing signature, des contenus avec des accroches et des histoires qui vendent, et une prospection qui ne se sent jamais intrusive."
+    },
+    {
+     "h": "Vente sans pression",
+     "p": "Quoi dire en appel de qualification et comment inspirer l'achat par coaching décisionnel, pour que vos clients décident en confiance."
+    },
+    {
+     "h": "Fidélisation et témoignages",
+     "p": "Des stratégies de réengagement et des témoignages vidéo qui transforment vos clients satisfaits en source de nouveaux clients."
+    },
+    {
+     "h": "Plan d'action et accompagnement continu",
+     "p": "Des priorités claires chaque semaine, des appels de questions-réponses (Q&A) en groupe, une communauté pour échanger entre entrepreneurs, et tous vos outils, gabarits et formations au même endroit."
     }
    ]
   },
   {
    "type": "process",
-   "h2": "Du concept à la *première vente*",
+   "h2": "Du concept aux *premières ventes*",
    "lead": "Un processus clair, avec un livrable à la fin de chaque étape.",
    "steps": [
     {
@@ -118,6 +130,10 @@
     {
      "n": "3 clients",
      "t": "Premium obtenus en 14 jours pour une offre d'accompagnement"
+    },
+    {
+     "n": "75 000 $",
+     "t": "signés en 13 semaines avec une offre optimisée de consultation B2B"
     }
    ]
   },

@@ -555,7 +555,8 @@ em.acc, .acc {
 .proof__item { border-top: 1px solid var(--line-2); padding-top: 1.4rem; }
 .proof__item b { display: block; font-family: var(--f-display); font-weight: 300; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 1.12; letter-spacing: -0.04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .proof__item span { display: block; margin-top: .7rem; color: var(--text-2); max-width: 30ch; line-height: 1.4; }
-@media (min-width: 760px) { .proof { grid-template-columns: repeat(3, minmax(0, 1fr)); } .proof--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .proof { grid-template-columns: repeat(3, minmax(0, 1fr)); } .proof--2, .proof--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .proof--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .proof--4 .proof__item b { font-size: clamp(2.6rem, 1rem + 3.4vw, 4.4rem); } } /* 4 results in one row: smaller numbers so "75 000 $" fits */
 
 /* ---------- case study ---------- */
 .cs__client { margin-top: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); color: var(--text-2); font-family: var(--f-mono); font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; }

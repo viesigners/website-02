@@ -143,7 +143,7 @@ function fmt(s, lang) {
   h = h.replace(/\[([^\]]+)\]\((mailto:[^)]+)\)/g, '<a href="$2">$1</a>');
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   h = h.replace(/\*([^*]+)\*/g, '<em class="acc">$1</em>');
-  if (lang === 'fr') h = h.replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ');
+  if (lang === 'fr') h = h.replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (?=\d{3}\b)/g, '$1 ').replace(/(\d) \$/g, '$1 $'); // keep "12 000 $" on one line
   return moneyTok(h, lang);
 }
 const plain = (s = '') => String(s).replace(/\{\$(\d+)(:h)?\}/g, (_, n) => `US$${Number(n).toLocaleString('en-US')}`).replace(/\{year\}/g, YEAR).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1');
@@ -439,7 +439,7 @@ R.compare = (s, c) => {
 
 R.proof = (s, c) => `<section class="section section--tight"><div class="wrap">
   ${s.h2 ? secHead(s, c, 'proof') : ''}
-  <div class="proof ${s.items.length === 2 ? 'proof--2' : ''}">${s.items.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmt(i.t, c.lang)}</span></div>`).join('')}</div>
+  <div class="proof ${s.items.length === 2 ? 'proof--2' : s.items.length === 4 ? 'proof--4' : ''}">${s.items.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmt(i.t, c.lang)}</span></div>`).join('')}</div>
 </div></section>`;
 
 R.casestudy = (s, c) => `<section class="section"><div class="wrap">
@@ -1194,7 +1194,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}li a{display:block;p
 /* ----------------------------- driver ------------------------------------- */
 const TR = {};
 function build() {
-  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 }); // Windows can briefly lock files in dist/ (ENOTEMPTY/EBUSY): retry instead of crashing the dev server
   mkdir(DIST);
   copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
   const fontsCss = fs.readFileSync(path.join(SRC, 'assets/css/fonts.css'), 'utf8');
