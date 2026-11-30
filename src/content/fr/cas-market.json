@@ -130,11 +130,11 @@
    "impact": [
     {
      "n": "~80 %",
-     "t": "la part d’un nouveau tableau de bord réalisée par les devs à partir du modèle."
+     "t": "du tableau de bord réutilisable pour chaque nouveau canal ajouté, ce qui accélère drastiquement sa livraison."
     },
     {
      "n": "4+",
-     "t": "grands projets menés de la recherche jusqu’au lancement, dont les quatre piliers présentés ici."
+     "t": "grands projets menés de la recherche jusqu’au lancement, touchant l’architecture de l’information, des fonctionnalités centrales, les tableaux de bord et le design system."
     },
     {
      "n": "25+",
