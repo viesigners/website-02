@@ -126,13 +126,15 @@
       const opt = need && need.selectedOptions[0];
       const short = !!opt && (!need.value || opt.dataset.key === 'hi');
       form.classList.toggle('is-short', short);
-      form.querySelectorAll('[data-project]').forEach(w => {
-        w.hidden = short;
+      const free = !!opt && opt.dataset.key === 'diagnostic'; // free diagnostic: no budget to ask
+      form.querySelectorAll('[data-project], [data-budget]').forEach(w => {
+        const off = short || (free && w.hasAttribute('data-budget'));
+        w.hidden = off;
         w.querySelectorAll('input, select, textarea').forEach(i => {
           if (i.dataset.req === undefined) i.dataset.req = i.required ? '1' : '0';
-          i.required = !short && i.dataset.req === '1';
-          i.disabled = short;
-          if (short) { i.removeAttribute('aria-invalid'); const err = i.closest('.field')?.querySelector('.err'); if (err) err.textContent = ''; }
+          i.required = !off && i.dataset.req === '1';
+          i.disabled = off;
+          if (off) { i.removeAttribute('aria-invalid'); const err = i.closest('.field')?.querySelector('.err'); if (err) err.textContent = ''; }
         });
       });
     };
@@ -172,25 +174,30 @@
     form.querySelectorAll('[required]').forEach(f => f.addEventListener('blur', () => { f.setAttribute('aria-invalid', String(!f.checkValidity())); }));
   }
 
-  /* cookie consent: Microsoft Clarity loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
+  /* cookie consent: Google Tag Manager (which runs Google Analytics) loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
   const ck = d.querySelector('.cookie');
   if (ck) {
-    const KEY = 'vz-consent', id = ck.dataset.clarity;
+    const KEY = 'vz-consent', id = ck.dataset.gtm;
     const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
     const save = v => { try { localStorage.setItem(KEY, v); } catch (_) {} };
     let loaded = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
     // add further trackers (e.g. a Meta pixel) as extra functions in this list: they all run only after consent
     const trackers = [
       () => {
         if (!id) return;
-      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, d, 'clarity', 'script', id);
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const t = d.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        d.head.appendChild(t);
       },
     ];
     const load = () => { if (loaded) return; loaded = true; trackers.forEach(run => run()); };
     const stop = () => {
-      try { if (window.clarity) window.clarity('consent', false); } catch (_) {}
+      try { gtag('consent', 'update', { analytics_storage: 'denied' }); } catch (_) {}
       const host = location.hostname.replace(/^www\./, '');
-      ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'].forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(dm => { d.cookie = n + '=; Max-Age=0; path=/' + dm; }));
+      d.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga(_|$)|^_gid$|^_gat/.test(n)).forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(dm => { d.cookie = n + '=; Max-Age=0; path=/' + dm; }));
     };
     const show = () => { ck.hidden = false; };
     const choose = v => { save(v); ck.hidden = true; v === 'granted' ? load() : stop(); };
@@ -207,7 +214,7 @@
 /* lightbox:start — case study screenshots open in a modal */
 (() => {
   const d = document;
-  const imgs = d.querySelectorAll('.cd-shot img');
+  const imgs = d.querySelectorAll('.cd-shot img, .cd-bento__item img'); // gallery screens and bento screens
   if (!imgs.length || typeof HTMLDialogElement !== 'function') return;
   const isFr = (el) => (el.closest('[lang]')?.getAttribute('lang') || d.documentElement.lang || 'en').startsWith('fr');
   const svg = (p) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -226,7 +233,7 @@
     return c[c.length - 1][0];
   };
   imgs.forEach((img) => {
-    const fig = img.closest('.cd-shot');
+    const fig = img.closest('.cd-shot, .cd-bento__item');
     const fr = isFr(img);
     const b = d.createElement('button');
     b.type = 'button';
@@ -247,7 +254,7 @@
       cap.textContent = fig.querySelector('figcaption')?.textContent || '';
       close.setAttribute('aria-label', fr ? 'Fermer' : 'Close');
       // Long screens scroll in the lightbox instead of shrinking to fit; a phone screen counts as long beyond one 390 × 844 screen
-      const phone = fig.classList.contains('cd-shot--phone');
+      const phone = fig.classList.contains('cd-shot--phone') || fig.classList.contains('cd-bento__item--phone');
       const ratio = +img.dataset.ratio || img.naturalHeight / img.naturalWidth;
       dlg.classList.toggle('lightbox--tall', ratio > (phone ? 2.4 : 1.2));
       dlg.classList.toggle('lightbox--phone', phone);
@@ -290,5 +297,63 @@ document.addEventListener('click', (e) => {
     li.addEventListener('mouseenter', fit);
     li.addEventListener('focusin', fit);
     li.addEventListener('keydown', (e) => { if (e.key === 'Escape') li.classList.add('tip-off'); });
+  });
+
+  /* price calculator: role × hours per week → monthly estimate (the full table stays in the HTML) */
+  d.querySelectorAll('[data-pcalc]').forEach((box) => {
+    const cfg = JSON.parse(box.dataset.pcalc), range = box.querySelector('input[type=range]'), hv = box.querySelector('#pcalc-hv');
+    const fmtN = (n) => (cfg.lang === 'fr' ? `${n.toLocaleString('fr-CA')} ${cfg.currency}` : `${cfg.currency}${n.toLocaleString('en-CA')}`);
+    const out = (k) => box.querySelector(`[data-out="${k}"]`), noDisc = out('disc').textContent;
+    const update = () => {
+      const role = cfg.roles.find((r) => r.id === box.querySelector('input[name="pcalc-role"]:checked').value), h = cfg.hours[+range.value], disc = cfg.discounts[h] || 0;
+      const rate = role.rate * (1 - disc / 100);
+      out('month').textContent = fmtN(Math.round((rate * h * cfg.weeks) / 50) * 50);
+      out('rate').textContent = fmtN(Math.round(rate));
+      out('disc').textContent = disc ? `−${disc}%` : noDisc;
+      hv.textContent = h; range.setAttribute('aria-valuetext', `${h} h`);
+      range.style.setProperty('--fill', `${(range.value / range.max) * 100}%`); // pink part of the track, up to the thumb
+    };
+    box.addEventListener('input', update); box.addEventListener('change', update);
+  });
+
+  /* currency selector: the HTML shows US dollars; CAD and EUR come from the rates in config.json,
+     rounded down (prices to the hundred, hourly rates to the nearest 5). The choice is remembered on this device. */
+  const curSels = d.querySelectorAll('.cursel');
+  if (curSels.length) {
+    const fx = JSON.parse(curSels[0].dataset.fx), lang = d.documentElement.lang === 'fr' ? 'fr' : 'en';
+    const signs = { USD: ['US$', '$ US'], CAD: ['CA$', '$ CA'], EUR: ['€', '€'] };
+    const show = (n, cur) => (lang === 'fr' ? `${n.toLocaleString('fr-CA')} ${signs[cur][1]}` : `${signs[cur][0]}${n.toLocaleString('en-CA')}`);
+    const convert = (usd, cur, hourly) => (cur === 'USD' ? usd : hourly ? Math.floor((usd * fx[cur]) / 5) * 5 : Math.floor((usd * fx[cur]) / 100) * 100);
+    const apply = (cur) => {
+      d.querySelectorAll('.money').forEach((m) => { m.textContent = show(convert(+m.dataset.usd, cur, m.hasAttribute('data-h')), cur); });
+      curSels.forEach((s) => s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cur === cur)));
+      d.documentElement.dataset.cur = cur; // shows the "converted prices" notes when the currency isn't USD
+      try { localStorage.setItem('vz-currency', cur); } catch (e) { /* private mode: the choice just isn't remembered */ }
+    };
+    curSels.forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('button[data-cur]'); if (b) apply(b.dataset.cur); }));
+    let saved = null;
+    try { saved = localStorage.getItem('vz-currency'); } catch (e) { /* ignore */ }
+    if (saved && saved !== 'USD' && fx[saved]) apply(saved);
+  }
+
+  /* pricing tabs: show one panel at a time, follow #anchors, arrow keys move between tabs */
+  d.querySelectorAll('[data-ptabs]').forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+    box.classList.add('is-tabbed');
+    const show = (id, focus) => {
+      const i = Math.max(0, panels.findIndex((p) => p.id === id));
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', (e) => { e.preventDefault(); show(panels[i].id); history.replaceState(history.state, '', '#' + panels[i].id); });
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); const j = (i + n + tabs.length) % tabs.length; show(panels[j].id, true); history.replaceState(history.state, '', '#' + panels[j].id); }
+      });
+    });
+    show(decodeURIComponent(location.hash.slice(1)));
+    addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1))));
   });
 })();

@@ -29,7 +29,7 @@
           "to": "@sites-web",
           "cta": "See the service",
           "title": "Website creation",
-          "desc": "Root your reputation and take the place you deserve in your market. 600+ projects delivered, recognized by Awwwards."
+          "desc": "Root your reputation and take the place you deserve in your market. 600+ projects completed by our founders."
         },
         {
           "area": "land",
@@ -45,7 +45,7 @@
           "to": "@design-produit",
           "cta": "See the service",
           "title": "Product design",
-          "desc": "For SaaS and app teams: more users who activate, convert and stay. +31% MRR and -24% churn in 90 days for a B2B AI SaaS."
+          "desc": "For SaaS and app teams: more users who activate, convert and stay. +30% conversions and −24% churn for a B2B AI SaaS."
         },
         {
           "area": "prod",
@@ -86,6 +86,22 @@
           "cta": "See the service",
           "title": "Copywriting",
           "desc": "Persuasive, SEO-aware copy for your website, landing pages and product: clear messages that turn visitors into customers."
+        },
+        {
+          "area": "frac",
+          "size": "md",
+          "to": "@fractional",
+          "cta": "See the service",
+          "title": "Fractional product design",
+          "desc": "A senior product designer, lead or head of design in your team, a few hours a week or a month."
+        },
+        {
+          "area": "audit",
+          "size": "md",
+          "to": "@audit",
+          "cta": "See the diagnostic",
+          "title": "Free UX Conversion & Retention Diagnostic",
+          "desc": "20 minutes with a senior expert to find where you lose customers and sales. You leave with your top 3–4 UX priorities, in writing."
         }
       ]
     },
