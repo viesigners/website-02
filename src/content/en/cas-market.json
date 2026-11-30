@@ -258,7 +258,7 @@
       {
        "h": "The solution",
        "p": [
-        "*A reusable template* that sets the logic shared by every channel: header, tabs, summary, charts and components. Designers only handle what differs from one channel to the next."
+        "*A modern, reusable template* that sets the logic shared by every channel: header, tabs, summary, charts and components. Designers only handle what differs from one channel to the next."
        ]
       },
       {
