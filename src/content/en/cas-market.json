@@ -281,14 +281,15 @@
        "img": "work/market-volume.webp",
        "full": "work/market-volume.webp",
        "crop": "16 / 10",
-       "pos": "bottom"
+       "pos": "center bottom"
       },
       {
        "label": "Carousel clicks",
        "alt": "Clicks tab: click details, clicks per carousel card, fallback SMS clicks, by segment and over time",
        "img": "work/market-clicks.webp",
        "full": "work/market-clicks.webp",
-       "crop": "16 / 10"
+       "crop": "16 / 10",
+       "pos": "center 40%"
       }
      ],
      "shotsCls": "cd-shots--feature"

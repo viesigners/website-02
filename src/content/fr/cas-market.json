@@ -281,14 +281,15 @@
        "img": "work/market-volume.webp",
        "full": "work/market-volume.webp",
        "crop": "16 / 10",
-       "pos": "bottom"
+       "pos": "center bottom"
       },
       {
        "label": "Clics d’un carrousel",
        "alt": "Onglet des clics : détail des clics, clics par carte du carrousel, clics du SMS de repli, par segment et dans le temps",
        "img": "work/market-clicks.webp",
        "full": "work/market-clicks.webp",
-       "crop": "16 / 10"
+       "crop": "16 / 10",
+       "pos": "center 40%"
       }
      ],
      "shotsCls": "cd-shots--feature"
