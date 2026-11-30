@@ -159,7 +159,7 @@
       },
       {
        "h": "Une navigation qui intimidait",
-       "p": "Le menu principal contenait presque toutes les fonctionnalités, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur.",
+       "p": "Le menu principal affichait beaucoup de fonctionnalités au premier niveau, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur.",
        "icon": "menu"
       },
       {
@@ -302,13 +302,13 @@
       {
        "h": "Les problèmes",
        "p": [
-        "Le menu principal contenait presque toutes les fonctionnalités, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur."
+        "Le menu principal affichait beaucoup de fonctionnalités au premier niveau, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur."
        ]
       },
       {
        "h": "La solution",
        "p": [
-        "*Un menu par cas d’usage* (Audience, Communications, Automation, Acquisitions), avec les actions déplacées dans l’en-tête des pages. Validé avec toutes les équipes et par des tests de tâches avec plus de 25 utilisateurs, puis lancé en parallèle de l’ancien menu pendant plusieurs mois."
+        "*Un menu par cas d’usage* (par exemple, Contacts → Audience), avec les actions déplacées dans l’en-tête des pages. Validé avec toutes les équipes et par des tests de tâches avec plus de 25 utilisateurs, puis lancé en parallèle de l’ancien menu pendant plusieurs mois."
        ]
       },
       {

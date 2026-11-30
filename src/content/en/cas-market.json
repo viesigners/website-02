@@ -159,7 +159,7 @@
       },
       {
        "h": "Navigation that intimidated",
-       "p": "The main menu held almost every feature, actions included. New users didn’t know where to go, and the learning curve was daunting.",
+       "p": "The main menu showed many features at the top level, actions included. New users didn’t know where to go, and the learning curve was daunting.",
        "icon": "menu"
       },
       {
@@ -302,13 +302,13 @@
       {
        "h": "The problems",
        "p": [
-        "The main menu held almost every feature, actions included. New users didn’t know where to go, and the learning curve was daunting."
+        "The main menu showed many features at the top level, actions included. New users didn’t know where to go, and the learning curve was daunting."
        ]
       },
       {
        "h": "The solution",
        "p": [
-        "*A menu organized by use case* (Audience, Communications, Automation, Acquisitions), with actions moved to page headers. Validated with every team and through task tests with 25+ users, then launched alongside the old menu for several months."
+        "*A menu organized by use case* (for example, Contacts → Audience), with actions moved to page headers. Validated with every team and through task tests with 25+ users, then launched alongside the old menu for several months."
        ]
       },
       {
