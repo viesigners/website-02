@@ -320,7 +320,7 @@
      ],
      "shots": [
       {
-       "label": "Before / after: actions move from the menu to the page headers",
+       "label": "An example of a high-impact navigation change: actions leave the menu for the page headers.",
        "alt": "Before / after sketch. Before: add, import and search are mixed into the menu. After: on the Contacts page, search, import and add sit in the header; on the Data tables page, import sits next to create table. Search also sits in the top bar.",
        "img": "work/market-nav-actions-en.webp",
        "full": "work/market-nav-actions-en.webp"

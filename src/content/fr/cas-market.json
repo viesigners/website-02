@@ -320,7 +320,7 @@
      ],
      "shots": [
       {
-       "label": "Avant / après : les actions passent du menu à l’en-tête des pages",
+       "label": "Un exemple de changement à fort impact sur la navigation : les actions quittent le menu pour l’en-tête des pages.",
        "alt": "Croquis avant / après. Avant : ajouter, importer et rechercher sont mêlés au menu. Après : sur la page Contacts, rechercher, importer et ajouter sont dans l’en-tête ; sur la page Tables de données, importer est à côté de créer une table. La recherche est aussi dans la barre du haut.",
        "img": "work/market-nav-actions-fr.webp",
        "full": "work/market-nav-actions-fr.webp"
