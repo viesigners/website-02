@@ -26,7 +26,7 @@
     {
      "h": "2. Données de journal (Log Data)",
      "p": [
-      "Comme de nombreux opérateurs de sites, nous collectons des données de journal via des outils comme Microsoft Clarity afin de mieux comprendre comment les utilisateurs interagissent avec notre site et d’optimiser leur expérience. Ces données peuvent inclure votre adresse IP, votre type de navigateur, les pages de provenance ou de sortie, et d'autres statistiques."
+      "Comme de nombreux opérateurs de sites, nous collectons des données de journal via des outils comme Google Analytics afin de mieux comprendre comment les utilisateurs interagissent avec notre site et d’optimiser leur expérience. Ces données peuvent inclure votre adresse IP, votre type de navigateur, les pages de provenance ou de sortie, et d'autres statistiques."
      ]
     },
     {

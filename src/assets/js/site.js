@@ -169,25 +169,30 @@
     form.querySelectorAll('[required]').forEach(f => f.addEventListener('blur', () => { f.setAttribute('aria-invalid', String(!f.checkValidity())); }));
   }
 
-  /* cookie consent: Microsoft Clarity loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
+  /* cookie consent: Google Tag Manager (which runs Google Analytics) loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
   const ck = d.querySelector('.cookie');
   if (ck) {
-    const KEY = 'vz-consent', id = ck.dataset.clarity;
+    const KEY = 'vz-consent', id = ck.dataset.gtm;
     const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
     const save = v => { try { localStorage.setItem(KEY, v); } catch (_) {} };
     let loaded = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
     // add further trackers (e.g. a Meta pixel) as extra functions in this list: they all run only after consent
     const trackers = [
       () => {
         if (!id) return;
-      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, d, 'clarity', 'script', id);
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const t = d.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        d.head.appendChild(t);
       },
     ];
     const load = () => { if (loaded) return; loaded = true; trackers.forEach(run => run()); };
     const stop = () => {
-      try { if (window.clarity) window.clarity('consent', false); } catch (_) {}
+      try { gtag('consent', 'update', { analytics_storage: 'denied' }); } catch (_) {}
       const host = location.hostname.replace(/^www\./, '');
-      ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'].forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(dm => { d.cookie = n + '=; Max-Age=0; path=/' + dm; }));
+      d.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga(_|$)|^_gid$|^_gat/.test(n)).forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(dm => { d.cookie = n + '=; Max-Age=0; path=/' + dm; }));
     };
     const show = () => { ck.hidden = false; };
     const choose = v => { save(v); ck.hidden = true; v === 'granted' ? load() : stop(); };
