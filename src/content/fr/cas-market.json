@@ -284,12 +284,12 @@
        "pos": "center bottom"
       },
       {
-       "label": "Clics d’un carrousel",
+       "label": "Clics d’un carrousel : une partie propre au canal, mais le pattern d’interface reste le même que partout ailleurs.",
        "alt": "Onglet des clics : détail des clics, clics par carte du carrousel, clics du SMS de repli, par segment et dans le temps",
        "img": "work/market-clicks.webp",
        "full": "work/market-clicks.webp",
        "crop": "16 / 10",
-       "pos": "center 40%"
+       "pos": "center 36%"
       }
      ],
      "shotsCls": "cd-shots--feature"

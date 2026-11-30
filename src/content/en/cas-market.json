@@ -284,12 +284,12 @@
        "pos": "center bottom"
       },
       {
-       "label": "Carousel clicks",
+       "label": "Carousel clicks: a channel-specific part, but the UI pattern stays the same as everywhere else.",
        "alt": "Clicks tab: click details, clicks per carousel card, fallback SMS clicks, by segment and over time",
        "img": "work/market-clicks.webp",
        "full": "work/market-clicks.webp",
        "crop": "16 / 10",
-       "pos": "center 40%"
+       "pos": "center 36%"
       }
      ],
      "shotsCls": "cd-shots--feature"
