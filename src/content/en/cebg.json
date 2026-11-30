@@ -281,6 +281,22 @@
    "h2": "Featured *projects*",
    "items": [
     {
+     "img": "market-hero.webp",
+     "alt": "Campaign statistics dashboard in the Market Inc. platform",
+     "title": "Market Inc.",
+     "result": "Legacy SaaS redesign · almost no support requests at the menu overhaul",
+     "text": "A complex marketing SaaS platform made simple for experts and newcomers alike. Client name under NDA.",
+     "to": "cas-market"
+    },
+    {
+     "img": "halden-hero.jpg",
+     "alt": "Halden Wealth client portal: total market value, split across accounts and portfolio growth",
+     "title": "Halden Wealth",
+     "result": "Fintech · improvements shipped on web and mobile",
+     "text": "Personal finance made simple for everyone, even with no financial background. Client name under NDA.",
+     "to": "cas-halden"
+    },
+    {
      "img": "mcq-card.jpg",
      "alt": "Collections SaaS platform for the Musée de la civilisation",
      "title": "“Collections” — Musée de la civilisation",

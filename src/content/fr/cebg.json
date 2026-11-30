@@ -281,6 +281,22 @@
    "h2": "Projets *phares*",
    "items": [
     {
+     "img": "market-hero.webp",
+     "alt": "Tableau de bord des statistiques d’une campagne dans la plateforme Market Inc.",
+     "title": "Market Inc.",
+     "result": "Refonte d’un SaaS legacy · presque aucune demande au soutien au changement de menu",
+     "text": "Une plateforme marketing SaaS complexe rendue simple pour les experts et les novices. Nom du client sous NDA.",
+     "to": "cas-market"
+    },
+    {
+     "img": "halden-hero.jpg",
+     "alt": "Portail client de Halden Wealth : valeur marchande totale, répartition entre les comptes et croissance du portefeuille",
+     "title": "Halden Wealth",
+     "result": "Fintech · améliorations livrées sur le web et le mobile",
+     "text": "La finance personnelle rendue simple pour tout le monde, même sans bagage financier. Nom du client sous NDA.",
+     "to": "cas-halden"
+    },
+    {
      "img": "mcq-card-fr.jpg",
      "alt": "Plateforme SaaS « Collections » du Musée de la civilisation",
      "title": "« Collections » — Musée de la civilisation",
