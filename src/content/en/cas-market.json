@@ -7,7 +7,7 @@
  "article": true,
  "published": "2026-11-17",
  "author": "charles-erick",
- "image": "work/market-hero.jpg",
+ "image": "work/market-hero.webp",
  "ogImage": "og-market.jpg",
  "about": [
   "UX design",
@@ -21,7 +21,7 @@
    "type": "cd-hero",
    "tag": "Case study · SaaS",
    "h1": "Making a complex marketing SaaS platform *simple for experts and newcomers*",
-   "img": "work/market-hero.jpg",
+   "img": "work/market-hero.webp",
    "alt": "Statistics dashboard for an RCS campaign: return on investment, delivery, opens, clicks, conversion and attrition",
    "glance": [
     {
@@ -30,7 +30,7 @@
     },
     {
      "k": "Role",
-     "v": "[À FOURNIR : exact title]"
+     "v": "Senior Product Designer"
     },
     {
      "k": "Problem",
@@ -38,7 +38,7 @@
     },
     {
      "k": "Activities",
-     "v": "User research, product design, information architecture, design system",
+     "v": "Data visualization, information architecture, product design, design system",
      "more": {
       "n": 8,
       "to": "what-i-did",
@@ -56,13 +56,13 @@
   },
   {
    "type": "cd-facts",
-   "caption": "The campaign dashboard, one of the four pillars. I recreated the visuals to respect the non-disclosure agreement.",
-   "lead": "At Market Inc., I helped put a legacy marketing SaaS platform, complex and hard to get started with, *on the path to a world-class SaaS* that can compete with the likes of Adobe. Of all my projects, four were the pillars, from research to launch: a core functionality redesign, an information architecture overhaul, a data visualization system and design system & tooling leadership. One thread ties them together: serve the experts without discouraging the newcomers.",
+   "caption": "The campaign dashboard, the first of the four pillars. I recreated the visuals to respect the non-disclosure agreement.",
+   "lead": "At Market Inc., I helped put a legacy marketing SaaS platform, complex and hard to get started with, *on the path to a world-class SaaS* that can compete with the likes of Adobe. Of all my projects, four were the pillars, from research to launch: a data visualization system, an information architecture overhaul, a core functionality redesign and design system & tooling leadership. One thread ties them together: serve the experts without discouraging the newcomers.",
    "byline": "By Charles-Erick BG",
    "items": [
     {
      "b": "Role",
-     "t": "[À FOURNIR : exact title]"
+     "t": "Senior Product Designer"
     },
     {
      "b": "Client",
@@ -129,16 +129,16 @@
    ],
    "impact": [
     {
+     "n": "~80%",
+     "t": "the share of a new dashboard built by the developers from the template."
+    },
+    {
      "n": "4+",
      "t": "major projects led from research to launch, including the four pillars shown here."
     },
     {
      "n": "25+",
      "t": "customer interviews to prepare the move to the new navigation."
-    },
-    {
-     "n": "~99%",
-     "t": "of a new channel covered out of the box by the dashboard template."
     }
    ]
   },
@@ -153,6 +153,11 @@
      "h": "",
      "items": [
       {
+       "h": "Dashboards designed one by one",
+       "p": "Each new dashboard started from the latest one, but everything had to be reassessed: page structure, charts, content. Designers first had to analyze the channel in depth, then redo a good part of the page, with no system to standardize or speed up the work.",
+       "icon": "templates"
+      },
+      {
        "h": "Navigation that intimidated",
        "p": "The main menu held almost every feature, actions included. New users didn’t know where to go.",
        "icon": "menu"
@@ -161,11 +166,6 @@
        "h": "A confusing import",
        "p": "One generic tool for every type of import, options hidden in an “advanced” interface, and errors with no explanation.",
        "icon": "import"
-      },
-      {
-       "h": "Dashboards designed one by one",
-       "p": "Each channel had its own statistics, with no shared foundation. [À FOURNIR : to validate]",
-       "icon": "templates"
       },
       {
        "h": "Components reinvented",
@@ -186,16 +186,16 @@
      "h": "",
      "items": [
       {
+       "h": "New features slow to ship",
+       "p": "Each channel required a lot of upfront analysis and many back-and-forths between design and development. For a product this size, with no outside funding, this lack of capacity held back its evolution."
+      },
+      {
        "h": "Laborious onboarding",
        "p": "The learning curve was steep: users had to ask internal teams many questions before they could use the platform."
       },
       {
        "h": "Lots of support requests",
        "p": "Without clear errors, debugging an import often went through support and the CSMs."
-      },
-      {
-       "h": "New features slow to ship",
-       "p": "Adding a channel meant designing its screens from scratch. [À FOURNIR : to validate]"
       },
       {
        "h": "Technical debt to carry",
@@ -216,9 +216,9 @@
      "steps": true,
      "items": [
       {
-       "h": "Core functionality redesign",
-       "to": "import",
-       "p": "Replace a generic import tool with a step-by-step flow that explains the platform as you use it."
+       "h": "Data visualization system",
+       "to": "dashboards",
+       "p": "Create a reusable dashboard template for every channel."
       },
       {
        "h": "Information architecture overhaul",
@@ -226,9 +226,9 @@
        "p": "Pick up a redesign started by others and carry it through to retiring the old menu."
       },
       {
-       "h": "Data visualization system",
-       "to": "dashboards",
-       "p": "Create a reusable campaign statistics template for every channel."
+       "h": "Core functionality redesign",
+       "to": "import",
+       "p": "Replace a generic import tool with a step-by-step flow that explains the platform as you use it."
       },
       {
        "h": "Design system & tooling leadership",
@@ -245,10 +245,119 @@
    "h2": "What I decided, *and why*",
    "items": [
     {
+     "id": "dashboards",
+     "tag": "Pillar 1 · Data visualization system",
+     "h": "One dashboard template for every channel",
+     "p": "Rather than starting over from the last dashboard shipped, I created *a reusable template*. It sets the logic shared by every channel: header, tabs, campaign summary, chart types and components. Developers could then build a new channel’s dashboard with confidence. Designers only handled what differs from one channel to another, about 20% of the interface. *Fewer back-and-forths, fewer open questions, and more velocity for the team.*",
+     "notes": [
+      {
+       "k": "Alternatives",
+       "list": [
+        "A custom dashboard for each channel.",
+        {
+         "t": "One template for every channel.",
+         "pill": "My recommendation"
+        }
+       ]
+      },
+      {
+       "k": "Why",
+       "v": "I analyzed the platform’s dashboards and those of the biggest players to draw out the shared patterns."
+      },
+      {
+       "k": "Trade-off",
+       "v": "The template had to keep some flexibility to adapt to each channel’s specifics, such as the two click tables of an RCS carousel."
+      }
+     ],
+     "shots": [
+      {
+       "label": "Overview: shared template, ~80% · channel-specific, ~20% (in pink). On the left, the new use-case navigation.",
+       "alt": "Overview of an RCS campaign’s statistics. The channel-specific areas are outlined in pink: the carousel message preview, the message type, and the fallback SMS card and column. Everything else comes from the shared template.",
+       "img": "work/market-overview-en.webp",
+       "full": "work/market-overview-en.webp"
+      },
+      {
+       "label": "Overview by volume",
+       "alt": "The same overview, with results shown as volumes rather than rates",
+       "img": "work/market-volume.webp",
+       "full": "work/market-volume.webp",
+       "crop": "16 / 10"
+      },
+      {
+       "label": "Carousel clicks",
+       "alt": "Clicks tab: click details, clicks per carousel card, fallback SMS clicks, by segment and over time",
+       "img": "work/market-clicks.webp",
+       "full": "work/market-clicks.webp",
+       "crop": "16 / 10"
+      }
+     ],
+     "shotsCls": "cd-shots--feature"
+    },
+    {
+     "id": "navigation",
+     "tag": "Pillar 2 · Information architecture overhaul",
+     "h": "Organize the menu by use case: think like a marketer, not a developer",
+     "p": "The menu now only holds *sections by use case*: Audience, Communications, Automation and Acquisitions. Actions (add, import, search) move into the page headers. This is the menu you see on the left in the dashboard mockups; I redid its visual for this case study.",
+     "notes": [
+      {
+       "k": "Alternatives",
+       "list": [
+        "A menu modeled on how the system works.",
+        {
+         "t": "A menu modeled on what marketers need.",
+         "pill": "My recommendation"
+        }
+       ]
+      },
+      {
+       "k": "Why",
+       "v": "The best in the industry keep navigation light. I validated the architecture in Miro with every team, then through task-based tests with more than 25 users."
+      },
+      {
+       "k": "Trade-off",
+       "v": "We had to prioritize which pages to modernize and accept interim links to legacy pages."
+      }
+     ],
+     "shots": [
+      {
+       "label": "Before / after: actions move from the menu to the page headers",
+       "alt": "Before / after sketch. Before: add, import and search are mixed into the menu. After: these actions sit in the header of the Contacts and Data tables pages, and search is also in the top bar.",
+       "img": "work/market-nav-actions-en.webp",
+       "full": "work/market-nav-actions-en.webp"
+      }
+     ]
+    },
+    {
+     "id": "navigation-launch",
+     "tag": "Pillar 2 · Information architecture overhaul",
+     "h": "Launch alongside the old version to reduce risk",
+     "p": "For several months, *customers could switch between both menus*, with in-app announcements and support from the CSMs.",
+     "notes": [
+      {
+       "k": "Alternatives",
+       "list": [
+        "Replace the old menu all at once.",
+        {
+         "t": "Replace the old menu gradually, with both side by side.",
+         "pill": "My recommendation"
+        }
+       ]
+      },
+      {
+       "k": "Why",
+       "v": "Customers were expert and demanding. More than 25 interviews, run with marketing, shaped the message of the banners and modals."
+      },
+      {
+       "k": "Trade-off",
+       "v": "Two menus to maintain for months. In return, when the old menu was retired, support received practically no requests."
+      }
+     ]
+    },
+    {
      "id": "import",
-     "tag": "Pillar 1 · Core functionality redesign",
+     "tag": "Pillar 3 · Core functionality redesign",
      "h": "Replace a generic import with an optimized flow that teaches the platform",
-     "summary": "The import feature, one of the most used, relied on a generic interface that confused newcomers and clogged support. Backed by my market research, I replaced it with a guided, step-by-step wizard that adapts to what you import and teaches the platform. The result: *fewer support requests* and *a rising import completion rate*.",
+     "summary": "The import feature, one of the most used, relied on a generic interface that confused newcomers and clogged support. Backed by my market research, I replaced it with a guided, step-by-step wizard that adapts to what you import and teaches the platform. The result: *power users prefer it* and, according to the CSMs, *onboarding new customers is much easier*.",
      "parts": [
       {
        "h": "Problem",
@@ -292,123 +401,52 @@
        "h": "Results",
        "p": [
         "Usability tests with journey mapping guided the iterations. A Clarity funnel, in-app surveys and close work with support, professional services and the CSMs helped improve the interface until the old version was retired.",
-        "For example, the Clarity funnel showed many drop-offs on the first screen: people landed there looking for something else. A few information links, inspired by the market’s biggest players, were enough to get more people to the next step. [À FOURNIR : funnel figures, if available]",
-        "Within weeks, notably thanks to added debugging information and other well-liked features brought in in a simpler form, we *reduced import-related support requests* and *raised the import completion rate* with each iteration shipped."
+        "One example of continuous optimization: the Clarity funnel showed many drop-offs after the first step. My hypothesis: people were landing in the wrong place for lack of information. After a look at the competition, a small fix (a few information links) was enough to get more people to the next step.",
+        "Within weeks, notably thanks to added debugging information and other well-liked features brought in in a simpler form, we *reduced import-related support requests* and *raised the import completion rate* with each iteration shipped.",
+        "Power users prefer the new import (internal message, August 2024) and, according to the CSMs, onboarding new customers is much easier."
        ]
       }
      ],
      "shots": [
       {
-       "label": "[À FOURNIR] Step 1: what to import"
+       "label": "1. Import type",
+       "alt": "Step 1 of the import wizard: choose the import type, shown as cards",
+       "img": "work/market-import-1.webp",
+       "full": "work/market-import-1.webp"
       },
       {
-       "label": "[À FOURNIR] Field mapping"
+       "label": "2. Data",
+       "alt": "Step 2: choose the data to import",
+       "img": "work/market-import-2.webp",
+       "full": "work/market-import-2.webp"
       },
       {
-       "label": "[À FOURNIR] Analysis and explained errors"
-      }
-     ]
-    },
-    {
-     "id": "navigation",
-     "tag": "Pillar 2 · Information architecture overhaul",
-     "h": "Organize the menu by use case: think like a marketer, not a developer",
-     "p": "The menu now holds *only sections, one per need*: contacts, campaigns, acquisition, automation. Actions move to section headers.",
-     "notes": [
-      {
-       "k": "Alternatives",
-       "list": [
-        "A menu modeled on how the system works.",
-        {
-         "t": "A menu modeled on what marketers need.",
-         "pill": "My recommendation"
-        }
-       ]
+       "label": "3. File",
+       "alt": "Step 3: upload the file",
+       "img": "work/market-import-3.webp",
+       "full": "work/market-import-3.webp"
       },
       {
-       "k": "Why",
-       "v": "The best in the industry keep navigation light. I validated the architecture in Miro with every team, then through task-based tests with more than 25 users."
+       "label": "4. Field mapping",
+       "alt": "Step 4: map the file’s columns to the platform’s fields, with detected fields and fields to choose",
+       "img": "work/market-import-4.webp",
+       "full": "work/market-import-4.webp"
       },
       {
-       "k": "Trade-off",
-       "v": "We had to prioritize which pages to modernize and accept interim links to legacy pages."
-      }
-     ],
-     "shots": [
-      {
-       "label": "[À FOURNIR] Old menu"
+       "label": "5. Review",
+       "alt": "Step 5: review the import before launching it",
+       "img": "work/market-import-5.webp",
+       "full": "work/market-import-5.webp"
       },
       {
-       "label": "[À FOURNIR] New menu and section header"
-      }
-     ]
-    },
-    {
-     "id": "navigation-launch",
-     "tag": "Pillar 2 · Information architecture overhaul",
-     "h": "Launch alongside the old version to reduce risk",
-     "p": "For several months, *customers could switch between both menus*, with in-app announcements and support from the CSMs.",
-     "notes": [
-      {
-       "k": "Alternatives",
-       "list": [
-        "Replace the old menu all at once.",
-        {
-         "t": "Replace the old menu gradually, with both side by side.",
-         "pill": "My recommendation"
-        }
-       ]
-      },
-      {
-       "k": "Why",
-       "v": "Customers were expert and demanding. More than 25 interviews, run with marketing, shaped the message of the banners and modals."
-      },
-      {
-       "k": "Trade-off",
-       "v": "Two menus to maintain for months. When the old one was retired, support received almost no requests."
-      }
-     ]
-    },
-    {
-     "id": "dashboards",
-     "tag": "Pillar 3 · Data visualization system",
-     "h": "One dashboard template for every channel",
-     "p": "Rather than one dashboard per channel, *a reusable template* that covers about 99% of a new channel. An info icon explains each metric, a flame icon flags results above the industry benchmark, and a purple card puts the return on investment front and centre.",
-     "notes": [
-      {
-       "k": "Alternatives",
-       "list": [
-        "A custom dashboard for each channel.",
-        {
-         "t": "One template for every channel.",
-         "pill": "My recommendation"
-        }
-       ]
-      },
-      {
-       "k": "Why",
-       "v": "I analyzed the dashboards in the platform and those of the biggest players to find the shared patterns. Each new channel ships faster and stays consistent."
-      },
-      {
-       "k": "Trade-off",
-       "v": "The template had to keep some flexibility to adapt to each channel’s specifics, such as the two click tables of an RCS carousel."
+       "label": "6. Import in progress",
+       "alt": "Step 6: import in progress, with progress, new contacts, updates and errors",
+       "img": "work/market-import-6.webp",
+       "full": "work/market-import-6.webp"
       }
      ],
-     "shots": [
-      {
-       "label": "Overview by volume",
-       "alt": "The same overview, with results shown as volumes rather than rates",
-       "img": "work/market-volume-top.jpg",
-       "full": "work/market-volume.jpg"
-      },
-      {
-       "label": "Clicks",
-       "alt": "Clicks tab: click details, clicks per carousel card, fallback SMS clicks, by segment and over time",
-       "img": "work/market-clicks-top.jpg",
-       "full": "work/market-clicks.jpg"
-      }
-     ],
-     "shotsCls": "cd-shots--grid2"
+     "shotsCls": "cd-shots--rail",
+     "shotsLabel": "The six steps of the import wizard"
     },
     {
      "id": "design-system",
@@ -434,6 +472,18 @@
        "k": "Trade-off",
        "v": "A migration run alongside ongoing projects."
       }
+     ],
+     "lead": {
+      "img": "work/market-ds-perspective.webp",
+      "alt": "Market Inc.’s design system in perspective: foundations (colors, typography), components (buttons, tags, tabs) and data display patterns"
+     },
+     "shots": [
+      {
+       "label": "Close-up: Patterns · Data display",
+       "alt": "The design system’s Patterns · Data display page: stat cards, charts, cards and tables",
+       "img": "work/market-ds-data-display.webp",
+       "full": "work/market-ds-data-display.webp"
+      }
      ]
     }
    ]
@@ -449,17 +499,17 @@
      "items": [
       {
        "h": "Easier onboarding",
-       "p": "According to the CSMs, onboarding new customers has been much easier since the new import, a key and frequently used step of onboarding.",
+       "p": "According to the CSMs, onboarding new customers has been much easier since the new import, a key and frequently used step of onboarding. Power users, for their part, prefer the new import (internal message, August 2024).",
        "icon": "onboard"
       },
       {
        "h": "Almost no support requests",
-       "p": "Thanks to the gradual transition, retiring the old menu generated practically no requests.",
+       "p": "Thanks to the gradual transition, retiring the old menu generated practically no support requests.",
        "icon": "support"
       },
       {
        "h": "A platform that is easier to sell",
-       "p": "The sales team noted that the platform had become much easier to sell, a collective result of the product team.",
+       "p": "In October 2024, the sales team noted that the platform had become “much easier to sell”, a collective result of the product team.",
        "icon": "growth"
       }
      ]
@@ -471,7 +521,7 @@
     "name": "Director of Professional Services",
     "role": "Market Inc., about the new import"
    },
-   "foot": "Qualitative results, reported by the teams. [À FOURNIR : figures, if available (support requests, adoption of the new import, in-app survey)]"
+   "foot": "Qualitative results, reported by the internal teams."
   },
   {
    "type": "cta-final",

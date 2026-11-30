@@ -1565,3 +1565,12 @@ html { scroll-padding-top: 7rem; }
   .cd-bento--duo .cd-bento__item--desk[style*="d1"] { aspect-ratio: 4 / 3; }
   .cd-bento__text { padding-right: clamp(.5rem, 1vw, 1.5rem); }
 }
+
+/* Market Inc.: one large screen then two below (feature), a horizontal rail of wizard steps (rail), an opening image in a decision (lead) */
+@media (min-width: 640px) { .cd-shots--feature { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cd-shots--feature .cd-shot:first-child { grid-column: 1 / -1; } }
+.cd-shots--rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .7rem; max-width: none; }
+.cd-shots--rail .cd-shot { flex: 0 0 min(80%, 27rem); scroll-snap-align: start; }
+.cd-shots--rail .cd-shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.cd-shots--rail:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: var(--r-lg); }
+.cd-lead { margin: .4rem 0 1.4rem; }
+.cd-lead img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
