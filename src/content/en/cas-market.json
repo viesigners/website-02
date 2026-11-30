@@ -280,7 +280,8 @@
        "alt": "The same overview, with results shown as volumes rather than rates",
        "img": "work/market-volume.webp",
        "full": "work/market-volume.webp",
-       "crop": "16 / 10"
+       "crop": "16 / 10",
+       "pos": "bottom"
       },
       {
        "label": "Carousel clicks",

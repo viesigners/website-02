@@ -1575,3 +1575,4 @@ html { scroll-padding-top: 7rem; }
 .cd-lead { margin: .4rem 0 1.4rem; }
 .cd-lead img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
 .tcard.cd-quote--inline { margin: 1.5rem 0 0; max-width: var(--measure); }
+.cd-shots .cd-shot.cd-shot--bottom img { object-position: center bottom; } /* a shot whose useful part is at the bottom of the capture */
