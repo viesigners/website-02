@@ -321,7 +321,7 @@
      "shots": [
       {
        "label": "Before / after: actions move from the menu to the page headers",
-       "alt": "Before / after sketch. Before: add, import and search are mixed into the menu. After: these actions sit in the header of the Contacts and Data tables pages, and search is also in the top bar.",
+       "alt": "Before / after sketch. Before: add, import and search are mixed into the menu. After: on the Contacts page, search, import and add sit in the header; on the Data tables page, import sits next to create table. Search also sits in the top bar.",
        "img": "work/market-nav-actions-en.webp",
        "full": "work/market-nav-actions-en.webp"
       }
