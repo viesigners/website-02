@@ -57,7 +57,10 @@
   {
    "type": "cd-facts",
    "caption": "The campaign dashboard, the first of the four pillars. I recreated the visuals to respect the non-disclosure agreement.",
-   "lead": "At Market Inc., I helped put a legacy marketing SaaS platform, complex and hard to get started with, *on the path to a world-class SaaS* that can compete with the likes of Adobe. Of all my projects, four were the pillars, from research to launch: a data visualization system, an information architecture overhaul, a core features redesign and design system & tooling leadership. One thread ties them together: serve the experts without discouraging the newcomers.",
+   "lead": [
+    "At Market Inc., I helped put a legacy marketing SaaS platform, complex and hard to get started with, *on the path to a world-class SaaS* that can compete with the likes of Adobe.",
+    "Of all my projects, four were the pillars, from research to launch: a data visualization system, an information architecture overhaul, a core features redesign and design system & tooling leadership. One thread ties them together: serve the experts without discouraging the newcomers."
+   ],
    "byline": "By Charles-Erick BG",
    "items": [
     {

@@ -510,7 +510,7 @@ R['cd-hero'] = (s, c) => `<section class="section cd-hero" aria-labelledby="h1">
 R['cd-facts'] = (s, c) => `<section class="section cd-factsec"><div class="wrap">
   ${s.caption ? `<p class="cd-cap rv">${fmtT(s.caption, c.lang)}</p>` : ''}
   <div class="cd-intro">
-    <div><p class="lead rv">${fmt(s.lead, c.lang)}</p><p class="byline rv">${esc(s.byline)}</p></div>
+    <div>${[].concat(s.lead).map((x) => `<p class="lead rv">${fmt(x, c.lang)}</p>`).join('')}<p class="byline rv">${esc(s.byline)}</p></div>
     <dl class="cd-facts rv">${s.items.map((i) => `<div${i.id ? ` id="${i.id}"` : ''}${i.wide ? ' class="cd-facts__wide"' : ''}><dt>${fmt(i.b, c.lang)}</dt><dd>${i.bullets ? `<ul class="cd-olist cd-blist">${i.bullets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.inline ? `<ul class="cd-inline">${i.inline.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.tags ? `<ul class="cd-tags">${i.tags.map(tagLi).join('')}</ul>` : i.list ? `<ol class="cd-olist">${i.list.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>` : fmtT(i.t, c.lang)}${i.note ? `<small class="cd-note">${esc(i.note)}</small>` : ''}</dd></div>`).join('')}</dl>
   </div>
   ${s.impact ? `<div class="proof cd-impact cd-impact--after">${s.impact.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmtT(i.t, c.lang)}</span>${i.note ? `<small class="cd-note">${fmtT(i.note, c.lang)}</small>` : ''}</div>`).join('')}</div>` : ''}
@@ -1011,7 +1011,7 @@ function toMd(page, c) {
       case 'cd-impact': L.push(...s.items.map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), ''); break;
       case 'cd-cards': L.push(`## ${t(s.h2)}`, '', ...(s.sub ? [t(s.sub), ''] : []), ...s.groups.flatMap((g) => [`### ${t(g.h)}`, '', ...g.items.map((i) => `- **${t(i.h)}** ${t(i.p)}`), '']), ...(s.quote ? [`> ${t(s.quote.text)}`, `> — ${s.quote.name}${s.quote.role ? ', ' + s.quote.role : ''}`, ''] : []), ''); break;
       case 'cd-hero': L.push(`# ${t(s.h1)}`, ''); break;
-      case 'cd-facts': L.push(...(s.impact || []).map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), '', t(s.lead), '', ...s.items.map((i) => `- ${t(i.b)} ${t(i.t)}`), ''); break;
+      case 'cd-facts': L.push(...(s.impact || []).map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), '', ...[].concat(s.lead).flatMap((x) => [t(x), '']), ...s.items.map((i) => `- ${t(i.b)} ${t(i.t)}`), ''); break;
       case 'cd-text': L.push(`## ${t(s.h2)}`, '', ...s.prose.map((p) => t(p) + '\n'), ...(s.steps || []).map((i, n) => `${n + 1}. **${t(i.h)}** — ${t(i.p)}`), ''); break;
       case 'cd-decisions': L.push(`## ${t(s.h2)}`, '', ...s.items.flatMap((i) => [`### ${t(i.h)}`, '', ...(i.summary ? [t(i.summary), ''] : []), ...(i.parts ? i.parts.flatMap((pt) => [`**${pt.h}**`, '', ...[].concat(pt.p).flatMap((x) => (typeof x === 'string' ? [t(x), ''] : [...x.list.map((y) => `- ${t(y)}`), ''])), ...(pt.cards || []).map((x) => `- ${t(typeof x === 'string' ? x : x.t)}`), '']) : [t(i.p), '']), ...(i.notes || []).map((n) => `- ${t(n.k)}: ${t(n.v)}`), '']), ''); break;
       case 'cd-test': L.push(`## ${t(s.h2)}`, '', ...(s.stats || []).map((x) => `- ${x.h}: ${x.vals.map((v) => `${v.k} ${v.v}`).join(', ')} (${x.d})`), ...(s.tables || []).flatMap((x) => x.rows).map((r) => `- ${r.join(' | ').replace(/\|(?=[^ ])/, ' — ')}`), '', ...s.reads.flatMap((i) => [`### ${t(i.h)}`, '', ...[].concat(i.p).flatMap((x) => [t(x), ''])]), ...(s.shipped ? [`### ${t(s.shipped.h)}`, '', ...s.shipped.list.map((x) => `- ${t(x)}`), ''] : []), ''); break;

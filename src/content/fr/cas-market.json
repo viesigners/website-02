@@ -57,7 +57,10 @@
   {
    "type": "cd-facts",
    "caption": "Le tableau de bord de campagne, premier des quatre piliers. Visuels refaits par mes soins pour respecter l’entente de confidentialité.",
-   "lead": "Chez Market Inc., j’ai contribué à mettre une plateforme marketing SaaS legacy, complexe et difficile à prendre en main, *sur la voie d’un SaaS de classe mondiale*, capable de rivaliser avec les grands comme Adobe. Parmi tous mes projets, quatre en ont été les piliers, de la recherche jusqu’au lancement : un système de visualisation de données, la refonte de l’architecture de l’information, la refonte de fonctionnalités clés et le leadership du design system et des outils. Un seul fil les relie : servir les experts sans décourager les novices.",
+   "lead": [
+    "Chez Market Inc., j’ai contribué à mettre une plateforme marketing SaaS legacy, complexe et difficile à prendre en main, *sur la voie d’un SaaS de classe mondiale*, capable de rivaliser avec les grands comme Adobe.",
+    "Parmi tous mes projets, quatre en ont été les piliers, de la recherche jusqu’au lancement : un système de visualisation de données, la refonte de l’architecture de l’information, la refonte de fonctionnalités clés et le leadership du design system et des outils. Un seul fil les relie : servir les experts sans décourager les novices."
+   ],
    "byline": "Par Charles-Erick BG",
    "items": [
     {

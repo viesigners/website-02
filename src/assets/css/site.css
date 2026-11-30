@@ -1585,3 +1585,4 @@ html { scroll-padding-top: 7rem; }
 .cd-quote--testimonial figcaption { border-top: 0; padding-top: 0; }
 .cd-quote--testimonial .who b { font-weight: 600; }
 .cd-quote--testimonial .who b::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; margin: 0 .6rem .3em 0; background: var(--pink); vertical-align: middle; }
+.cd-intro .lead + .lead { margin-top: .9em; } /* an intro split into paragraphs */
