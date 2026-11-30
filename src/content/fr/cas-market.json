@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Étude de cas Market Inc. : réinventer un SaaS legacy | Viesigners",
-  "description": "Comment Charles-Erick BG a rendu une plateforme marketing SaaS legacy plus simple pour les experts comme pour les novices : refonte d’une fonctionnalité clé, architecture de l’information, visualisation de données et design system.",
+  "description": "Comment Charles-Erick BG a rendu une plateforme marketing SaaS legacy plus simple pour les experts comme pour les novices : refonte de fonctionnalités clés, architecture de l’information, visualisation de données et design system.",
   "h1": "Rendre une plateforme marketing SaaS complexe simple pour les experts et les novices"
  },
  "article": true,
@@ -57,7 +57,7 @@
   {
    "type": "cd-facts",
    "caption": "Le tableau de bord de campagne, premier des quatre piliers. Visuels refaits par mes soins pour respecter l’entente de confidentialité.",
-   "lead": "Chez Market Inc., j’ai contribué à mettre une plateforme marketing SaaS legacy, complexe et difficile à prendre en main, *sur la voie d’un SaaS de classe mondiale*, capable de rivaliser avec les grands comme Adobe. Parmi tous mes projets, quatre en ont été les piliers, de la recherche jusqu’au lancement : un système de visualisation de données, la refonte de l’architecture de l’information, la refonte d’une fonctionnalité clé et le leadership du design system et des outils. Un seul fil les relie : servir les experts sans décourager les novices.",
+   "lead": "Chez Market Inc., j’ai contribué à mettre une plateforme marketing SaaS legacy, complexe et difficile à prendre en main, *sur la voie d’un SaaS de classe mondiale*, capable de rivaliser avec les grands comme Adobe. Parmi tous mes projets, quatre en ont été les piliers, de la recherche jusqu’au lancement : un système de visualisation de données, la refonte de l’architecture de l’information, la refonte de fonctionnalités clés et le leadership du design system et des outils. Un seul fil les relie : servir les experts sans décourager les novices.",
    "byline": "Par Charles-Erick BG",
    "items": [
     {
@@ -163,9 +163,9 @@
        "icon": "menu"
       },
       {
-       "h": "Un import confus",
-       "p": "Un seul outil générique pour tous les types d’imports, des options cachées dans une interface « avancée » et des erreurs sans explication.",
-       "icon": "import"
+       "h": "Des fonctionnalités centrales confuses",
+       "p": "Des fonctionnalités utilisées au quotidien étaient confondantes et frustrantes : options cachées dans des modes « avancés », erreurs sans explication.",
+       "icon": "sliders"
       },
       {
        "h": "Des composants réinventés",
@@ -226,9 +226,9 @@
        "p": "Reprendre une réflexion entamée par d’autres et la mener jusqu’au retrait de l’ancien menu."
       },
       {
-       "h": "La refonte d’une fonctionnalité clé",
+       "h": "La refonte de fonctionnalités clés",
        "to": "import",
-       "p": "Remplacer un outil d’import générique par un parcours en étapes qui guide et enseigne la plateforme pendant qu’on l’utilise."
+       "p": "Par exemple, remplacer un outil d’import générique par un parcours en étapes qui guide et enseigne la plateforme pendant qu’on l’utilise."
       },
       {
        "h": "Le leadership du design system et des outils",
@@ -327,7 +327,7 @@
     },
     {
      "id": "import",
-     "tag": "Pilier 3 · Refonte d’une fonctionnalité clé",
+     "tag": "Pilier 3 · Refonte de fonctionnalités clés · Exemple : l’import",
      "h": "Remplacer un import générique par un parcours optimisé qui enseigne la plateforme",
      "parts": [
       {
