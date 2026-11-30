@@ -1577,11 +1577,11 @@ html { scroll-padding-top: 7rem; }
 .tcard.cd-quote--inline { margin: 1.5rem 0 0; max-width: var(--measure); }
 .cd-shots .cd-shot.cd-shot--pos img { object-position: var(--pos); } /* a cropped shot framed on its useful part (pos in the content) */
 @media (min-width: 860px) { .cd-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } } /* Problem / Solution / Results side by side, like the Alternatives / Why / Trade-offs notes */
-/* a pillar's quote reads as a testimonial: large text in the display font, pink quote marks, light signature */
-.tcard.cd-quote--inline { max-width: 52rem; padding: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); gap: 1.6rem; }
-.cd-quote--inline blockquote p { font-family: var(--f-display); font-weight: 300; font-size: clamp(1.2rem, 1.02rem + .75vw, 1.55rem); line-height: 1.38; letter-spacing: -.015em; color: var(--text); text-wrap: pretty; }
-.cd-quote--inline blockquote p::before { content: "“"; color: var(--pink); margin-right: .04em; }
-.cd-quote--inline blockquote p::after { content: "”"; color: var(--pink); margin-left: .02em; }
-.cd-quote--inline figcaption { border-top: 0; padding-top: 0; }
-.cd-quote--inline .who b { font-weight: 600; }
-.cd-quote--inline .who b::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; margin: 0 .6rem .3em 0; background: var(--pink); vertical-align: middle; }
+/* a quote that reads as a testimonial (testimonial: true in the content): large text in the display font, pink quote marks, light signature */
+.tcard.cd-quote--testimonial { max-width: 52rem; padding: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); gap: 1.6rem; }
+.cd-quote--testimonial blockquote p { font-family: var(--f-display); font-weight: 300; font-size: clamp(1.2rem, 1.02rem + .75vw, 1.55rem); line-height: 1.38; letter-spacing: -.015em; color: var(--text); text-wrap: pretty; }
+.cd-quote--testimonial blockquote p::before { content: "“"; color: var(--pink); margin-right: .04em; }
+.cd-quote--testimonial blockquote p::after { content: "”"; color: var(--pink); margin-left: .02em; }
+.cd-quote--testimonial figcaption { border-top: 0; padding-top: 0; }
+.cd-quote--testimonial .who b { font-weight: 600; }
+.cd-quote--testimonial .who b::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; margin: 0 .6rem .3em 0; background: var(--pink); vertical-align: middle; }

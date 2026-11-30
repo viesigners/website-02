@@ -354,7 +354,8 @@
      "quote": {
       "text": "Good job, j’aime vraiment l’interface. Tu pourras féliciter aussi l’équipe de dev qui a travaillé dessus. J’en discutais avec [un collègue], il trouve aussi que c’est vraiment plus facile d’utilisation.",
       "name": "Directeur des services professionnels",
-      "role": "Market Inc., à propos du nouvel import"
+      "role": "Market Inc., à propos du nouvel import",
+      "testimonial": true
      },
      "shots": [
       {
@@ -462,7 +463,8 @@
    "quote": {
     "text": "L’onboarding des nouveaux clients est vraiment plus facile avec le nouvel import. C’est quelque chose qu’on montre dans les premières rencontres et ça prenait plusieurs rencontres pour rendre nos clients autonomes. Maintenant, c’est vraiment rapide!",
     "name": "Gestionnaire du succès client (CSM)",
-    "role": "Market Inc., à propos du nouvel import"
+    "role": "Market Inc., à propos du nouvel import",
+    "testimonial": true
    },
    "foot": "Résultats qualitatifs, rapportés par les équipes internes."
   },

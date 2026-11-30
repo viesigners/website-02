@@ -525,7 +525,7 @@ R['cd-cards'] = (s, c) => `<section class="section${s.cls ? ' ' + s.cls : ''}"><
   ${s.foot ? `<p class="cd-source rv">${fmtT(s.foot, c.lang)}</p>` : ''}
 </div></section>`;
 R['cd-image'] = (s, c) => `<section class="section section--tight"><div class="wrap"><figure class="cd-figure rv">${img(s.img, s.alt, { sizes: '(min-width:1320px) 1224px, 100vw' })}${s.caption ? `<figcaption>${fmtT(s.caption, c.lang)}</figcaption>` : ''}</figure></div></section>`;
-const quoteFig = (q, c, cls = '') => `<figure class="tcard cs__quote cd-quote${cls} rv"><blockquote><p>${fmt(q.text, c.lang)}</p></blockquote>${q.note ? `<p class="tnote">${esc(q.note)}</p>` : ''}<figcaption><span class="who"><b>${esc(q.name)}</b>${q.role ? `<span>${esc(q.role)}</span>` : ''}</span></figcaption></figure>`;
+const quoteFig = (q, c, cls = '') => `<figure class="tcard cs__quote cd-quote${cls}${q.testimonial ? ' cd-quote--testimonial' : ''} rv"><blockquote><p>${fmt(q.text, c.lang)}</p></blockquote>${q.note ? `<p class="tnote">${esc(q.note)}</p>` : ''}<figcaption><span class="who"><b>${esc(q.name)}</b>${q.role ? `<span>${esc(q.role)}</span>` : ''}</span></figcaption></figure>`;
 R['cd-decisions'] = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'cd-decisions', { label: s.label })}
   ${s.nav ? `<nav class="cd-subnav rv" aria-label="${esc(s.nav.label)}"><ul>${s.nav.items.map((n) => `<li><a href="#${n.to}" target="_self">${esc(n.t)}</a></li>`).join('')}</ul></nav>` : ''}

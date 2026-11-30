@@ -355,7 +355,8 @@
       "text": "Good job, I really like the interface. You can congratulate the dev team who worked on it too. I was discussing it with [a colleague], and he also finds it much easier to use.",
       "note": "Translated from French.",
       "name": "Director of Professional Services",
-      "role": "Market Inc., about the new import"
+      "role": "Market Inc., about the new import",
+      "testimonial": true
      },
      "shots": [
       {
@@ -464,7 +465,8 @@
     "text": "Onboarding new clients is really easier with the new import. It’s something we show in the first meetings, and it used to take several meetings to make our clients autonomous. Now it’s really fast!",
     "note": "Translated from French.",
     "name": "Customer Success Manager (CSM)",
-    "role": "Market Inc., about the new import"
+    "role": "Market Inc., about the new import",
+    "testimonial": true
    },
    "foot": "Qualitative results, reported by the internal teams."
   },
