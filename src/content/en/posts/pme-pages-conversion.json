@@ -309,8 +309,7 @@
   {
    "cta": "**Would you like to see results like these in your business?** Let’s look together at whether a conversion page is the right lever for you.",
    "label": "Check if I qualify",
-   "need": "landing",
-   "phone": "or call me at"
+   "need": "landing"
   },
   {
    "h2": "What if it were you?"
@@ -441,13 +440,9 @@
  ],
  "cta": {
   "h2": "Your conversion page *could be next*",
-  "p": "Check whether your business qualifies, or call me directly. I’ll answer personally.",
+  "p": "Check whether your business qualifies. I’ll answer personally.",
   "cta": "Check if I qualify",
-  "need": "landing",
-  "secondary": {
-   "href": "tel:+15815021115",
-   "label": "+1 581-502-1115"
-  }
+  "need": "landing"
  },
  "briefCta": {
   "label": "Check if I qualify",

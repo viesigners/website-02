@@ -309,8 +309,7 @@
   {
    "cta": "**Vous aimeriez voir ce genre de résultats dans votre entreprise?** Voyons ensemble si une page de conversion est le bon levier pour vous.",
    "label": "Vérifier mon admissibilité",
-   "need": "landing",
-   "phone": "ou appelez-moi au"
+   "need": "landing"
   },
   {
    "h2": "Et si c’était vous?"
@@ -441,13 +440,9 @@
  ],
  "cta": {
   "h2": "Votre page de conversion *pourrait être la prochaine*",
-  "p": "Vérifiez si votre entreprise est admissible, ou appelez-moi directement. Je vous réponds personnellement.",
+  "p": "Vérifiez si votre entreprise est admissible. Je vous réponds personnellement.",
   "cta": "Vérifier mon admissibilité",
-  "need": "landing",
-  "secondary": {
-   "href": "tel:+15815021115",
-   "label": "+1 581-502-1115"
-  }
+  "need": "landing"
  },
  "briefCta": {
   "label": "Vérifier mon admissibilité",
