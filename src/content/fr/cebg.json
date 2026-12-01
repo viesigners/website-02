@@ -264,7 +264,7 @@
     },
     {
      "n": "2",
-     "t": "lancements SaaS primés (finaliste OCTAS, gagnant Osentreprendre)"
+     "t": "lancements SaaS primés (finaliste aux prix OCTAS, gagnant Osentreprendre)"
     },
     {
      "n": "25+",
@@ -281,28 +281,44 @@
    "h2": "Projets *phares*",
    "items": [
     {
-     "img": "musee-civilisation.jpg",
-     "url": "https://www.behance.net/gallery/158595591/MCQ-Online-Collections-Launch-of-a-New-Web-App",
-     "alt": "Plateforme SaaS « Collections » du Musée de la civilisation",
-     "title": "« Collections » — Musée de la civilisation",
-     "result": "Lancement SaaS · finaliste aux OCTAS",
-     "text": "Lancement de la plateforme SaaS du musée."
+     "img": "market-hero.webp",
+     "alt": "Tableau de bord des statistiques d’une campagne dans la plateforme Market Inc.",
+     "title": "Market Inc.",
+     "result": "Refonte d’un SaaS legacy · presque aucune demande au soutien au changement de menu",
+     "text": "Une plateforme marketing SaaS complexe rendue simple pour les experts et les novices. Nom du client sous NDA.",
+     "to": "cas-market"
     },
     {
-     "img": "trouve-un-stage.jpg",
+     "img": "halden-hero.jpg",
+     "alt": "Portail client de Halden Wealth : valeur marchande totale, répartition entre les comptes et croissance du portefeuille",
+     "title": "Halden Wealth",
+     "result": "Fintech · améliorations livrées sur le web et le mobile",
+     "text": "La finance personnelle rendue simple pour tout le monde, même sans bagage financier. Nom du client sous NDA.",
+     "to": "cas-halden"
+    },
+    {
+     "img": "mcq-card-fr.jpg",
+     "alt": "Plateforme SaaS « Collections » du Musée de la civilisation",
+     "title": "« Collections » — Musée de la civilisation",
+     "result": "Lancement SaaS · finaliste aux prix OCTAS",
+     "text": "Lancement de la plateforme SaaS du musée.",
+     "to": "cas-mcq"
+    },
+    {
+     "img": "pharmy-card.jpg",
+     "alt": "Plateforme de recherche d'études cliniques Pharmy",
+     "title": "Pharmy",
+     "result": "+48 % de candidats potentiels",
+     "text": "Des microsites d'études éparpillés réunis en une seule plateforme de recherche. Nom du client sous NDA.",
+     "to": "cas-pharmy"
+    },
+    {
+     "img": "trouve-un-stage-card.jpg",
      "url": "https://www.behance.net/gallery/158180737/Watson-Trouveunstagecom-New-Webapp-Launch",
      "alt": "Plateforme SaaS « Trouve un stage »",
      "title": "« Trouve un stage »",
      "result": "Lancement SaaS · gagnant du prix Osentreprendre",
      "text": "Lancement de la plateforme SaaS de recherche de stages."
-    },
-    {
-     "img": "portfolio/logo-dialog-insight.png",
-     "logo": true,
-     "alt": "Logo de Dialog Insight",
-     "title": "Dialog Insight",
-     "result": "25+ entrevues clients",
-     "text": "Refonte de l'architecture d'information d'une plateforme SaaS de marketing numérique. Malgré l'ampleur du changement, l'adoption a été fluide : l'équipe de support client a reçu très peu d'appels de plaintes."
     }
    ],
    "withAwards": true
@@ -350,7 +366,7 @@
    "h2": "Projets *phares*",
    "items": [
     {
-     "img": "pharmy-hub.jpg",
+     "img": "pharmy-card.jpg",
      "alt": "Plateforme de recherche d'études cliniques Pharmy",
      "title": "Pharmy",
      "result": "+48 % de candidats potentiels",

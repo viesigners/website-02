@@ -1,7 +1,7 @@
 {
  "meta": {
-  "title": "Création de site web professionnel | Viesigners — UX/UI & CRO",
-  "description": "Sites web professionnels qui bâtissent votre notoriété et convertissent : structure, design UX/UI, rédaction stratégique. Plus de 600 projets livrés.",
+  "title": "Création de site web à Québec et Vancouver | Viesigners",
+  "description": "Agence web à Québec et Vancouver : sites web professionnels qui bâtissent votre notoriété et convertissent. Structure, design UX/UI, rédaction stratégique. Plus de 600 projets réalisés par nos fondateurs.",
   "h1": "Conception et développement de sites web"
  },
  "service": {
@@ -15,7 +15,7 @@
    "tagH1": true,
    "tag": "Conception et développement de sites web",
    "h1": "Enracinez votre *notoriété* et prenez la place qui vous revient",
-   "lead": "Nous avons livré plus de 600 projets numériques et conseillé des géants comme Dell, Nerf et HP durant nos 30 années d'expérience combinée. La qualité de nos sites a été reconnue par Awwwards.",
+   "lead": "Au fil de plus de 32 années d'expérience combinée, nos fondateurs ont réalisé plus de 600 projets numériques, dont certains pour des géants comme Dell, Nerf et HP. Des sites qu'ils ont conçus ont été reconnus par Awwwards.",
    "guarantee": "Augmentation de la performance garantie!",
    "ctas": [
     {
@@ -40,7 +40,7 @@
     },
     {
      "b": "Preuve :",
-     "t": "plus de 600 projets numériques livrés; qualité reconnue par Awwwards."
+     "t": "plus de 600 projets numériques réalisés par nos fondateurs, dont certains reconnus par Awwwards."
     },
     {
      "b": "Approche :",
@@ -77,7 +77,7 @@
     },
     {
      "h": "Développement web",
-     "p": "Des pages rapides et évolutives, stratégiquement adaptées aux plateformes mobiles, pensées pour que vous puissiez les faire évoluer."
+     "p": "Des pages rapides et évolutives, stratégiquement adaptées aux plateformes mobiles, pensées pour que vous puissiez les faire évoluer avec la technologie qui vous convient."
     },
     {
      "h": "Fondations SEO et GEO",
@@ -87,7 +87,64 @@
      "h": "Mesure et optimisation",
      "p": "Suivi des conversions en place dès le lancement, afin de repérer les points de friction et de les corriger avec des données plutôt qu'avec des intuitions."
     }
-   ]
+   ],
+   "tech": {
+    "label": "Technologies avec lesquelles nous travaillons",
+    "items": [
+     {
+      "id": "claude",
+      "name": "Claude Code"
+     },
+     {
+      "id": "nextdotjs",
+      "name": "Next.js"
+     },
+     {
+      "id": "react",
+      "name": "React"
+     },
+     {
+      "id": "astro",
+      "name": "Astro"
+     },
+     {
+      "id": "sanity",
+      "name": "Sanity"
+     },
+     {
+      "id": "contentful",
+      "name": "Contentful"
+     },
+     {
+      "id": "strapi",
+      "name": "Strapi"
+     },
+     {
+      "id": "wordpress",
+      "name": "WordPress"
+     },
+     {
+      "id": "shopify",
+      "name": "Shopify"
+     },
+     {
+      "id": "wix",
+      "name": "Wix"
+     },
+     {
+      "id": "squarespace",
+      "name": "Squarespace"
+     },
+     {
+      "id": "webflow",
+      "name": "Webflow"
+     },
+     {
+      "id": "framer",
+      "name": "Framer"
+     }
+    ]
+   }
   },
   {
    "type": "process",
@@ -143,7 +200,7 @@
    "items": [
     {
      "n": "600+",
-     "t": "projets numériques livrés pour des entreprises de toutes tailles"
+     "t": "projets numériques réalisés par nos fondateurs, pour des entreprises de toutes tailles"
     },
     {
      "n": "5×",
@@ -199,6 +256,13 @@
    "q": "Quelle est la différence entre un site web et une landing page?",
    "a": [
     "Un site web présente l'ensemble de votre entreprise et répond à plusieurs intentions. Une [landing page](@landing-pages) est une page unique, conçue pour une seule action (demander une soumission, réserver un appel). Les deux se complètent."
+   ]
+  },
+  {
+   "q": "Avec quelles technologies concevez-vous vos sites web?",
+   "a": [
+    "Nous travaillons avec la technologie qui vous convient : Claude Code, Next.js / React, Astro, Sanity, Contentful et Strapi, WordPress, Shopify, Wix, Squarespace, Webflow et Framer.",
+    "Nous vous recommandons la bonne selon ce que votre équipe doit pouvoir modifier elle-même, votre budget et vos projets de croissance."
    ]
   },
   {

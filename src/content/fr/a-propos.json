@@ -9,7 +9,7 @@
       "type": "page-hero",
       "tag": "À propos de Viesigners : une agence UX/UI dirigée par ses fondateurs",
       "h1": "Travaillez directement avec les deux experts qui rendent votre croissance *presque injuste*",
-      "lead": "Viesigners, ce sont Charles-Erick et Jean-François BG, Les Frères BG. Ils cumulent plus de 30 années d'expérience en UX/UI et en optimisation du taux de conversion, et ont conseillé plus de 600 entreprises, dont des géants comme Disney, Marvel, Hasbro et Dell.",
+      "lead": "Viesigners, ce sont Charles-Erick et Jean-François BG, Les Frères BG. Ils cumulent plus de 32 années d'expérience en UX/UI et en optimisation du taux de conversion, et ont réalisé plus de 600 projets, dont certains pour des géants comme Disney, Marvel, Hasbro et Dell.",
       "ctas": [
         {
           "label": "Parlons-nous!",
@@ -110,7 +110,11 @@
         },
         {
           "k": "Reconnaissances",
-          "v": "Projets reconnus par Awwwards, OCTAS, Osentreprendre et Gartner."
+          "v": "Leurs projets ont été reconnus par Awwwards, les OCTAS, Osentreprendre et Gartner (Charles-Erick), ainsi que par la GDC, les Best Mobile App Awards, les Communicator Awards, l'Indie Prize, les prix Tillywig et Boomerang (Jean-François)."
+        },
+        {
+          "k": "Historique",
+          "v": "Anciennement UX for the Planet (uxfortheplanet.com). En 2026, elle est devenue Viesigners, son évolution directe : nous avons uni nos racines en design UX à notre expertise en marketing numérique."
         }
       ]
     },
@@ -137,6 +141,12 @@
       "q": "Où voir des exemples du travail des fondateurs?",
       "a": [
         "Le [profil de Charles-Erick](@cebg) présente ses études de cas et ses projets, et le [profil Toptal de Jean-François](https://www.toptal.com/designers/resume/jean-francois-b-g#XAEE74) présente les siens."
+      ]
+    },
+    {
+      "q": "Viesigners est-elle la même entreprise que UX for the Planet?",
+      "a": [
+        "Oui. Viesigners est l'évolution directe de UX for the Planet (uxfortheplanet.com). En 2026, nous avons uni nos racines en design UX à notre expertise en marketing numérique pour bâtir une agence intégrée, axée sur le design haut de gamme, l'optimisation du taux de conversion et le conseil en croissance."
       ]
     }
   ]

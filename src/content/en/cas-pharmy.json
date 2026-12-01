@@ -2,14 +2,26 @@
  "meta": {
   "title": "Pharmy Case Study: One Searchable Clinical Trial Platform | Viesigners",
   "description": "How Charles-Erick BG led the UX of one searchable clinical trial platform and tested a two-step form on real traffic.",
-  "h1": "Pharmy case study"
+  "h1": "Turning scattered trial microsites into a searchable platform built to recruit more participants"
  },
+ "article": true,
+ "published": "2026-11-12",
+ "author": "charles-erick",
+ "image": "work/pharmy-search.jpg",
+ "ogImage": "og-pharmy.jpg",
+ "about": [
+  "UX design",
+  "Conversion rate optimization (CRO)",
+  "A/B testing",
+  "Information architecture",
+  "Clinical trial recruitment"
+ ],
  "sections": [
   {
    "type": "cd-hero",
    "tag": "Case study · Healthcare",
    "h1": "Turning scattered trial microsites into a searchable platform *built to recruit more participants*",
-   "img": "work/pharmy-hub.jpg",
+   "img": "work/pharmy-search.jpg",
    "alt": "Clinical trial search interface with results listed beside a map",
    "glance": [
     {
@@ -28,7 +40,7 @@
      "k": "Activities",
      "v": "UX audit, insight synthesis, A/B testing, information architecture, form design",
      "more": {
-      "n": 6,
+      "n": 7,
       "to": "what-i-did",
       "label": "See all activities"
      }
@@ -83,7 +95,12 @@
       "Information architecture",
       "Wireframing",
       "Form design",
-      "Design direction"
+      "Copywriting",
+      {
+       "t": "Graphic design",
+       "label": "About the graphic design",
+       "info": "I refreshed the look and feel of these screens myself for this case study. The original visual design may differ."
+      }
      ],
      "id": "what-i-did"
     },
@@ -228,9 +245,9 @@
      ],
      "shots": [
       {
-       "label": "Wireframe: form step 1 on mobile",
-       "alt": "Mobile wireframe of the first form step: a two-step stepper, eligibility questions and a See if you qualify button",
-       "img": "work/pharmy-wf-form-en.jpg",
+       "label": "Mockup: form step 1 on mobile",
+       "alt": "Mobile mockup of the first form step: four eligibility questions with no personal details, a progress bar and a See if you qualify button",
+       "img": "work/pharmy-form-en.jpg",
        "phone": true
       }
      ]
@@ -260,9 +277,10 @@
      ],
      "shots": [
       {
-       "label": "Community invitation",
-       "alt": "Invitation to join the community",
-       "img": "work/pharmy-community.jpg"
+       "label": "Mockup: community invitation on mobile",
+       "alt": "Mobile mockup of the community invitation: a message for people who don’t qualify, then the invitation to join the community and its benefits",
+       "img": "work/pharmy-community-m-en.jpg",
+       "phone": true
       }
      ]
     },
@@ -292,18 +310,18 @@
      "shots": [
       {
        "label": "Homepage",
-       "alt": "Clinical trial platform homepage with reasons to participate",
-       "img": "work/pharmy-home.jpg"
-      },
-      {
-       "label": "How it works",
-       "alt": "How clinical studies work page",
-       "img": "work/pharmy-how.jpg"
+       "alt": "Platform home page: trial search, reasons to participate, the community invitation and the latest studies",
+       "img": "work/pharmy-home-new.jpg"
       },
       {
        "label": "Conditions",
-       "alt": "Conditions page with A to Z navigation",
-       "img": "work/pharmy-conditions.jpg"
+       "alt": "Conditions page: an A to Z index and, for each condition, a short definition with links to learn more and see related trials",
+       "img": "work/pharmy-conditions-new.jpg"
+      },
+      {
+       "label": "Glossary",
+       "alt": "Glossary page with expandable terms",
+       "img": "work/pharmy-glossary.jpg"
       }
      ],
      "shotsCls": "cd-shots--stack"
@@ -333,15 +351,15 @@
      ],
      "shots": [
       {
-       "label": "Map with clusters",
-       "alt": "Map of Canada and the United States with trial clusters showing 23, 12 and 6 trials",
-       "img": "work/pharmy-map-clusters.jpg",
+       "label": "Mobile mockup: List view",
+       "alt": "Mobile mockup of the results: six trials found at three clinics, trial cards and a Show map button",
+       "img": "work/pharmy-m-results.jpg",
        "phone": true
       },
       {
-       "label": "Wireframe: marker clicked on mobile",
-       "alt": "Mobile wireframe of a map marker clicked: the clinic and its trials open above the pin",
-       "img": "work/pharmy-wf-map-en.jpg",
+       "label": "Mobile mockup: Map view",
+       "alt": "Mobile mockup of a map marker clicked: the clinic, its address and its trials open above the pin",
+       "img": "work/pharmy-map-m-en.jpg",
        "phone": true
       }
      ]
@@ -377,21 +395,21 @@
    "h2": "The same journey *on a phone*",
    "shots": [
     {
-     "label": "Latest studies",
-     "alt": "Mobile list of the latest clinical studies",
-     "img": "work/pharmy-m-studies.jpg",
+     "label": "Home page",
+     "alt": "Mobile mockup of the top of the home page: the headline, key figures, trial search and the start of Why participate",
+     "img": "work/pharmy-m-home.jpg",
      "phone": true
     },
     {
      "label": "Conditions, A to Z",
-     "alt": "Mobile A to Z navigation of conditions",
-     "img": "work/pharmy-m-conditions.jpg",
+     "alt": "Mobile mockup of the conditions page: an A to Z index, then condition cards grouped by letter",
+     "img": "work/pharmy-m-conditions-new.jpg",
      "phone": true
     },
     {
      "label": "Glossary",
-     "alt": "Mobile glossary page",
-     "img": "work/pharmy-m-glossary.jpg",
+     "alt": "Mobile mockup of the glossary: a glossary search and expandable terms, with Auto-immune disease open to show its definition",
+     "img": "work/pharmy-m-glossary-new.jpg",
      "phone": true
     }
    ]

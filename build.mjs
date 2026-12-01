@@ -48,6 +48,12 @@ function imgSize(rel) {
       i += 2 + b.readUInt16BE(i + 2);
     }
   }
+  if (rel.endsWith('.webp')) { // RIFF/WEBP: extended (VP8X), lossy (VP8 ) or lossless (VP8L)
+    const k = b.toString('ascii', 12, 16);
+    if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (k === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+  }
   const svg = fs.readFileSync(p, 'utf8');
   const m = svg.match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/) || svg.match(/<svg[^>]*\swidth="([\d.]+)(?:px)?"[^>]*\sheight="([\d.]+)(?:px)?"/);
   return m ? [+(+m[1]).toFixed(2), +(+m[2]).toFixed(2)] : [200, 60];
@@ -70,6 +76,9 @@ const ROUTES = {
   coaching: { fr: 'conseil-affaires-web', en: 'business-advisory' },
   'cas-saas': { fr: 'etudes-de-cas/saas-b2b-ia', en: 'case-studies/b2b-ai-saas' }, // lives under its type (Case studies), not under /blog/
   'cas-pharmy': { fr: 'etudes-de-cas/pharmy', en: 'case-studies/pharmy' }, // lives under its type (Case studies)
+  'cas-halden': { fr: 'etudes-de-cas/halden-wealth', en: 'case-studies/halden-wealth' }, // Halden Wealth (pseudonym, client under NDA). meta.unlisted: true would keep a case study out of the case-study listings
+  'cas-mcq': { fr: 'etudes-de-cas/musee-de-la-civilisation', en: 'case-studies/musee-de-la-civilisation' },
+  'cas-market': { fr: 'etudes-de-cas/market-inc', en: 'case-studies/market-inc' }, // Market Inc. is a pseudonym (NDA)
   publicite: { fr: 'publicite-numerique', en: 'digital-advertising' },
   'medias-sociaux': { fr: 'medias-sociaux', en: 'social-media' },
   'seo-geo': { fr: 'seo-geo', en: 'seo-geo' },
@@ -83,10 +92,13 @@ const ROUTES = {
   'marque-blanche': { fr: 'partenaire-marque-blanche', en: 'white-label-partner' },
   privacy: { fr: 'politique-de-confidentialite', en: 'privacy-policy' },
   terms: { fr: 'conditions-generales', en: 'terms-of-use' },
+  fractional: { fr: 'design-produit-fractionnel', en: 'fractional-product-design' }, // ongoing product design, priced by role × hours (slider)
+  audit: { fr: 'diagnostic-ux-conversion-retention', en: 'ux-conversion-retention-diagnostic' }, // free 20-min diagnostic call (lead magnet), booked on cal.com; key kept as 'audit'
+  'jouets-jeux': { fr: 'secteurs/jouets-jeux-divertissement', en: 'industries/toys-games-entertainment' }, // industry page (toys, games, entertainment)
   merci: { fr: 'merci', en: 'thank-you' }, // shown after a form submission: noindex, never linked
   actualites: BLOG, // blog: articles + case studies, one filter page per category (the key stays neutral; the name lives in _site.json nav)
 };
-const CASE_KEYS = ['cas-saas', 'cas-pharmy']; // rich case-study pages (casestudy format) listed under Resources > Case studies
+const CASE_KEYS = ['cas-saas', 'cas-pharmy', 'cas-mcq', 'cas-halden', 'cas-market']; // rich case-study pages (casestudy format) listed under Resources > Case studies
 /* old public addresses that now forward to their new page (same model as the profile redirect) */
 const MOVED = [
   { from: { fr: 'design-de-produit/etude-de-cas-saas-b2b-ia', en: 'product-design/b2b-ai-saas-case-study' }, to: 'cas-saas' },
@@ -102,8 +114,8 @@ const catSlug = (key, lang) => RES_CATS[lang]?.find((k) => k.key === key)?.slug 
    Edit "hidden" in src/config.json to bring them back (empty list = everything visible). */
 const HIDDEN = new Set(CFG.hidden || []);
 const isHidden = (key) => (key === 'post' || key.startsWith('post:') ? HIDDEN.has('actualites') || HIDDEN.has(key) : HIDDEN.has(key));
-const SERVICE_KEYS = ['sites-web', 'landing-pages', 'design-produit', 'coaching', 'publicite', 'medias-sociaux', 'seo-geo', 'copywriting'];
-const MAIN_SERVICE_KEYS = ['sites-web', 'landing-pages', 'design-produit', 'coaching']; // menu and footer stay short: the rest lives on the services hub
+const SERVICE_KEYS = ['sites-web', 'landing-pages', 'design-produit', 'fractional', 'audit', 'coaching', 'publicite', 'medias-sociaux', 'seo-geo', 'copywriting'];
+const MAIN_SERVICE_KEYS = ['sites-web', 'landing-pages', 'design-produit', 'fractional', 'coaching']; // menu and footer stay short: the rest lives on the services hub
 const POSTS = { fr: [], en: [] };            // filled at load
 let CURRENT_POST_SLUGS = {};                 // key -> {fr,en}
 let POST_CATS = {};                          // key -> category key (an article's address starts with its type)
@@ -116,6 +128,12 @@ const url = (key, lang) => {
 const abs = (u) => ORIGIN + (BASE && !(u === BASE || u.startsWith(BASE + '/')) ? BASE : '') + u;
 
 /* ----------------------------- text formatting ---------------------------- */
+/* prices: content writes them in US dollars as {$1987} (a price) or {$160:h} (an hourly rate). The HTML shows USD;
+   the currency selector (site.js) converts them with the rates in config.json, rounded DOWN: prices to the hundred,
+   hourly rates to the nearest 5. The same rules live here (USD) and in site.js (CAD, EUR). */
+const CUR_SIGNS = { USD: ['US$', '$ US'], CAD: ['CA$', '$ CA'], EUR: ['€', '€'] };
+const fmtCur = (n, cur, lang) => (lang === 'fr' ? `${n.toLocaleString('fr-CA')} ${CUR_SIGNS[cur][1]}` : `${CUR_SIGNS[cur][0]}${n.toLocaleString('en-CA')}`);
+const moneyTok = (h, lang) => h.replace(/\{\$(\d+)(:h)?\}/g, (_, n, hr) => `<span class="money" data-usd="${n}"${hr ? ' data-h' : ''}>${fmtCur(+n, 'USD', lang)}</span>`);
 function fmt(s, lang) {
   if (s == null) return '';
   let h = esc(s);
@@ -125,16 +143,28 @@ function fmt(s, lang) {
   h = h.replace(/\[([^\]]+)\]\((mailto:[^)]+)\)/g, '<a href="$2">$1</a>');
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   h = h.replace(/\*([^*]+)\*/g, '<em class="acc">$1</em>');
-  if (lang === 'fr') h = h.replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ');
-  return h;
+  if (lang === 'fr') h = h.replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (?=\d{3}\b)/g, '$1 ').replace(/(\d) \$/g, '$1 $'); // keep "12 000 $" on one line
+  return moneyTok(h, lang);
 }
-const plain = (s = '') => String(s).replace(/\{year\}/g, YEAR).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1');
+const plain = (s = '') => String(s).replace(/\{\$(\d+)(:h)?\}/g, (_, n) => `US$${Number(n).toLocaleString('en-US')}`).replace(/\{year\}/g, YEAR).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1');
 const CDICO = {
   trust: '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.4 2c-.7.4-1.2.9-1.2 1.7"/><path d="M12 16.2h.01"/></svg>',
   form: '<svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h7M8.5 17.5h4"/></svg>',
   time: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 2.2M9.5 2.5h5"/></svg>',
   idea: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg>',
   copies: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/><path d="M11 12.5h6M11 16h4"/></svg>',
+  drawers: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M10 6.4h4M10 12h4M10 17.6h4"/></svg>',
+  related: '<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>',
+  import: '<svg viewBox="0 0 24 24"><path d="M12 3v11.5M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 14.5v3.5a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></svg>',
+  menu: '<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
+  onboard: '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.9-6 6.5-6 1.6 0 3 .5 4.1 1.3"/><path d="M18.5 13v6M15.5 16h6"/></svg>',
+  support: '<svg viewBox="0 0 24 24"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1.4-1.5 2-3.5 2h-2"/></svg>',
+  growth: '<svg viewBox="0 0 24 24"><path d="M3.5 17.5l5.5-5.5 4 4 7.5-7.5"/><path d="M15 8.5h5.5V14"/></svg>',
+  entry: '<svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="12" r="2"/><path d="M7 5c5 0 5 7 10 7M7 19c5 0 5-7 10-7M7 12h10"/><path d="M15 9.5l2.5 2.5-2.5 2.5"/></svg>',
+  cards: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>',
+  sliders: '<svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+  parallel: '<svg viewBox="0 0 24 24"><path d="M4 8h13M4 16h13"/><path d="M14.5 5l3 3-3 3M14.5 13l3 3-3 3"/></svg>',
+  templates: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M10 9v11.5"/><path d="M13 13h4.5M13 16.5h3"/></svg>',
 };
 const ico = (n, cls = '') => `<svg aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''}><use href="#i-${n}"/></svg>`;
 const sparks = (n = 3) => Array.from({ length: n }, () => ico('spark', 'spark')).join('');
@@ -143,25 +173,30 @@ const sparks = (n = 3) => Array.from({ length: n }, () => ico('spark', 'spark'))
 const R = {};
 const rv = (d = 0) => ` class="rv" style="--d:${d}s"`;
 function secHead(s, c, type, { id = '', h2 = s.h2, label = c.T.labels?.[type] } = {}) {
-  return `<div class="sec-head"><div class="sec-head__side">${label ? `<p class="label rv">${esc(label)}</p>` : ''}${s.lead ? `<p class="lead rv" style="--d:.08s">${fmt(s.lead, c.lang)}</p>` : ''}</div>${((h) => (s.sub ? `<div class="sec-head__main">${h}<p class="sec-head__sub rv" style="--d:.08s">${fmtT(s.sub, c.lang)}</p></div>` : h))(h2 ? `<h2${id ? ` id="${id}"` : ''} class="rv" style="--d:.04s">${fmt(h2, c.lang)}</h2>` : '')}</div>`;
+  return `<div class="sec-head"><div class="sec-head__side">${label ? `<p class="label rv">${esc(label)}</p>` : ''}${s.lead ? s.lead.split('\n').map((l) => `<p class="lead rv" style="--d:.08s">${fmt(l, c.lang)}</p>`).join('') : ''}</div>${((h) => (s.sub ? `<div class="sec-head__main">${h}<p class="sec-head__sub rv" style="--d:.08s">${fmtT(s.sub, c.lang)}</p></div>` : h))(h2 ? `<h2${id ? ` id="${id}"` : ''} class="rv" style="--d:.04s">${fmt(h2, c.lang)}</h2>` : '')}</div>`;
 }
 const splitLabel = (c, type) => (c.T.labels?.[type] ? `<p class="label rv">${esc(c.T.labels[type])}</p>` : '');
 
-R['hero-home'] = (s, c) => {
-  const { lang, T } = c;
+/* scrolling logo strip (home hero, and any page hero that lists "logos"): the row is repeated so the loop never shows a gap;
+   only the first copy keeps its alt text */
+const logoStrip = (s) => {
   const logos = s.logos.map((l) => img(`logo-${l.id}.${l.ext || 'png'}`, l.alt, { lazy: false, cls: (([w, h]) => (w / h > 4.2 ? 'wide' : ''))(IMG_CACHE[`logo-${l.id}.${l.ext || 'png'}`] ||= imgSize(`logo-${l.id}.${l.ext || 'png'}`)) }));
   const dup = logos.map((x) => x.replace(/alt="[^"]*"/, 'alt=""'));
+  return `<div class="logos">
+      <div class="logos__head"><p class="label">${esc(s.advised)}</p>${s.more ? `<span class="more">${esc(s.more)}</span>` : ''}</div>
+      <div class="logos__mask" role="group" aria-label="${esc(s.logosLabel)}"><div class="logos__row">${logos.join('')}<span aria-hidden="true" style="display:contents">${dup.join('')}</span>${dup.join('')}${dup.join('')}</div></div>
+    </div>`;
+};
+R['hero-home'] = (s, c) => {
+  const { lang, T } = c;
   return `<section class="hero" aria-labelledby="h1">
   <div class="hero__art" aria-hidden="true"><div class="hero__dots"></div></div>
   <div class="wrap">
     <h1 id="h1" class="label">${fmt(s.tag, lang)}</h1>
     <h2 class="hero__title">${fmt(s.h1, lang)}</h2>
     <p class="hero__lead">${fmt(s.lead, lang)}</p>
-    <div class="hero__cta"><a class="pill" href="${url('contact', lang)}">${esc(s.cta)}</a></div>
-    <div class="logos">
-      <div class="logos__head"><p class="label">${esc(s.advised)}</p>${s.more ? `<span class="more">${esc(s.more)}</span>` : ''}</div>
-      <div class="logos__mask" role="group" aria-label="${esc(s.logosLabel)}"><div class="logos__row">${logos.join('')}<span aria-hidden="true" style="display:contents">${dup.join('')}</span>${logos.map((x) => x.replace(/alt="[^"]*"/, 'alt=""')).join('')}${dup.join('')}</div></div>
-    </div>
+    <div class="hero__cta"><a class="pill" href="${url(s.ctaTo || 'contact', lang)}">${esc(s.cta)}</a></div>
+    ${logoStrip(s)}
   </div>
 </section>`;
 };
@@ -176,7 +211,7 @@ R['page-hero'] = (s, c) => {
   const parents = c.crumbs.slice(1, c.activeTab ? -2 : -1);
   const last = isArticle ? '' : s.tag ? (s.tagH1 ? `<h1 id="h1">${fmt(s.tag, lang)}</h1>` : `<p>${fmt(s.tag, lang)}</p>`) : '';
   const trail = trailHtml(c, parents, last);
-  const ctas = (s.ctas || []).filter((b) => !(b.to.startsWith('@') && isHidden(b.to.slice(1)))).map((b) => `<a class="pill ${b.style === 'ghost' ? 'pill--ghost' : b.style === 'violet' ? 'pill--violet' : ''}" href="${b.to.startsWith('@') ? url(b.to.slice(1), lang) : b.to}"${/^https?:/.test(b.to) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('');
+  const ctas = (s.ctas || []).filter((b) => !(b.to.startsWith('@') && isHidden(b.to.slice(1)))).map((b) => `<a class="pill ${b.style === 'ghost' ? 'pill--ghost' : b.style === 'violet' ? 'pill--violet' : ''}" href="${b.need ? contactUrl(c, b.need) : b.to.startsWith('@') ? url(b.to.slice(1), lang) : b.to}"${/^https?:/.test(b.to) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('');
   const brief = s.brief ? `<aside class="brief rv" aria-labelledby="brief-t" style="--d:.15s"><h2 id="brief-t">${esc(T.brief)}</h2><ul>${s.brief.map((i) => `<li>${ico('check')}<span>${i.b ? `<strong>${fmt(i.b, lang)}</strong> ` : ''}${fmtT(i.t, lang)}</span></li>`).join('')}</ul>${s.briefCta ? `<p class="brief__cta"><a class="link-arrow" href="${contactUrl(c, s.briefCta.need)}">${esc(s.briefCta.label)} ${ico('arrow')}</a></p>` : ''}<p class="upd">${esc(T.updated)} <time datetime="${page.updated || BUILD_DATE}">${new Date(page.updated || BUILD_DATE).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p></aside>` : '';
   return `<section class="phero${s.compact ? ' phero--compact' : ''}" aria-labelledby="h1"><div class="wrap">
   <div class="phero__grid">
@@ -189,7 +224,8 @@ R['page-hero'] = (s, c) => {
       <div class="phero__actions">${ctas}</div>
     </div>
     ${brief}
-  </div></div></section>`;
+  </div>
+  ${s.logos ? logoStrip(s) : ''}</div></section>`;
 };
 
 R.statement = (s, c) => `<section class="section statement${s.wide ? ' statement--wide' : ''}${s.checks ? ' statement--rich' : ''}"><div class="wrap">
@@ -201,6 +237,20 @@ R.statement = (s, c) => `<section class="section statement${s.wide ? ' statement
     </div>
     ${s.checks ? `<ul class="checks">${s.checks.map((k) => `<li class="rv">${ico('check')}<span>${fmt(k, c.lang)}</span></li>`).join('')}</ul>` : ''}
   </div>` : ''}
+</div></section>`;
+
+/* highlighted option: a navy panel that stands out from the page without a "featured" label;
+   the right side shows the two designers working in parallel (one track each) */
+R['feature-band'] = (s, c) => `<section class="section section--tight"><div class="wrap">
+  <div class="fband rv">
+    <div class="fband__text">
+      ${s.tag ? `<p class="eyebrow-tag">${esc(s.tag)}</p>` : ''}
+      <h2>${fmt(s.text, c.lang)}</h2>
+      ${(s.prose || []).map((p) => `<p>${fmt(p, c.lang)}</p>`).join('')}
+      ${s.cta && !isHidden(s.cta.to.slice(1)) ? `<a class="pill pill--violet" href="${url(s.cta.to.slice(1), c.lang)}">${esc(s.cta.label)}</a>` : ''}
+    </div>
+    ${s.tracks ? `<div class="fband__tracks" aria-hidden="false">${s.tracks.map((t, k) => `<div class="fband__track" style="--d:${k * .25}s"><span class="fband__who">${esc(t.who)}</span><b>${fmt(t.h, c.lang)}</b>${t.p ? `<span class="fband__detail">${fmt(t.p, c.lang)}</span>` : ''}<span class="fband__bar"><i></i></span></div>`).join('')}${s.together ? `<p class="fband__together">${fmt(s.together, c.lang)}</p>` : ''}</div>` : ''}
+  </div>
 </div></section>`;
 
 R.legal = (s, c) => `<section class="section legal"><div class="wrap">
@@ -307,9 +357,14 @@ R.stats = (s, c) => `<section class="section"><div class="wrap">
 
 R.work = (s, c) => `<section class="section"${s.id ? ` id="${s.id}"` : ''}><div class="wrap">
   ${secHead(s, c, 'work')}
-  <div class="work${s.even ? ' work--even' : ''}">${s.items.map((i, k) => `<figure class="work__item rv" style="--d:${(k % 3) * .07}s">${img('work/' + i.img, i.alt, { sizes: k === 0 ? '(min-width:760px) 66vw, 100vw' : '(min-width:760px) 33vw, 100vw' })}<figcaption><b>${esc(i.title)}</b>${i.result ? `<span>${esc(i.result)}</span>` : ''}${i.desc ? `<p>${fmt(i.desc, c.lang)}</p>` : ''}</figcaption></figure>`).join('')}</div>
+  <div class="work${s.even ? ' work--even' : ''}">${s.items.map((i, k) => `<figure class="work__item${i.to && !isHidden(i.to) ? ' work__item--link' : ''} rv" style="--d:${(k % 3) * .07}s${CFG.workSat?.[i.img] != null ? `;--sat:${CFG.workSat[i.img]}` : ''}">${i.to && !isHidden(i.to) ? `<a class="work__link" href="${url(i.to, c.lang)}" aria-label="${esc(i.title)}"></a>` : ''}${img('work/' + i.img, i.alt, { sizes: k === 0 ? '(min-width:760px) 66vw, 100vw' : '(min-width:760px) 33vw, 100vw' })}<figcaption><b>${esc(i.title)}</b>${i.result ? `<span>${esc(i.result)}</span>` : ''}${i.desc ? `<p>${fmt(i.desc, c.lang)}</p>` : ''}${i.to && !isHidden(i.to) ? `<i class="work__go" aria-hidden="true">${ico('arrow')}</i>` : ''}</figcaption></figure>`).join('')}${s.more ? `<div class="work__more rv" style="--d:.14s"><p class="label">${esc(s.more.label)}</p><ul>${s.more.items.map((i) => `<li><b>${esc(i.name)}</b><span>${esc(i.what)}</span></li>`).join('')}</ul>${s.more.end ? `<p class="work__more-end">${esc(s.more.end)}</p>` : ''}</div>` : ''}</div>
   ${s.awards ? `<div class="awards rv"><span class="press__label">${esc(s.awards.label)}</span>${s.awards.items.map((p) => img(p.file, p.alt)).join('')}</div>` : ''}
   ${s.cta && !isHidden(s.cta.to) ? `<p style="margin-top:2.5rem"><a class="pill pill--violet" href="${url(s.cta.to, c.lang)}">${esc(s.cta.label)}</a></p>` : ''}
+</div></section>`;
+
+R.awards = (s, c) => `<section class="section"${s.id ? ` id="${s.id}"` : ''}><div class="wrap">
+  ${secHead(s, c, 'awards')}
+  <ul class="prizes">${s.items.map((i, k) => `<li class="prize rv" style="--d:${(k % 3) * .07}s">${i.logo ? `<span class="prize__logo" role="img" aria-label="${esc(i.name)}" style="--logo:url('/assets/img/${i.logo}')"></span>` : i.logoText ? `<span class="prize__logo prize__logo--text" aria-hidden="true">${esc(i.logoText)}</span>` : ''}<p class="prize__status">${esc(i.status)}</p><h3>${esc(i.name)}</h3><p class="prize__cat">${esc(i.cat)}</p><p class="prize__proj"><b>${esc(i.project)}</b>${i.kind ? `<span>${esc(i.kind)}</span>` : ''}</p></li>`).join('')}</ul>
 </div></section>`;
 
 R.fit = (s, c) => {
@@ -321,7 +376,7 @@ R.fit = (s, c) => {
     <div class="fit__col fit__col--yes rv"><h3>${fmt(s.yes.h, lang)}</h3><ul>${li(s.yes.items, 'check')}</ul></div>
     <div class="fit__col fit__col--no rv" style="--d:.1s"><h3>${fmt(s.no.h, lang)}</h3><ul>${li(s.no.items, 'x')}</ul></div>
   </div>
-  ${s.foot ? `<div class="fit__foot rv"><p>${fmt(s.foot.p, lang)}</p><a class="pill pill--violet" href="${s.foot.href || url(s.foot.to, lang)}">${esc(s.foot.label)}</a></div>` : ''}
+  ${s.foot ? `<div class="fit__foot rv"><p>${fmt(s.foot.p, lang)}</p><a class="pill pill--violet" href="${s.foot.href || (s.foot.need ? contactUrl(c, s.foot.need) : url(s.foot.to, lang))}"${s.foot.href ? ' target="_blank" rel="noopener"' : ''}>${esc(s.foot.label)}</a></div>` : ''}
   ${s.partner && !isHidden(s.partner.to) ? `<article class="casecard casecard--word rv"><a class="more" href="${url(s.partner.to, lang)}" aria-label="${esc(s.partner.label)}"></a><div class="casecard__n"><p class="eyebrow-tag">${esc(s.partner.tag)}</p><b>${esc(s.partner.word)}</b></div><div class="casecard__body"><h3>${fmt(s.partner.h, lang)}</h3><p>${fmt(s.partner.p, lang)}</p><span class="link-arrow">${esc(s.partner.label)} ${ico('arrow')}</span></div></article>` : ''}
 </div></section>`;
 };
@@ -337,7 +392,7 @@ R.testimonials = (s, c) => {
   const items = s.items.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')); // newest first
   return `<section class="section" id="temoignages"${s.tab ? ' data-role-section' : ''}><div class="wrap">
   ${secHead({ h2: s.h2 }, c, 'testimonials')}
-  <div class="tgrid">${items.map((t, k) => `<figure class="tcard rv" style="--d:${(k % 3) * .06}s"><blockquote lang="${t.lang}">${t.stars ? `<div class="stars" role="img" aria-label="${t.stars} / 5">${'★'.repeat(t.stars)}</div>` : ''}${t.title ? `<h3 class="tq">${esc(t.title)}</h3>` : ''}${t.text ? t.text.split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('') : ''}</blockquote>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : t.translatedFrom ? `<p class="tnote">${esc(c.T.translatedFrom[t.translatedFrom])}</p>` : ''}<figcaption><span class="who"><b>${esc(t.name)}</b>${(t.role || t.company) ? `<span>${esc([t.role, t.company ? `${t.role ? (t.joiner || c.T.at) + (/[’']$/.test(t.joiner || '') ? '' : ' ') : ''}${t.company}` : ''].filter(Boolean).join(' '))}</span>` : ''}${t.date ? `<time datetime="${t.date}">${esc(fmtDate(t.date))}</time>` : ''}</span>${t.logo ? img('testimonials/' + t.logo, t.company || t.name, { cls: 'tlogo' }) : ''}</figcaption></figure>`).join('')}
+  <div class="tgrid${items.length === 1 && !s.slot ? ' tgrid--one' : ''}">${items.map((t, k) => `<figure class="tcard rv" style="--d:${(k % 3) * .06}s">${t.logo ? ((([w, h]) => `<span class="tlogo" role="img" aria-label="${esc(t.company || t.name)}" style="--logo:url(${BASE}/assets/img/testimonials/${t.logo});aspect-ratio:${w}/${h}"></span>`)(imgSize('testimonials/' + t.logo))) : ''}<blockquote lang="${t.lang}">${t.stars ? `<div class="stars" role="img" aria-label="${t.stars} / 5">${'★'.repeat(t.stars)}</div>` : ''}${t.title ? `<h3 class="tq">${esc(t.title)}</h3>` : ''}${t.text ? t.text.split(/\n\s*\n/).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('') : ''}</blockquote>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : t.translatedFrom ? `<p class="tnote">${esc(c.T.translatedFrom[t.translatedFrom])}</p>` : ''}<figcaption><span class="who"><b>${esc(t.name)}</b>${(t.role || t.company) ? `<span>${esc([t.role, t.company ? `${t.role ? (t.joiner || c.T.at) + (/[’']$/.test(t.joiner || '') ? '' : ' ') : ''}${t.company}` : ''].filter(Boolean).join(' '))}</span>` : ''}${t.date ? `<time datetime="${t.date}">${esc(fmtDate(t.date))}</time>` : ''}${t.source ? `<a class="tsrc" href="${esc(t.source)}" target="_blank" rel="noopener">${esc(c.T.seeReview)} ${ico('arrow')}</a>` : ''}</span></figcaption></figure>`).join('')}
     ${s.slot ? `<a class="tcard tcard--slot rv" href="${url('contact', lang)}"><h3>${fmt(s.slot.h3, lang)}</h3><span class="slot-go" aria-hidden="true">${ico('arrow')}</span></a>` : ''}
   </div>
 </div></section>`;
@@ -345,7 +400,7 @@ R.testimonials = (s, c) => {
 
 R.slot = (s, c) => `<section class="section section--tight"><div class="wrap">
   ${secHead(s, c, 'slot')}
-  <div class="slot rv"><h3>${fmt(s.h3, c.lang)}</h3><a class="pill pill--violet" href="${url('contact', c.lang)}">${esc(s.cta)}</a></div>
+  <div class="slot rv"><h3>${fmt(s.h3, c.lang)}</h3><a class="pill pill--violet" href="${url(s.to || 'contact', c.lang)}">${esc(s.cta)}</a></div>
 </div></section>`;
 
 R.faq = (s, c) => {
@@ -357,14 +412,19 @@ R.faq = (s, c) => {
 </div></section>`;
 };
 
+// technology logo row (Simple Icons, CC0): each SVG is inlined so it takes the text colour of the light or dark theme
+const techLogo = (id) => fs.readFileSync(path.join(SRC, 'assets/img/tech', id + '.svg'), 'utf8').replace(/<title>.*?<\/title>/, '').replace(' role="img"', ' aria-hidden="true" focusable="false"');
+const techRow = (t) => `<div class="tech rv"><p class="label">${esc(t.label)}</p><ul class="tech__row">${t.items.map((i) => `<li>${techLogo(i.id)}<span>${esc(i.name)}</span></li>`).join('')}</ul></div>`;
+
 R.deliverables = (s, c) => `<section class="section"${s.id ? ` id="${s.id}"` : ''}><div class="wrap"><div class="split">
   <div class="split__head">${s.label ? `<p class="label rv">${esc(s.label)}</p>` : splitLabel(c, 'deliverables')}<h2 class="rv">${fmt(s.h2, c.lang)}</h2>${s.lead ? `<p class="lead rv">${fmt(s.lead, c.lang)}</p>` : ''}</div>
   <div class="dl">${s.items.map((i, k) => { const link = i.to && !isHidden(i.to); return `<div class="dl__item${link ? ' dl__item--link' : ''}${i.p ? '' : ' dl__item--solo'}${s.icon ? ' dl__item--icon' : ''} rv" style="--d:${k * .04}s">${s.icon ? ico(s.icon, 'dl__icon') : ''}<h3>${link ? `<a class="more" href="${url(i.to, c.lang)}" aria-label="${esc(plain(i.h))}"></a>` : ''}${fmt(i.h, c.lang)}</h3>${i.p ? `<p>${fmt(i.p, c.lang)}</p>` : ''}</div>`; }).join('')}</div>
-</div></div></section>`;
+</div>${s.tech ? techRow(s.tech) : ''}</div></section>`;
 
 R.process = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'process')}
   <ol class="steps" style="--n:${s.steps.length}">${s.steps.map((p, k) => `<li class="step rv" style="--d:${k * .08}s"><h3>${fmt(p.h, c.lang)}</h3><p>${fmt(p.p, c.lang)}</p>${p.out ? `<p class="out">${fmt(p.out, c.lang)}</p>` : ''}</li>`).join('')}</ol>
+  ${s.note ? `<p class="steps__note rv">${ico('arrow')}<span>${fmt(s.note, c.lang)}</span></p>` : ''}
 </div></section>`;
 
 R.compare = (s, c) => {
@@ -380,7 +440,7 @@ R.compare = (s, c) => {
 
 R.proof = (s, c) => `<section class="section section--tight"><div class="wrap">
   ${s.h2 ? secHead(s, c, 'proof') : ''}
-  <div class="proof ${s.items.length === 2 ? 'proof--2' : ''}">${s.items.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmt(i.t, c.lang)}</span></div>`).join('')}</div>
+  <div class="proof ${s.items.length === 2 ? 'proof--2' : s.items.length === 4 ? 'proof--4' : ''}">${s.items.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmt(i.t, c.lang)}</span></div>`).join('')}</div>
 </div></section>`;
 
 R.casestudy = (s, c) => `<section class="section"><div class="wrap">
@@ -393,36 +453,66 @@ R.casestudy = (s, c) => `<section class="section"><div class="wrap">
   </div>
   <figure class="tcard cs__quote rv"><blockquote>${s.quote.title ? `<h3 class="tq">${esc(s.quote.title)}</h3>` : ''}<p>${fmt(s.quote.text, c.lang)}</p></blockquote><figcaption><span class="who"><b>${esc(s.quote.name)}</b><span>${esc(s.quote.role)}</span></span></figcaption></figure>
   <p class="cs__note rv">${fmt(s.note, c.lang)}</p>
-  <p class="cs__cta rv"><a class="pill" href="${s.ctaHref || url('contact', c.lang)}"${s.ctaHref ? ' target="_blank" rel="noopener"' : ''}>${esc(s.cta)}</a> <span>${esc(s.ctaNote)}</span></p>
+  <p class="cs__cta rv"><a class="pill" href="${s.ctaHref || url(s.ctaTo || 'contact', c.lang)}"${s.ctaHref ? ' target="_blank" rel="noopener"' : ''}>${esc(s.cta)}</a> <span>${esc(s.ctaNote)}</span></p>
 </div></section>`;
 
 /* project case studies: prose, decisions, measured test. [À FOURNIR …] stays visible as a highlighted marker until the content is supplied */
 const fmtT = (s, lang) => fmt(s, lang).replace(/\[À FOURNIR[^\]]*\]/g, (m) => `<span class="tbd">${m}</span>`);
-const shots = (list, cls = '') => (list?.length ? `<div class="cd-shots cd-shots--${list.length} ${cls} rv">${list.map((i) => `<figure class="cd-shot${i.phone ? ' cd-shot--phone' : ''}">${i.img ? `${img(i.img, i.alt, { sizes: '(min-width:640px) 16rem, 62vw' })}<figcaption>${esc(i.label)}</figcaption>` : `<div class="cd-slot"><span>${esc(i.label)}</span></div>`}</figure>`).join('')}</div>` : '');
+/* a shot can show a cropped preview (img) and open its full-length screen (full) in the lightbox */
+const fullImg = (tag, full) => { if (!full) return tag; const [w, h] = (IMG_CACHE[full] ||= imgSize(full)); return tag.replace('<img ', `<img data-full="${BASE}/assets/img/${full}" data-ratio="${(h / w).toFixed(3)}" `); };
+/* an activity tag: plain text, or { t, info } with a small info button that shows a tooltip on hover, focus or tap */
+const tagLi = (g, k) => (typeof g === 'string' ? `<li>${esc(g)}</li>` : `<li class="cd-tag--info">${esc(g.t)}<button type="button" class="cd-info" aria-label="${esc(g.label || g.t)}" aria-describedby="tip-${k}">${ico('info')}</button><span class="cd-tip" role="tooltip" id="tip-${k}">${esc(g.info)}</span></li>`);
+const shots = (list, cls = '', label = '') => (list?.length ? `<div class="cd-shots cd-shots--${list.length} ${cls} rv"${label ? ` role="region" tabindex="0" aria-label="${esc(label)}"` : ''}>${list.map((i) => `<figure class="cd-shot${i.phone ? ' cd-shot--phone' : ''}${i.crop ? ' cd-shot--crop' : ''}${i.pos ? ' cd-shot--pos' : ''}"${i.crop || i.pos ? ` style="${i.crop ? `--crop:${i.crop};` : ''}${i.pos ? `--pos:${i.pos}` : ''}"` : ''}>${i.img ? `${fullImg(img(i.img, i.alt, { sizes: '(min-width:640px) 16rem, 62vw' }), i.full)}<figcaption>${esc(i.label)}</figcaption>` : `<div class="cd-slot"><span>${esc(i.label)}</span></div>`}</figure>`).join('')}</div>` : '');
+/* award badge: laurel wreath, the distinction, the award name and its category (text, so it stays sharp and translatable) */
+const LAUREL = (flip) => `<svg class="award__laurel${flip ? ' award__laurel--r' : ''}" viewBox="-8 2 49 118" aria-hidden="true"><path d="M32 116C14 100 6 78 8 54 9 36 16 20 28 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>${[[25, 14, -30], [17, 30, -18], [11, 47, -6], [9, 64, 6], [11, 81, 18], [17, 97, 32]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="4.2" transform="rotate(${r} ${x} ${y}) translate(-6 0)" fill="currentColor"/><ellipse cx="${x}" cy="${y}" rx="9" ry="4.2" transform="rotate(${r + 70} ${x} ${y}) translate(6 0)" fill="currentColor" opacity=".75"/>`).join('')}</svg>`;
+const awardBadge = (a) => `<figure class="award rv" aria-label="${esc(a.title)} ${esc(a.name)} ${esc(a.year || '')}">${LAUREL(false)}<div class="award__body"><span class="award__title">${esc(a.title)}</span><b class="award__name">${esc(a.name)}</b>${a.year ? `<span class="award__year">${esc(a.year)}</span>` : ''}<span class="prize__cat">${esc(a.cat)}</span></div>${LAUREL(true)}</figure>`;
 R['cd-text'] = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'cd-text', { label: s.label })}
   <div class="cd-text${s.wide ? ' cd-text--wide' : ''}${s.split ? ' cd-text--split' : ''}${s.end ? ' cd-text--end' : ''}">
     <div class="prose rv">${s.prose.map((p) => `<p>${fmtT(p, c.lang)}</p>`).join('')}</div>
-    ${s.split ? shots(s.shots) : ''}
+    ${s.split ? (s.award ? awardBadge(s.award) : shots(s.shots)) : ''}
     ${s.steps ? `<ol class="cd-steps">${s.steps.map((i, k) => `<li class="rv" style="--d:${k * .06}s"><b>${esc(i.h)}</b><span>${fmtT(i.p, c.lang)}</span></li>`).join('')}</ol>` : ''}
   </div>
   ${s.split ? '' : shots(s.shots)}
 </div></section>`;
+/* persona cards: avatar, name and role, key facts, a quote, then goals / frustrations / habits / what the product must offer */
+R['cd-personas'] = (s, c) => `<section class="section${s.h2 ? '' : ' section--cont'}"><div class="wrap">
+  ${s.h2 ? secHead(s, c, 'cd-personas', { label: s.label }) : ''}
+  <div class="cd-personas">${s.items.map((p, k) => `<article class="cd-persona rv" style="--d:${k * .08}s">
+    <header>${img(p.img, p.alt, { cls: 'cd-persona__img', sizes: '96px' })}<div><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div></header>
+    <dl class="cd-persona__meta">${p.meta.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>
+    ${p.quote ? `<blockquote class="cd-persona__quote"><p>${esc(p.quote)}</p></blockquote>` : ''}
+    ${p.groups.map((g) => `<div class="cd-persona__group"><h4>${esc(g.h)}</h4><ul>${g.list.map((x) => `<li>${fmtT(x, c.lang)}</li>`).join('')}</ul></div>`).join('')}
+  </article>`).join('')}</div>
+</div></section>`;
+/* user story map: one row per persona, read left to right — activities (backbone), the tasks under each, then the stories ("I want… so that…") */
+R['cd-storymap'] = (s, c) => `<section class="section"><div class="wrap">
+  ${secHead(s, c, 'cd-storymap', { label: s.label })}
+  ${s.legend ? `<p class="cd-sm__legend rv"><span class="cd-sm__k cd-sm__k--a">${esc(s.legend.a)}</span><span class="cd-sm__k cd-sm__k--t">${esc(s.legend.t)}</span><span class="cd-sm__k cd-sm__k--s">${esc(s.legend.s)}</span></p>` : ''}
+  ${s.rows.map((r) => `<div class="cd-sm rv"><p class="cd-sm__who"><b>${esc(r.name)}</b> ${esc(r.role)}</p>
+    <div class="cd-sm__scroll" tabindex="0" role="region" aria-label="${esc(r.name)} — ${esc(s.label)}"><ol class="cd-sm__row">${r.activities.map((a, k) => `<li class="cd-sm__act"><h3><span>${String(k + 1).padStart(2, '0')}</span>${esc(a.h)}</h3>
+      <ul class="cd-sm__tasks">${a.tasks.map((t) => `<li><h4>${esc(t.h)}</h4><ul class="cd-sm__stories">${t.stories.map((x) => `<li><p class="cd-sm__want"><em>${esc(s.want)}</em> ${esc(x[0])}</p><p class="cd-sm__so"><em>${esc(s.so)}</em> ${esc(x[1])}</p></li>`).join('')}</ul></li>`).join('')}</ul></li>`).join('')}</ol></div></div>`).join('')}
+</div></section>`;
+/* bento gallery: desktop and mobile screens mixed. The phones keep their format and set each block's height; the desktop screens fill
+   the space beside them (cropped from the top). Default layout: 4 desktop + 3 mobile (block 1 = phone 1 | desktop 1-2, block 2 = desktop 3-4 | phones 2-3).
+   'duo' layout: 2 desktop + 2 mobile + a short text (row 1 = text | desktop 1, row 2 = phones 1-2 | desktop 2). */
+const bento = (list, lang, layout) => { let d = 0, m = 0; return `<div class="cd-bento${layout ? ` cd-bento--${layout}` : ''} rv">${list.map((i) => { if (i.text) return `<div class="cd-bento__text" style="grid-area:tx">${i.text.map((t) => `<p>${fmtT(t, lang)}</p>`).join('')}</div>`; const a = i.phone ? `m${++m}` : `d${++d}`; return `<figure class="cd-bento__item cd-bento__item--${i.phone ? 'phone' : 'desk'}" style="grid-area:${a}">${i.img ? fullImg(img(i.img, i.alt, { sizes: i.phone ? '(min-width:760px) 25vw, 33vw' : '(min-width:760px) 66vw, 100vw' }), i.full) : `<div class="cd-slot"><span>${fmtT(i.label, lang)}</span></div>`}</figure>`; }).join('')}</div>`; };
 R['cd-gallery'] = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'cd-gallery', { label: s.label })}
-  ${shots(s.shots)}
+  ${s.bento ? bento(s.bento, c.lang, s.bentoLayout) : shots(s.shots, s.shotsCls || '')}
+  ${s.phones ? shots(s.phones) : ''}
 </div></section>`;
 R['cd-hero'] = (s, c) => `<section class="section cd-hero" aria-labelledby="h1"><div class="wrap">
   <div class="cd-hero__top${s.glance ? ' phero__grid' : ''}"><div>${trailHtml(c, c.crumbs.slice(1, -1), c.crumbs.length > 2 ? '' : `<p>${fmt(s.tag, c.lang)}</p>`)}
   <h1 id="h1" class="display phero__title">${fmt(s.h1, c.lang)}</h1>${s.cta ? `<div class="actions cd-hero__cta"><a class="pill" href="${url(s.cta.to || 'contact', c.lang)}">${fmt(s.cta.label, c.lang)}</a></div>` : ''}</div>
-  ${s.glance ? `<aside class="brief cd-brief" aria-labelledby="brief-t"><h2 id="brief-t">${esc(c.T.brief)}</h2><ul>${s.glance.map((g) => `<li>${ico('check')}<span><strong>${esc(g.k)}${c.lang === 'fr' ? '&nbsp;:' : ':'}</strong> ${fmt(g.v, c.lang)}${g.more ? ` <a class="cd-more" href="#${g.more.to}" target="_self" aria-label="${esc(g.more.label)}">+${g.more.n}</a>` : ''}${g.note ? `<small class="cd-note">${esc(g.note)}</small>` : ''}</span></li>`).join('')}</ul></aside>` : ''}</div>
-  <figure class="cd-hero__img">${img(s.img, s.alt, { lazy: false, sizes: '(min-width:1320px) 1224px, 100vw' })}</figure>
+  ${s.glance ? `<aside class="brief cd-brief" aria-labelledby="brief-t"><h2 id="brief-t">${esc(c.T.brief)}</h2><ul>${s.glance.map((g) => `<li>${ico('check')}<span><strong>${esc(g.k)}${c.lang === 'fr' ? '&nbsp;:' : ':'}</strong> ${fmtT(g.v, c.lang)}${g.more ? ` <a class="cd-more" href="#${g.more.to}" target="_self" aria-label="${esc(g.more.label)}">+${g.more.n}</a>` : ''}${g.note ? `<small class="cd-note">${esc(g.note)}</small>` : ''}</span></li>`).join('')}</ul></aside>` : ''}</div>
+  <figure class="cd-hero__img">${s.img ? img(s.img, s.alt, { lazy: false, sizes: '(min-width:1320px) 1224px, 100vw' }) : `<div class="cd-slot"><span>${fmtT(s.slot || '[À FOURNIR]', c.lang)}</span></div>`}</figure>
 </div></section>`;
 R['cd-facts'] = (s, c) => `<section class="section cd-factsec"><div class="wrap">
   ${s.caption ? `<p class="cd-cap rv">${fmtT(s.caption, c.lang)}</p>` : ''}
   <div class="cd-intro">
-    <div><p class="lead rv">${fmt(s.lead, c.lang)}</p><p class="byline rv">${esc(s.byline)}</p></div>
-    <dl class="cd-facts rv">${s.items.map((i) => `<div${i.id ? ` id="${i.id}"` : ''}${i.wide ? ' class="cd-facts__wide"' : ''}><dt>${fmt(i.b, c.lang)}</dt><dd>${i.bullets ? `<ul class="cd-olist cd-blist">${i.bullets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.inline ? `<ul class="cd-inline">${i.inline.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.tags ? `<ul class="cd-tags">${i.tags.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.list ? `<ol class="cd-olist">${i.list.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>` : fmtT(i.t, c.lang)}${i.note ? `<small class="cd-note">${esc(i.note)}</small>` : ''}</dd></div>`).join('')}</dl>
+    <div>${[].concat(s.lead).map((x) => `<p class="lead rv">${fmt(x, c.lang)}</p>`).join('')}<p class="byline rv">${esc(s.byline)}</p></div>
+    <dl class="cd-facts rv">${s.items.map((i) => `<div${i.id ? ` id="${i.id}"` : ''}${i.wide ? ' class="cd-facts__wide"' : ''}><dt>${fmt(i.b, c.lang)}</dt><dd>${i.bullets ? `<ul class="cd-olist cd-blist">${i.bullets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.inline ? `<ul class="cd-inline">${i.inline.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : i.tags ? `<ul class="cd-tags">${i.tags.map(tagLi).join('')}</ul>` : i.list ? `<ol class="cd-olist">${i.list.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>` : fmtT(i.t, c.lang)}${i.note ? `<small class="cd-note">${esc(i.note)}</small>` : ''}</dd></div>`).join('')}</dl>
   </div>
   ${s.impact ? `<div class="proof cd-impact cd-impact--after">${s.impact.map((i, k) => `<div class="proof__item rv" style="--d:${k * .08}s"><b>${esc(i.n)}</b><span>${fmtT(i.t, c.lang)}</span>${i.note ? `<small class="cd-note">${fmtT(i.note, c.lang)}</small>` : ''}</div>`).join('')}</div>` : ''}
 </div></section>`;
@@ -431,12 +521,16 @@ R['cd-impact'] = (s, c) => `<section class="section section--tight"><div class="
 </div></section>`;
 R['cd-cards'] = (s, c) => `<section class="section${s.cls ? ' ' + s.cls : ''}"><div class="wrap">
   ${secHead(s, c, 'cd-cards', { label: s.label })}
-  ${s.groups.map((g) => `<div class="cd-group">${g.h ? `<h3 class="rv">${esc(g.h)}</h3>` : ''}${g.steps ? `<ol class="cd-steps cd-steps--row">${g.items.map((i, k) => `<li class="rv" style="--d:${k * .06}s"><b>${esc(i.h)}</b><span>${fmtT(i.p, c.lang)}${i.list ? `<ol class="cd-olist">${i.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</span></li>`).join('')}</ol>` : `<div class="cd-cards cd-cards--${g.items.length}">${g.items.map((i, k) => `<article class="rv" style="--d:${k * .06}s">${i.icon ? `<span class="cd-ico" aria-hidden="true">${CDICO[i.icon]}</span>` : ''}<h4>${esc(i.h)}</h4><p>${fmtT(i.p, c.lang)}</p></article>`).join('')}</div>`}</div>`).join('')}
+  ${s.groups.map((g) => `<div class="cd-group">${g.h ? `<h3 class="rv">${esc(g.h)}</h3>` : ''}${g.steps ? `<ol class="cd-steps cd-steps--row">${g.items.map((i, k) => `<li class="rv" style="--d:${k * .06}s"><b>${i.to ? `<a class="cd-jump" href="#${i.to}" target="_self">${esc(i.h)}</a>` : esc(i.h)}</b><span>${fmtT(i.p, c.lang)}${i.list ? `<ol class="cd-olist">${i.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</span></li>`).join('')}</ol>` : `<div class="cd-cards cd-cards--${g.items.length}">${g.items.map((i, k) => `<article class="rv" style="--d:${k * .06}s">${i.icon ? `<span class="cd-ico" aria-hidden="true">${CDICO[i.icon]}</span>` : ''}<h4>${esc(i.h)}</h4><p>${fmtT(i.p, c.lang)}</p></article>`).join('')}</div>`}</div>`).join('')}
+  ${s.quote ? quoteFig(s.quote, c) : ''}
+  ${s.foot ? `<p class="cd-source rv">${fmtT(s.foot, c.lang)}</p>` : ''}
 </div></section>`;
 R['cd-image'] = (s, c) => `<section class="section section--tight"><div class="wrap"><figure class="cd-figure rv">${img(s.img, s.alt, { sizes: '(min-width:1320px) 1224px, 100vw' })}${s.caption ? `<figcaption>${fmtT(s.caption, c.lang)}</figcaption>` : ''}</figure></div></section>`;
+const quoteFig = (q, c, cls = '') => `<figure class="tcard cs__quote cd-quote${cls}${q.testimonial ? ' cd-quote--testimonial' : ''} rv"><blockquote><p>${fmt(q.text, c.lang)}</p></blockquote>${q.note ? `<p class="tnote">${esc(q.note)}</p>` : ''}<figcaption><span class="who"><b>${esc(q.name)}</b>${q.role ? `<span>${esc(q.role)}</span>` : ''}</span></figcaption></figure>`;
 R['cd-decisions'] = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'cd-decisions', { label: s.label })}
-  <ol class="cd-decisions">${s.items.map((i, k) => `<li class="rv"><span class="cd-n">${String(k + 1).padStart(2, '0')}</span><div><h3>${esc(i.h)}</h3><p>${fmtT(i.p, c.lang)}</p><dl>${i.notes.map((n) => `<div><dt>${esc(n.k)}</dt><dd>${n.list ? `<ol class="cd-olist">${n.list.map((x) => typeof x === 'string' ? `<li>${fmtT(x, c.lang)}</li>` : `<li><span>${x.pill ? `<b class="cd-pill">${esc(x.pill)}</b> ` : ''}${fmtT(x.t, c.lang)}</span></li>`).join('')}</ol>` : fmtT(n.v, c.lang)}</dd></div>`).join('')}</dl>${shots(i.shots, i.shotsCls)}</div></li>`).join('')}</ol>
+  ${s.nav ? `<nav class="cd-subnav rv" aria-label="${esc(s.nav.label)}"><ul>${s.nav.items.map((n) => `<li><a href="#${n.to}" target="_self">${esc(n.t)}</a></li>`).join('')}</ul></nav>` : ''}
+  <ol class="cd-decisions">${s.items.map((i, k) => `<li class="rv"${i.id ? ` id="${i.id}"` : ''}><span class="cd-n">${String(k + 1).padStart(2, '0')}</span><div>${i.tag ? `<p class="cd-chantier">${esc(i.tag)}</p>` : ''}<h3>${esc(i.h)}</h3>${i.lead ? `<figure class="cd-lead">${img(i.lead.img, i.lead.alt, { sizes: '(min-width:1000px) 52rem, 100vw' })}</figure>` : ''}${i.summary ? `<p class="cd-summary">${fmtT(i.summary, c.lang)}</p>` : ''}${i.parts && i.summary ? `<div class="cd-fold" id="fold-${i.id}">` : ''}${i.parts ? `<div class="cd-parts">${i.parts.map((pt) => `<div class="cd-part"><h4>${esc(pt.h)}</h4>${[].concat(pt.p).map((x) => (typeof x === 'string' ? `<p>${fmtT(x, c.lang)}</p>` : `<ul class="cd-olist cd-blist">${x.list.map((y) => `<li>${fmtT(y, c.lang)}</li>`).join('')}</ul>`)).join('')}${pt.cards ? `<ul class="cd-pcards">${pt.cards.map((x) => (typeof x === 'string' ? `<li>${fmtT(x, c.lang)}</li>` : `<li>${x.icon ? `<span class="cd-ico" aria-hidden="true">${CDICO[x.icon]}</span>` : ''}<span>${fmtT(x.t, c.lang)}</span></li>`)).join('')}</ul>` : ''}</div>`).join('')}</div>${i.summary ? `</div><button type="button" class="cd-fold__btn" aria-expanded="false" aria-controls="fold-${i.id}" data-more="${c.lang === 'fr' ? 'Lire la suite' : 'Read more'}" data-less="${c.lang === 'fr' ? 'Réduire' : 'Show less'}">${c.lang === 'fr' ? 'Lire la suite' : 'Read more'}</button>` : ''}` : `<p>${fmtT(i.p, c.lang)}</p>`}${i.notes?.length ? `<dl>${i.notes.map((n) => `<div><dt>${esc(n.k)}</dt><dd>${n.list ? `<ol class="cd-olist">${n.list.map((x) => typeof x === 'string' ? `<li>${fmtT(x, c.lang)}</li>` : `<li><span>${x.pill ? `<b class="cd-pill">${esc(x.pill)}</b> ` : ''}${fmtT(x.t, c.lang)}</span></li>`).join('')}</ol>` : fmtT(n.v, c.lang)}</dd></div>`).join('')}</dl>` : ''}${shots(i.shots, i.shotsCls, i.shotsLabel)}${i.quote ? quoteFig(i.quote, c, ' cd-quote--inline') : ''}</div></li>`).join('')}</ol>
 </div></section>`;
 R['cd-test'] = (s, c) => `<section class="section"><div class="wrap">
   ${secHead(s, c, 'cd-test', { label: s.label })}
@@ -599,7 +693,7 @@ R['cta-final'] = (s, c) => `<section class="section section--tight"><div class="
   <div class="cta-final rv">
     <h2 class="display">${fmt(s.h2, c.lang)}</h2>
     <p>${fmt(s.p, c.lang)}</p>
-    <div class="actions"><a class="pill" href="${s.href || (s.need ? contactUrl(c, s.need) : url(s.to || 'contact', c.lang))}"${s.href ? ' target="_blank" rel="noopener"' : ''}>${fmt(s.cta, c.lang)}</a>${s.secondary ? `<a class="pill pill--ghost" href="${s.secondary.href}">${esc(s.secondary.label)}</a>` : ''}</div>
+    <div class="actions"><a class="pill" href="${s.href || (s.need ? contactUrl(c, s.need) : url(s.to || 'contact', c.lang))}"${s.href ? ' target="_blank" rel="noopener"' : ''}>${fmt(s.cta, c.lang)}</a>${s.secondary ? `<a class="pill pill--ghost" href="${s.secondary.href || url(s.secondary.to, c.lang)}">${esc(s.secondary.label)}</a>` : ''}</div>
   </div>
 </div></section>`;
 
@@ -668,7 +762,7 @@ R.contact = (s, c) => {
       <div><dt>${esc(s.labels.hours)}</dt><dd>${esc(s.hours)}</dd></div>
     </dl>
   </div>
-  <form id="contact-form" class="form rv" data-clarity-mask="True" novalidate method="post" action="${CFG.formEndpoint || '#'}" data-endpoint="${esc(CFG.formEndpoint || '')}" data-thanks="${url('merci', lang)}" data-mailto="${esc(CFG.email || '')}" data-subject="${esc(f.subject)}" data-msg-ok="${esc(f.ok)}" data-msg-fail="${esc(f.fail)}" data-msg-required="${esc(f.required)}" data-msg-email="${esc(f.emailErr)}">
+  <form id="contact-form" class="form rv" novalidate method="post" action="${CFG.formEndpoint || '#'}" data-endpoint="${esc(CFG.formEndpoint || '')}" data-thanks="${url('merci', lang)}" data-mailto="${esc(CFG.email || '')}" data-subject="${esc(f.subject)}" data-msg-ok="${esc(f.ok)}" data-msg-fail="${esc(f.fail)}" data-msg-required="${esc(f.required)}" data-msg-email="${esc(f.emailErr)}">
     <div class="row2">
       <div class="field"><label for="f-first">${esc(f.firstName)} ${req}</label><input id="f-first" name="first_name" autocomplete="given-name" required>${err}</div>
       <div class="field"><label for="f-last">${esc(f.lastName)} ${req}</label><input id="f-last" name="last_name" autocomplete="family-name" required>${err}</div>
@@ -678,7 +772,7 @@ R.contact = (s, c) => {
     <div class="field" data-project><label for="f-phone">${esc(f.phone)} ${req}</label><div class="phone"><select name="dial" aria-label="${esc(f.dial)}" data-dial>${countries.map((k) => `<option value="${k.dial}" data-cc="${k.cc}"${k.cc === 'CA' ? ' selected' : ''}>${k.flag} ${k.dial}</option>`).join('')}</select><input id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required></div>${err}</div>
     <div class="row2" data-project>
       <div class="field"><label for="f-site">${esc(f.website)} ${req}</label><input id="f-site" name="website" autocomplete="url" inputmode="url" required>${err}</div>
-      <div class="field"><label for="f-budget">${esc(f.budget)} ${req}</label><input id="f-budget" name="budget" inputmode="text" placeholder="${esc(f.budgetPh)}" required>${err}</div>
+      <div class="field" data-budget><label for="f-budget">${esc(f.budget)} ${req}</label><input id="f-budget" name="budget" inputmode="text" placeholder="${esc(f.budgetPh)}" required>${err}</div>
     </div>
     <div class="field" data-project><label for="f-country">${esc(f.country)} ${req}</label><select id="f-country" name="country" autocomplete="country" required data-country>${countries.map((k) => `<option value="${k.cc}"${k.cc === 'CA' ? ' selected' : ''}>${k.flag} ${esc(k.name)}</option>`).join('')}</select>${err}</div>
     <div class="field"><label for="f-msg">${esc(f.message)} ${req}</label><textarea id="f-msg" name="message" required></textarea>${err}</div>
@@ -692,8 +786,61 @@ R.contact = (s, c) => {
 
 R['rich-text'] = (s, c) => `<section class="section section--tight"><div class="wrap"><div class="prose">${s.p.map((p) => `<p>${fmt(p, c.lang)}</p>`).join('')}</div></div></section>`;
 
+/* price calculator: role (seniority) × hours per week → monthly price. Every combination is computed here and
+   printed in a plain table (readable without JS, by search engines and AI); site.js turns the controls into a live estimate. */
+const calcMonthly = (s, role, h) => Math.round((role.rate * (1 - (s.discounts[h] || 0) / 100) * h * (s.weeks || 4.33)) / 50) * 50;
+const money = (n, s, lang) => (lang === 'fr' ? `${n.toLocaleString('fr-CA')} ${s.currency}` : `${s.currency}${n.toLocaleString('en-CA')}`);
+R['price-calc'] = (s, c) => {
+  const { lang } = c;
+  const rate = (r, h) => Math.round(r.rate * (1 - (s.discounts[h] || 0) / 100));
+  const data = { roles: s.roles.map((r) => ({ id: r.id, rate: r.rate })), hours: s.hours, discounts: s.discounts, weeks: s.weeks || 4.33, currency: s.currency, lang };
+  const r0 = s.roles[0], h0 = s.hours[0];
+  return `<section class="section"${s.id ? ` id="${s.id}"` : ''}><div class="wrap">
+  ${secHead(s, c, 'pricing', { label: s.label })}
+  <div class="pcalc rv" data-pcalc='${esc(JSON.stringify(data))}'>
+    <div class="pcalc__controls">
+      <fieldset class="pcalc__roles"><legend>${esc(s.labels.role)}</legend>${s.roles.map((r, i) => `<label class="pcalc__role"><input type="radio" name="pcalc-role" value="${r.id}"${i === 0 ? ' checked' : ''}><span><b>${esc(r.label)}</b><small>${fmt(r.desc, lang)}</small></span></label>`).join('')}</fieldset>
+      <div class="pcalc__hours"><label for="pcalc-h">${esc(s.labels.hours)}: <output id="pcalc-hv">${h0}</output> h</label>
+        <input id="pcalc-h" type="range" min="0" max="${s.hours.length - 1}" step="1" value="0" aria-valuetext="${h0} h" style="--fill:0%">
+        <div class="pcalc__ticks" aria-hidden="true">${s.hours.map((h) => `<span>${h} h</span>`).join('')}</div></div>
+    </div>
+    <div class="pcalc__out" aria-live="polite"><span class="pcalc__lbl">${esc(s.labels.monthly)}</span><b class="pcalc__price" data-out="month">${money(calcMonthly(s, r0, h0), s, lang)}</b><span class="pcalc__sub"><span data-out="rate">${money(rate(r0, h0), s, lang)}</span>${esc(s.labels.perHour)} · <span data-out="disc">${s.discounts[h0] ? '−' + s.discounts[h0] + '%' : esc(s.labels.noDiscount)}</span></span>${s.estimate ? `<span class="pcalc__est">${fmt(s.estimate, lang)}</span>` : ''}${s.cta ? `<a class="pill pill--violet" href="${url(s.cta.to.slice(1), lang)}">${esc(s.cta.label)}</a>` : ''}</div>
+  </div>
+  <div class="ptable rv"><table><caption>${esc(s.labels.table)}</caption><thead><tr><th scope="col">${esc(s.labels.role)}</th>${s.hours.map((h) => `<th scope="col">${h} h${esc(s.labels.perWeek)}${s.discounts[h] ? ` <small>−${s.discounts[h]}%</small>` : ''}</th>`).join('')}</tr></thead>
+  <tbody>${s.roles.map((r) => `<tr><th scope="row">${esc(r.label)} <small>${money(r.rate, s, lang)}${esc(s.labels.perHour)}</small></th>${s.hours.map((h) => `<td>${money(calcMonthly(s, r, h), s, lang)}${esc(s.labels.perMonth)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  ${s.note ? `<p class="ptable__note">${fmt(s.note, lang)}</p>` : ''}</div>
+  ${s.callouts ? `<div class="pcallouts">${s.callouts.map((x, k) => `<div class="pcallout rv" style="--d:${k * .08}s"><h3>${fmt(x.h, lang)}</h3><p>${fmt(x.p, lang)}</p></div>`).join('')}</div>` : ''}
+</div></section>`;
+};
+
+/* currency selector, in the menu on every page: USD (default, what the HTML and schema show), CAD, EUR.
+   site.js converts every .money on the page and remembers the choice from page to page. */
+const curSel = (label) => `<div class="cursel" role="group" aria-label="${esc(label)}" data-fx='${esc(JSON.stringify(CFG.currency.rates))}'>${['USD', 'CAD', 'EUR'].map((c) => `<button type="button" data-cur="${c}" aria-pressed="${c === 'USD'}">${c}</button>`).join('')}</div>`;
+
+/* pricing tabs: one panel per service. All panels are in the HTML (search engines and AI read every price);
+   with JS only the selected one shows, and each has its own #anchor so links and ads can open the right tab. */
+R['price-tabs'] = (s, c) => {
+  const { lang } = c;
+  return `<section class="section"><div class="wrap">
+  ${secHead(s, c, 'pricing', { label: s.label })}
+  <div class="ptabs" data-ptabs>
+    ${s.currency ? `<p class="cur-note">${esc(s.currency.note)}</p>` : ''}
+    <div class="ptabs__list" role="tablist" aria-label="${esc(s.h2 ? plain(s.h2) : '')}">${s.tabs.map((t, i) => `<a class="ptabs__tab" role="tab" id="tab-${t.id}" href="#${t.id}" aria-controls="${t.id}" aria-selected="${i === 0}">${esc(t.label)}</a>`).join('')}</div>
+    ${s.tabs.map((t) => `<div class="ptabs__panel" role="tabpanel" id="${t.id}" aria-labelledby="tab-${t.id}" tabindex="0">
+      <div class="ptabs__head"><h3>${fmt(t.title, lang)}</h3><p class="ptabs__from"><span>${esc(t.fromLabel || s.fromLabel)}</span><b>${moneyTok(esc(t.from), lang)}</b>${t.unit ? `<small>${esc(t.unit)}</small>` : ''}</p></div>
+      ${t.lead ? `<p class="ptabs__lead">${fmt(t.lead, lang)}</p>` : ''}
+      ${t.plans ? `<div class="ptabs__plans">${t.plans.map((p) => `<div class="ptabs__plan"><h4>${fmt(p.h, lang)}</h4><p class="ptabs__price">${moneyTok(esc(p.price), lang)}</p>${p.p ? `<p>${fmt(p.p, lang)}</p>` : ''}${p.items ? `<ul>${p.items.map((x) => `<li>${ico('check')}<span>${fmt(x, lang)}</span></li>`).join('')}</ul>` : ''}</div>`).join('')}</div>` : ''}
+      ${t.items ? `<ul class="ptabs__inc">${t.items.map((x) => `<li>${ico('check')}<span>${fmt(x, lang)}</span></li>`).join('')}</ul>` : ''}
+      ${t.note ? `<p class="ptabs__note">${fmt(t.note, lang)}</p>` : ''}
+      <p class="ptabs__ctas">${(t.ctas || []).filter((b) => !isHidden(b.to.slice(1))).map((b, i) => `<a class="pill ${i ? 'pill--ghost' : 'pill--violet'}" href="${url(b.to.slice(1), lang)}">${esc(b.label)}</a>`).join('')}</p>
+    </div>`).join('')}
+  </div>
+</div></section>`;
+};
+
 /* ----------------------------- layout ------------------------------------- */
 const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.9 6.6 4.9 10.8 12 12-7.1 1.2-11.1 5.4-12 12-.9-6.6-4.9-10.8-12-12C7.1 10.8 11.1 6.6 12 0z"/></symbol>
@@ -751,11 +898,11 @@ ${art ? `<meta property="article:published_time" content="${art.date}">\n<meta p
 </head>`;
 }
 
-/* cookie consent: analytics (Microsoft Clarity) only loads after an explicit "accept" (see site.js) */
+/* cookie consent: analytics (Google Tag Manager → Google Analytics) only loads after an explicit "accept" (see site.js) */
 function cookieBanner({ lang, T }) {
-  if (!CFG.clarityId) return '';
+  if (!CFG.gtmId) return '';
   const k = T.cookie;
-  return `<div class="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-t" aria-describedby="ck-d" data-clarity="${esc(CFG.clarityId)}" hidden>
+  return `<div class="cookie" role="dialog" aria-modal="false" aria-labelledby="ck-t" aria-describedby="ck-d" data-gtm="${esc(CFG.gtmId)}" hidden>
   <h2 id="ck-t">${esc(k.title)}</h2>
   <p id="ck-d">${esc(k.text)} <a href="${url('privacy', lang)}" target="_blank" rel="noopener noreferrer">${esc(k.policy)}</a></p>
   <div class="cookie__actions"><button type="button" class="pill pill--sm" data-cookie="granted">${esc(k.accept)}</button><button type="button" class="pill pill--sm pill--ghost" data-cookie="denied">${esc(k.decline)}</button></div>
@@ -767,25 +914,42 @@ function header(c) {
   const alt = lang === 'fr' ? 'en' : 'fr';
   const altUrl = c.altUrls[alt] || `/${alt}/`;
   const cur = (k, extra = []) => (key === k || extra.includes(key) ? ' aria-current="page"' : '');
-  const main = [['home', 'home'], ['a-propos', 'a-propos'], ['realisations', 'realisations'], ['actualites', 'actualites'], ['contact', 'contact']]
+  const main = [['a-propos', 'a-propos'], ['realisations', 'realisations'], ['actualites', 'actualites'], ['contact', 'contact']]
       .filter(([k]) => !isHidden(k))
     .map(([k, label]) => `<a href="${url(k, lang)}"${cur(k, k === 'a-propos' ? ['charles-erick', 'jean-francois'] : k === 'actualites' ? ['post', ...CASE_KEYS] : [])}>${esc(T.nav[label])}</a>`).join('');
-  const services = MAIN_SERVICE_KEYS.filter((k) => !isHidden(k)).map((k) => `<a href="${url(k, lang)}"${cur(k)}>${esc(T.nav[k])}<small>${esc(T.navSub[k])}</small></a>`).join('') + `<a class="drawer__all" href="${url('services', lang)}"${cur('services')}>${esc(T.navAll)} ${ico('arrow')}</a>`;
+  // fractional design is not its own menu item: a short mention right under Product design leads to it
+  // fractional = a way to buy product design: shown as an indented sub-link under it (earlier boxed note used navFracQ + navFracLink)
+  const fracNote = isHidden('fractional') ? '' : `<a class="drawer__sub" href="${url('fractional', lang)}"${cur('fractional')}><span aria-hidden="true">↳</span> ${esc(T.navFracSub)}${T.navNew ? ` <em class="badge">${esc(T.navNew)}</em>` : ''}</a>`;
+  const services = MAIN_SERVICE_KEYS.filter((k) => k !== 'fractional' && !isHidden(k)).map((k) => `<a href="${url(k, lang)}"${cur(k)}>${esc(T.nav[k])}${CFG.menu?.serviceDescriptions !== false ? `<small>${esc(T.navSub[k])}</small>` : ''}</a>${k === 'design-produit' ? fracNote : ''}`).join('')
+    + `<a class="drawer__all" href="${url('services', lang)}"${cur('services')}>${esc(T.navAll)} ${ico('arrow')}</a>`;
+  const feature = isHidden('audit') ? '' : `<aside class="drawer__feature"><p class="label">${esc(T.navFeatured)}</p>
+      <a class="drawer__feat" href="${url('audit', lang)}"${cur('audit')}><b>${esc(T.nav.audit)}</b>${CFG.menu?.cardDescriptions !== false ? `<small>${esc(T.navSub.audit)}</small>` : ''}<i>${esc(T.navAuditGo)} ${ico('arrow')}</i></a></aside>`;
+  // third column: the industry page as a callout of its own
+  const industry = isHidden('jouets-jeux') ? '' : `<aside class="drawer__industry"><p class="label">${esc(T.industriesLabel)}</p>
+      <a class="indcard" href="${url('jouets-jeux', lang)}"${cur('jouets-jeux')}>
+        <span class="indcard__logos" aria-hidden="true">${[['marvel', 'png'], ['transformers', 'svg'], ['disney', 'png'], ['wizards', 'svg'], ['meccano', 'svg'], ['warner', 'png'], ['ubisoft', 'png'], ['dnd', 'svg']] /* priority order: the last ones drop out first when the card narrows */.map(([id, ext]) => img(`logo-${id}.${ext}`, '', { lazy: true })).join('')}</span>
+        <b>${esc(T.nav['jouets-jeux'])}</b>
+        ${CFG.menu?.cardDescriptions !== false ? `<span class="indcard__q">${esc(T.indQ)}</span>` : ''}
+        <span class="indcard__go">${esc(T.indLink)} ${ico('arrow')}</span>
+      </a></aside>`;
   return `<a class="skip" href="#main">${esc(T.skip)}</a>
 <header class="header" id="top">
   <div class="header__in">
     <a class="hbtn hphone" href="tel:${CFG.phoneRaw}" aria-label="${esc(T.call)} ${esc(CFG.phone)}">${ico('phone')}<span>${esc(CFG.phone)}</span></a>
     <a class="brand" href="${url('home', lang)}" aria-label="Viesigners — ${esc(T.nav.home)}">${img('logo-viesigners.png', 'Viesigners', { lazy: false })}</a>
-    <button class="hbtn hmenu" type="button" aria-expanded="false" aria-controls="drawer" data-open="${esc(T.menu)}" data-close="${esc(T.close)}"><span class="hmenu__t" data-close="${esc(T.close)}">${esc(T.menu)}</span><span class="hmenu__i" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <div class="header__end">${isHidden('audit') || key === 'audit' ? '' : `<a class="hbtn header__cta" href="${url('audit', lang)}">${esc(T.headerCta)}</a>`}<button class="hbtn hmenu" type="button" aria-expanded="false" aria-controls="drawer" data-open="${esc(T.menu)}" data-close="${esc(T.close)}"><span class="hmenu__t" data-close="${esc(T.close)}">${esc(T.menu)}</span><span class="hmenu__i" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
   </div>
 </header>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${esc(T.menu)}">
   <div class="wrap drawer__in">
-    <nav class="drawer__main" aria-label="${esc(T.mainNav)}">${main}</nav>
-    <nav class="drawer__services" aria-label="${esc(T.servicesLabel)}"><p class="label">${esc(T.nav.services)}</p>${services}</nav>
+    <nav class="drawer__services" aria-label="${esc(T.servicesLabel)}"><p class="label">${esc(T.navServicesTitle || T.nav.services)}</p>${services}</nav>
+    ${industry}
+    ${feature}
+    <nav class="drawer__main" aria-label="${esc(T.mainNav)}">${T.navCompanyTitle ? `<p class="label">${esc(T.navCompanyTitle)}</p>` : ''}${main}</nav>
     <div class="drawer__foot">
-      <div class="lang-m" role="group" aria-label="${esc(T.langLabel)}">${['en', 'fr'].map((l) => (l === lang ? `<span aria-current="true">${l.toUpperCase()}</span>` : `<a href="${altUrl}" hreflang="${l}" lang="${l}" aria-label="${esc(T.langSwitch)}">${l.toUpperCase()}</a>`)).join('')}</div>
-      <a class="pill" href="${url('contact', lang)}">${esc(T.ctaShort)}</a>
+      <div class="drawer__prefs"><div class="lang-m" role="group" aria-label="${esc(T.langLabel)}">${['en', 'fr'].map((l) => (l === lang ? `<span aria-current="true">${l.toUpperCase()}</span>` : `<a href="${altUrl}" hreflang="${l}" lang="${l}" aria-label="${esc(T.langSwitch)}">${l.toUpperCase()}</a>`)).join('')}</div>
+      ${CFG.currency?.selector ? `<span class="drawer__sep" aria-hidden="true"></span>${curSel(T.currencyLabel)}` : ''}</div>
+      <a class="pill" href="${url(isHidden('audit') ? 'contact' : 'audit', lang)}">${esc(isHidden('audit') ? T.ctaShort : T.ctaDiag)}</a>
     </div>
   </div>
 </div>`;
@@ -798,12 +962,13 @@ function footer(c) {
   <div class="footer__grid">
     <div><a class="footer__logo" href="${url('home', lang)}" aria-label="Viesigners — ${esc(T.nav.home)}">${img('logo-viesigners.png', 'Viesigners')}</a><p style="color:var(--text-2);max-width:34ch">${esc(T.footer.blurb)}</p>
       <p style="margin-top:1.4rem"><a class="pill pill--sm" href="${url('contact', lang)}">${esc(T.footer.cta)}</a></p></div>
-    <div><h2>${esc(T.nav.services)}</h2><ul>${MAIN_SERVICE_KEYS.filter((k) => !isHidden(k)).map((k) => `<li><a href="${url(k, lang)}">${esc(T.footer.nav?.[k] || T.nav[k])}</a></li>`).join('')}<li><a class="footer__all" href="${url('services', lang)}">${esc(T.navAll)} ${ico('arrow')}</a></li></ul></div>
+    <div><h2>${esc(T.nav.services)}</h2><ul>${[...MAIN_SERVICE_KEYS].filter((k) => !isHidden(k)).map((k) => `<li><a href="${url(k, lang)}">${esc(T.footer.nav?.[k] || T.nav[k])}</a></li>`).join('')}<li><a class="footer__all" href="${url('services', lang)}">${esc(T.navAll)} ${ico('arrow')}</a></li></ul></div>
+    <div class="footer__stack">${[['audit', T.navFeatured], ['jouets-jeux', T.industriesLabel]].filter(([k]) => !isHidden(k)).map(([k, h]) => `<div><h2>${esc(h)}</h2><ul><li><a href="${url(k, lang)}">${esc(T.footer.nav?.[k] || T.nav[k])}</a></li></ul></div>`).join('')}</div>
     <div><h2>${esc(T.footer.company)}</h2><ul>${['a-propos', 'realisations', 'actualites', 'contact'].filter((k) => !isHidden(k)).map((k) => `<li><a href="${url(k, lang)}">${esc(T.nav[k])}</a></li>`).join('')}</ul></div>
     <div><h2>${esc(T.nav.contact)}</h2><address><span>${cityQc(lang)}, Canada</span><span>Vancouver, Canada</span><a href="tel:${CFG.phoneRaw}">${esc(CFG.phone)}</a></address>
       <div class="footer__social"><a href="${CFG.social.facebook}" target="_blank" rel="noopener noreferrer me" aria-label="Facebook ${esc(T.newTab)}">${ico('fb')}</a><a href="${CFG.social.linkedin}" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn ${esc(T.newTab)}">${ico('in')}</a></div></div>
   </div>
-  <div class="footer__base"><span>© ${new Date().getFullYear()} ${esc(T.footer.rights)}</span><span><a href="${url('privacy', lang)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T.footer.privacy)} ${esc(T.newTab)}">${esc(T.footer.privacy)}</a> · <a href="${url('terms', lang)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T.footer.terms)} ${esc(T.newTab)}">${esc(T.footer.terms)}</a>${CFG.clarityId ? ` · <button type="button" class="linklike" data-cookie-open>${esc(T.footer.cookies)}</button>` : ''}</span></div>
+  <div class="footer__base"><span>© ${new Date().getFullYear()} ${esc(T.footer.rights)}</span><span><a href="${url('privacy', lang)}">${esc(T.footer.privacy)}</a> · <a href="${url('terms', lang)}">${esc(T.footer.terms)}</a>${CFG.gtmId ? ` · <button type="button" class="linklike" data-cookie-open>${esc(T.footer.cookies)}</button>` : ''}</span></div>
 </div></footer>`;
 }
 
@@ -812,18 +977,18 @@ function orgNodes(lang, T) {
   const o = abs('/#organization');
   return [
     {
-      '@type': ['Organization', 'ProfessionalService'], '@id': o, name: 'Viesigners', alternateName: ['Les Viesigners', 'Les frères BG', 'The BG Twins'],
+      '@type': ['Organization', 'ProfessionalService'], '@id': o, name: 'Viesigners', alternateName: ['UX for the Planet', 'Les Viesigners', 'Les frères BG', 'The BG Twins'],
       url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/img/favicon.png') }, image: abs(`/assets/img/og-card-${lang}.jpg`),
       description: T.orgDescription, telephone: CFG.phone, foundingDate: '2009',
       address: [{ '@type': 'PostalAddress', addressLocality: 'Québec', addressRegion: 'QC', addressCountry: 'CA' }, { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' }],
       areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Place', name: 'Worldwide' }],
       availableLanguage: ['fr', 'en'], sameAs: [CFG.social.facebook, CFG.social.linkedin, CFG.social.toptal].filter(Boolean),
       knowsAbout: T.knowsAbout, founder: [{ '@id': abs('/#charles-erick') }, { '@id': abs('/#jean-francois') }],
-      award: T.awards, slogan: T.footerTag.replace(/\*/g, ''),
+      slogan: T.footerTag.replace(/\*/g, ''),
     },
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: 'Viesigners', publisher: { '@id': o }, inLanguage: ['fr', 'en'] },
-    { '@type': 'Person', '@id': abs('/#charles-erick'), name: 'Charles-Erick BG', jobTitle: T.jobTitle, worksFor: { '@id': o }, image: abs('/assets/img/founders-1.jpg'), ...(isHidden('charles-erick') ? {} : { url: abs(url('charles-erick', lang)) }), knowsAbout: T.knowsAbout, nationality: 'CA' },
-    { '@type': 'Person', '@id': abs('/#jean-francois'), name: 'Jean-François BG', jobTitle: T.jobTitle, worksFor: { '@id': o }, image: abs('/assets/img/founders-1.jpg'), ...(isHidden('jean-francois') ? {} : { url: abs(url('jean-francois', lang)) }), sameAs: [CFG.social.toptalJF], knowsAbout: T.knowsAbout, nationality: 'CA' },
+    { '@type': 'Person', '@id': abs('/#charles-erick'), name: 'Charles-Erick BG', jobTitle: T.jobTitle, award: T.awards, worksFor: { '@id': o }, image: abs('/assets/img/founders-1.jpg'), ...(isHidden('charles-erick') ? {} : { url: abs(url('charles-erick', lang)) }), knowsAbout: T.knowsAbout, nationality: 'CA' },
+    { '@type': 'Person', '@id': abs('/#jean-francois'), name: 'Jean-François BG', jobTitle: T.jobTitle, award: T.awardsJF, worksFor: { '@id': o }, image: abs('/assets/img/founders-1.jpg'), ...(isHidden('jean-francois') ? {} : { url: abs(url('jean-francois', lang)) }), sameAs: [CFG.social.toptalJF], knowsAbout: T.knowsAbout, nationality: 'CA' },
   ];
 }
 
@@ -833,7 +998,7 @@ function toMd(page, c) {
   const L = [];
   const t = (s) => plain(s);
   L.push(`# ${t(page.meta.h1 || page.meta.title)}`, '', `> ${page.meta.description}`, '', `URL: ${abs(c.selfUrl)}`, `${T.updated} ${page.updated || BUILD_DATE}`, '');
-  for (const s of page.sections) {
+  for (const s of page.sections.filter((x) => !x.off)) {
     switch (s.type) {
       case 'hero-home': L.push(t(s.h1), '', t(s.lead), ''); break;
       case 'page-hero': L.push(t(s.lead), '', s.brief ? `## ${T.brief}` : '', ...(s.brief || []).map((b) => `- ${b.b ? t(b.b) + ' ' : ''}${t(b.t)}`), ''); break;
@@ -846,22 +1011,23 @@ function toMd(page, c) {
       case 'hub': L.push(`## ${t(s.h2)}`, '', t(s.lead), '', ...s.items.flatMap((k) => [`### ${t(k.title)}`, t(k.desc), '']), ''); break;
       case 'services': L.push(`## ${t(s.h2)}`, '', t(s.lead), '', ...s.cards.flatMap((k) => [`### ${t(k.title)}`, t(k.desc), ...(k.items || []).map((i) => `- ${i.b ? t(i.b) + ' — ' : ''}${t(i.t)}`), '']), ''); break;
       case 'stats': L.push(s.h2 ? `## ${t(s.h2)}` : '', '', ...s.items.map((i) => `- **${i.n}** ${t(i.h)}: ${t(i.p)}`), ''); break;
-      case 'work': L.push(`## ${t(s.h2)}`, '', ...s.items.map((i) => `- ${i.title}${i.result ? ' — ' + i.result : ''}`), ''); break;
+      case 'work': L.push(`## ${t(s.h2)}`, '', ...s.items.map((i) => `- ${i.title}${i.result ? ' — ' + i.result : ''}`), '', ...(s.more ? [`**${t(s.more.label)}:**`, ...s.more.items.map((i) => `- ${i.name} — ${i.what}`), ...(s.more.end ? [`- ${s.more.end}`] : []), ''] : [])); break;
       case 'fit': L.push(`## ${t(s.h2)}`, '', `### ${t(s.yes.h)}`, ...s.yes.items.map((i) => `- ${t(i)}`), '', `### ${t(s.no.h)}`, ...s.no.items.map((i) => `- ${t(i)}`), ''); break;
-      case 'deliverables': L.push(`## ${t(s.h2)}`, '', ...(s.lead ? [t(s.lead), ''] : []), ...s.items.map((i) => `- **${t(i.h)}** — ${t(i.p)}`), ''); break;
+      case 'deliverables': L.push(`## ${t(s.h2)}`, '', ...(s.lead ? [t(s.lead), ''] : []), ...s.items.map((i) => `- **${t(i.h)}** — ${t(i.p)}`), '', ...(s.tech ? [`**${t(s.tech.label)}:** ${s.tech.items.map((i) => i.name).join(', ')}`, ''] : [])); break;
       case 'process': L.push(`## ${t(s.h2)}`, '', ...s.steps.map((p, i) => `${i + 1}. **${t(p.h)}** — ${t(p.p)}`), ''); break;
       case 'compare': L.push(`## ${t(s.h2)}`, '', `### ${t(s.before.h)}`, ...s.before.items.map((i) => `- ${t(i)}`), '', `### ${t(s.after.h)}`, ...s.after.items.map((i) => `- ${t(i)}`), ''); break;
       case 'related': L.push(`## ${t(s.h2)}`, '', ...s.items.filter((k) => !isHidden(k)).map((k) => `- [${T.nav[k]}](${abs(url(k, lang))}): ${T.navSub[k]}`), ''); break;
       case 'cd-card': L.push(`## ${t(s.h2)}`, '', ...s.prose.map((p) => t(p)), ''); break;
       case 'casecard': L.push(`## ${t(s.h)}`, '', `- **${s.n}** ${t(s.nt)}`, `- [${t(s.h)}](${abs(url(s.to, lang))})`, ''); break;
       case 'cd-impact': L.push(...s.items.map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), ''); break;
-      case 'cd-cards': L.push(`## ${t(s.h2)}`, '', ...(s.sub ? [t(s.sub), ''] : []), ...s.groups.flatMap((g) => [`### ${t(g.h)}`, '', ...g.items.map((i) => `- **${t(i.h)}** ${t(i.p)}`), '']), ''); break;
+      case 'cd-cards': L.push(`## ${t(s.h2)}`, '', ...(s.sub ? [t(s.sub), ''] : []), ...s.groups.flatMap((g) => [`### ${t(g.h)}`, '', ...g.items.map((i) => `- **${t(i.h)}** ${t(i.p)}`), '']), ...(s.quote ? [`> ${t(s.quote.text)}`, `> — ${s.quote.name}${s.quote.role ? ', ' + s.quote.role : ''}`, ''] : []), ''); break;
       case 'cd-hero': L.push(`# ${t(s.h1)}`, ''); break;
-      case 'cd-facts': L.push(...(s.impact || []).map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), '', t(s.lead), '', ...s.items.map((i) => `- ${t(i.b)} ${t(i.t)}`), ''); break;
+      case 'cd-facts': L.push(...(s.impact || []).map((i) => `- **${i.n}** ${t(i.t)}${i.note ? ' ' + t(i.note) : ''}`), '', ...[].concat(s.lead).flatMap((x) => [t(x), '']), ...s.items.map((i) => `- ${t(i.b)} ${t(i.t)}`), ''); break;
       case 'cd-text': L.push(`## ${t(s.h2)}`, '', ...s.prose.map((p) => t(p) + '\n'), ...(s.steps || []).map((i, n) => `${n + 1}. **${t(i.h)}** — ${t(i.p)}`), ''); break;
-      case 'cd-decisions': L.push(`## ${t(s.h2)}`, '', ...s.items.flatMap((i) => [`### ${t(i.h)}`, '', t(i.p), '', ...i.notes.map((n) => `- ${t(n.k)}: ${t(n.v)}`), '']), ''); break;
+      case 'cd-decisions': L.push(`## ${t(s.h2)}`, '', ...s.items.flatMap((i) => [`### ${t(i.h)}`, '', ...(i.summary ? [t(i.summary), ''] : []), ...(i.parts ? i.parts.flatMap((pt) => [`**${pt.h}**`, '', ...[].concat(pt.p).flatMap((x) => (typeof x === 'string' ? [t(x), ''] : [...x.list.map((y) => `- ${t(y)}`), ''])), ...(pt.cards || []).map((x) => `- ${t(typeof x === 'string' ? x : x.t)}`), '']) : [t(i.p), '']), ...(i.notes || []).map((n) => `- ${t(n.k)}: ${t(n.v)}`), '']), ''); break;
       case 'cd-test': L.push(`## ${t(s.h2)}`, '', ...(s.stats || []).map((x) => `- ${x.h}: ${x.vals.map((v) => `${v.k} ${v.v}`).join(', ')} (${x.d})`), ...(s.tables || []).flatMap((x) => x.rows).map((r) => `- ${r.join(' | ').replace(/\|(?=[^ ])/, ' — ')}`), '', ...s.reads.flatMap((i) => [`### ${t(i.h)}`, '', ...[].concat(i.p).flatMap((x) => [t(x), ''])]), ...(s.shipped ? [`### ${t(s.shipped.h)}`, '', ...s.shipped.list.map((x) => `- ${t(x)}`), ''] : []), ''); break;
       case 'casestudy': L.push(`## ${t(s.h2)}`, '', ...(s.client ? [t(s.client), ''] : []), ...s.results.map((i) => `- **${i.n}** ${t(i.t)}`), '', `### ${t(s.problem.h)}`, '', t(s.problem.lead), '', ...s.problem.items.map((i) => `- ${t(i)}`), '', `### ${t(s.did.h)}`, '', ...s.did.steps.map((p, i) => `${i + 1}. **${t(p.h)}** — ${t(p.p)}`), '', `> ${t(s.quote.text)}`, `> — ${s.quote.by}`, '', t(s.note), ''); break;
+      case 'awards': L.push(`## ${t(s.h2)}`, '', ...s.items.map((i) => `- **${i.name}**, ${i.cat} (${i.status}) — ${i.project}${i.kind ? ` (${i.kind})` : ''}`), ''); break;
       case 'proof': L.push(...s.items.map((i) => `- **${i.n}** ${t(i.t)}`), ''); break;
       case 'people': L.push(`## ${t(s.h2)}`, '', ...s.items.map((p) => `- **${p.name}** (${p.role}) — ${t(p.text)}`), ''); break;
       case 'facts': L.push(`## ${t(s.h2)}`, '', ...s.items.map((i) => `- **${t(i.k)}**: ${t(i.v)}`), ''); break;
@@ -876,6 +1042,9 @@ function toMd(page, c) {
       case 'portfolio-grid': L.push(`## ${t(s.h2)}`, '', ...s.items.map((k) => `- ${k.title} — ${k.result}`), ''); break;
       case 'contact-links': L.push(`## ${t(s.h2)}`, '', `${s.p} ${CFG.phone}`, ''); break;
       case 'testimonials': L.push(`## ${t(s.h2)}`, '', ...s.items.map((x) => `> ${x.text}\n> — ${x.name}${x.role ? ', ' + x.role : ''} (${x.date})`), ''); break;
+      case 'feature-band': L.push(`## ${t(s.text)}`, '', ...(s.prose || []).flatMap((p) => [t(p), '']), ...(s.tracks || []).map((x) => `- ${x.who}: ${t(x.h)}${x.p ? ' (' + t(x.p) + ')' : ''}`), ...(s.together ? ['', t(s.together)] : []), ''); break;
+      case 'price-calc': L.push(`## ${t(s.h2)}`, '', ...(s.lead ? [t(s.lead), ''] : []), `| ${s.labels.role} | ${s.hours.map((h) => `${h} h${s.labels.perWeek}`).join(' | ')} |`, `|${['', ...s.hours].map(() => ' --- |').join('')}`, ...s.roles.map((r) => `| ${r.label} (${money(r.rate, s, lang)}${s.labels.perHour}) | ${s.hours.map((h) => money(calcMonthly(s, r, h), s, lang) + s.labels.perMonth).join(' | ')} |`), '', ...(s.note ? [t(s.note), ''] : []), ...(s.estimate ? [t(s.estimate), ''] : []), ...(s.callouts || []).flatMap((x) => [`### ${t(x.h)}`, '', t(x.p), ''])); break;
+      case 'price-tabs': L.push(`## ${t(s.h2)}`, '', ...s.tabs.flatMap((x) => [`### ${t(x.title)}`, '', `${x.fromLabel || s.fromLabel} ${x.from}${x.unit ? ' ' + x.unit : ''}`, '', ...(x.lead ? [t(x.lead), ''] : []), ...(x.plans || []).flatMap((p) => [`- **${t(p.h)}** — ${p.price}${p.p ? ': ' + t(p.p) : ''}`]), ...(x.items || []).map((i) => `- ${t(i)}`), '', ...(x.note ? [t(x.note), ''] : [])])); break;
       case 'cta-final': L.push(`## ${t(s.h2)}`, '', t(s.p), ''); break;
       case 'faq': if (page.faq?.length) L.push(`## ${t(s.h2 || T.faqTitle)}`, '', ...page.faq.flatMap((f) => [`### ${t(f.q)}`, '', ...f.a.flatMap((p) => [t(p), ''])])); break;
     }
@@ -888,11 +1057,14 @@ function toMd(page, c) {
 const THEME = {
   'hero-home': 'dark', 'page-hero': 'dark', 'cta-final': 'dark',
   friction: 'light', founders: 'dark', services: 'light', stats: 'dark', work: 'light', fit: 'dark', slot: 'light', testimonials: 'light', faq: 'light',
-  statement: 'light', deliverables: 'dark', process: 'light', compare: 'dark', proof: 'light', casestudy: 'dark', casecard: 'dark', hub: 'light', partner: 'dark', related: 'light', bio: 'light', legal: 'light', people: 'dark', facts: 'light',
-  'cd-hero': 'dark', 'cd-facts': 'light', 'cd-impact': 'light', 'cd-cards': 'light', 'cd-gallery': 'dark', 'cd-text': 'light', 'cd-card': 'dark', 'cd-image': 'light', 'cd-decisions': 'dark', 'cd-test': 'light', 'posts-list': 'light', article: 'light', 'profile-hero': 'dark', cases: 'light', 'result-cards': 'dark', portfolio: 'light', 'contact-links': 'dark', contact: 'light', 'rich-text': 'light',
+  statement: 'light', deliverables: 'dark', process: 'light', compare: 'dark', proof: 'light', awards: 'light', casestudy: 'dark', casecard: 'dark', hub: 'light', partner: 'dark', related: 'light', bio: 'light', legal: 'light', people: 'dark', facts: 'light',
+  'cd-hero': 'dark', 'cd-facts': 'light', 'cd-impact': 'light', 'cd-cards': 'light', 'cd-gallery': 'dark', 'cd-personas': 'dark', 'cd-storymap': 'dark', 'cd-text': 'light', 'cd-card': 'dark', 'cd-image': 'light', 'cd-decisions': 'dark', 'cd-test': 'light', 'posts-list': 'light', article: 'light', 'profile-hero': 'dark', cases: 'light', 'result-cards': 'dark', portfolio: 'light', 'contact-links': 'dark', contact: 'light', 'rich-text': 'light',
 };
 const ASSET_HASH = {};
 const PAGES_OUT = []; // for sitemap + llms
+const REDIRECTS = []; // moved addresses -> new page, written as host 301 rules
+/* hreflang set for a page: only when it exists in BOTH languages (EN↔FR from the route table); x-default = the English version */
+const hreflangs = (altUrls) => (LANGS.every((l) => altUrls[l]) ? [...LANGS.map((l) => ({ l, href: abs(altUrls[l]) })), { l: 'x-default', href: abs(altUrls.en) }] : []);
 
 function buildPage({ lang, key, page, post, tab }) {
   const T = TR[lang];
@@ -903,8 +1075,7 @@ function buildPage({ lang, key, page, post, tab }) {
     if (key === 'post') { const s = CURRENT_POST_SLUGS[post.key]; altUrls[l] = s?.[l] ? url('post:' + post.key, l) : null; }
     else altUrls[l] = tab ? tab.urls[l] : url(key, l);
   }
-  const alternates = LANGS.filter((l) => altUrls[l]).map((l) => ({ hreflang: l, href: abs(altUrls[l]) }));
-  alternates.push({ hreflang: 'x-default', href: abs('/') });
+  const alternates = hreflangs(altUrls).map((a) => ({ hreflang: a.l, href: a.href }));
 
   /* breadcrumbs */
   const crumbs = [{ name: T.nav.home, url: url('home', lang) }];
@@ -919,6 +1090,7 @@ function buildPage({ lang, key, page, post, tab }) {
   const ctx = { lang, T, key, page, post, crumbs, altUrls, selfUrl, activeTab: tab?.id };
   let prevTheme = null;
   const body = page.sections.map((s, i) => {
+    if (s.off) return ''; // kept in the content file for later, not published
     if (!R[s.type]) throw new Error('No renderer for ' + s.type + ' in ' + key);
     const html = R[s.type](s, ctx);
     if (!html) return '';
@@ -947,13 +1119,15 @@ function buildPage({ lang, key, page, post, tab }) {
       '@type': 'Service', '@id': canonical + '#service', name: page.service.name, serviceType: page.service.type, description: page.meta.description, provider: { '@id': abs('/#organization') },
       areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Place', name: 'Worldwide' }], availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(url('contact', lang)) },
       audience: { '@type': 'BusinessAudience', audienceType: page.service.audience }, mainEntityOfPage: { '@id': pageId },
+      // "from" price shown on the page: the same number in the schema (offers.price = the lowest price; unitText says per month / per audit)
+      ...(page.service.offer ? { offers: { '@type': 'Offer', url: canonical, priceCurrency: page.service.offer.currency, price: page.service.offer.price, ...(page.service.offer.unit ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: page.service.offer.price, priceCurrency: page.service.offer.currency, unitText: page.service.offer.unit } } : {}), availability: 'https://schema.org/InStock' } } : {}),
     });
   }
   if (key === 'charles-erick' || key === 'jean-francois') webpage.mainEntity = { '@id': abs('/#' + key) };
   if (key === 'post') {
     graph.push({ '@type': 'BlogPosting', '@id': canonical + '#article', headline: post.title, description: post.description, inLanguage: lang, datePublished: post.date, dateModified: post.modified || post.date, mainEntityOfPage: { '@id': pageId }, author: post.author === 'charles-erick' ? [{ '@id': abs('/#charles-erick') }] : [{ '@id': abs('/#charles-erick') }, { '@id': abs('/#jean-francois') }], publisher: { '@id': abs('/#organization') }, image: abs(`/assets/img/og-card-${lang}.jpg`), keywords: post.keywords, wordCount: post.body.map((b) => b.h2 || b.h3 || b.p || b.quote || b.callout || (b.lines || []).join(' ') || (b.ul || b.ol || b.check || []).join(' ') || (b.table ? [b.table.head, ...b.table.rows].flat().join(' ') : '')).join(' ').split(/\s+/).length });
   }
-  if (page.article) graph.push({ '@type': 'Article', '@id': canonical + '#article', headline: plain(page.meta.h1), description: page.meta.description, inLanguage: lang, datePublished: page.published, dateModified: page.updated || BUILD_DATE, mainEntityOfPage: { '@id': pageId }, author: [{ '@id': abs('/#jean-francois') }], publisher: { '@id': abs('/#organization') }, image: abs(`/assets/img/og-card-${lang}.jpg`), about: ['UX/UI design', 'Conversion rate optimization (CRO)', 'B2B SaaS'], isPartOf: { '@id': pageId } });
+  if (page.article) graph.push({ '@type': 'Article', '@id': canonical + '#article', headline: plain(page.meta.h1), description: page.meta.description, inLanguage: lang, datePublished: page.published, dateModified: page.updated || BUILD_DATE, mainEntityOfPage: { '@id': pageId }, author: [{ '@id': abs('/#' + (page.author || 'jean-francois')) }], publisher: { '@id': abs('/#organization') }, image: abs('/assets/img/' + (page.image || page.ogImage || `og-card-${lang}.jpg`)), about: page.about || ['UX/UI design', 'Conversion rate optimization (CRO)', 'B2B SaaS'], isPartOf: { '@id': pageId } }); // author, image and topics come from the page when it sets them
   const bio = page.sections.find((s) => s.type === 'bio');
   if (bio) {
     const [iw, ih] = (IMG_CACHE[bio.img] ||= imgSize(bio.img));
@@ -988,10 +1162,50 @@ ${cookieBanner(ctx)}
   PAGES_OUT.push({ hidden: isHidden(key) || !!page.noindex, lang, key, selfUrl, altUrls, title: page.meta.title, description: page.meta.description, md: toMd(page, ctx), nav: key === 'post' ? 'post' : key });
 }
 
+/* ----------------------------- internal tools ----------------------------- */
+/* src/tools/** is published as-is at /tools/ (sales, marketing… HTML tools reachable from anywhere).
+   Never indexed: every HTML file gets a robots noindex tag (injected if missing), nothing is linked from the site,
+   nothing goes in the sitemap or llms.txt, and robots.txt does NOT name the folder (a Disallow would advertise it
+   and stop crawlers from reading the noindex). /tools/ itself is an index generated from the files' <title>s
+   unless src/tools/index.html exists. Note: the repository is public, so this is unlisted, not private. */
+const TOOLS_ROBOTS = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">';
+function buildTools() {
+  const src = path.join(SRC, 'tools');
+  if (!fs.existsSync(src)) return 0;
+  const out = path.join(DIST, 'tools');
+  copyDir(src, out);
+  const pages = [];
+  const walk = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith('.html')) pages.push(p); } };
+  walk(out);
+  const list = [];
+  for (const p of pages) {
+    let h = fs.readFileSync(p, 'utf8');
+    h = /<meta\s+name=["']robots["'][^>]*>/i.test(h) ? h.replace(/<meta\s+name=["']robots["'][^>]*>/gi, TOOLS_ROBOTS) : h.replace(/<head([^>]*)>/i, `<head$1>${TOOLS_ROBOTS}`);
+    fs.writeFileSync(p, h);
+    const rel = path.relative(out, p).split(path.sep).join('/');
+    if (rel === 'index.html') continue;
+    const title = (h.match(/<title>([^<]*)<\/title>/i) || [])[1] || rel;
+    const desc = (h.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || [])[1] || '';
+    list.push({ href: `${BASE}/tools/${rel.replace(/(^|\/)index\.html$/, '$1')}`, title, desc });
+  }
+  if (!fs.existsSync(path.join(src, 'index.html'))) {
+    list.sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    write(path.join(out, 'index.html'), `<!doctype html><html lang="fr"><head><meta charset="utf-8">${TOOLS_ROBOTS}<meta name="viewport" content="width=device-width, initial-scale=1"><title>Outils | Viesigners</title><link rel="stylesheet" href="${BASE}/assets/css/fonts.css">
+<link rel="icon" href="${BASE}/assets/img/favicon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#101421;color:#fff;font:16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:860px;margin:0 auto;padding:22px 16px 64px}header img{width:118px;height:auto;display:block;margin-bottom:48px}
+.label{display:inline-flex;align-items:center;gap:.6rem;font:500 .75rem/1.3 "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase}.label::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:#ff488b}
+h1{font:300 clamp(2.3rem,1rem + 4.4vw,3.9rem)/1.04 "Hanken Grotesk",sans-serif;letter-spacing:-.028em;margin:16px 0 14px}h1 em{font-style:normal;background:linear-gradient(90deg,#ff488b,#e33adb);-webkit-background-clip:text;background-clip:text;color:transparent}p.lead{color:rgba(219,229,237,.78);margin:0 0 2.2rem;font-size:1.15rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}li a{display:block;padding:20px 22px;background:rgba(255,255,255,.05);border-radius:15px;color:inherit;text-decoration:none;transition:background .3s}li a:hover{background:rgba(255,255,255,.09)}strong{display:block;font:400 1.4rem/1.2 "Hanken Grotesk",sans-serif;letter-spacing:-.018em;margin-bottom:4px}span{color:rgba(219,229,237,.7);font-size:.95rem}code{font:.85rem "Geist Mono",monospace}:focus-visible{outline:3px solid #ff488b;outline-offset:3px;border-radius:4px}</style></head>
+<body><main><header><a href="${BASE}/" aria-label="Viesigners"><img src="${BASE}/assets/img/logo-viesigners.png" alt="Viesigners" width="320" height="62"></a></header><p class="label">Outils internes</p><h1>Outils <em>Viesigners</em></h1><p class="lead">Ventes, marketing et opérations. Section non indexée, non liée au site.</p>
+<ul>${list.map((t) => `<li><a href="${esc(t.href)}"><strong>${esc(t.title)}</strong>${t.desc ? `<span>${esc(t.desc)}</span>` : `<span><code>${esc(t.href)}</code></span>`}</a></li>`).join('')}</ul></main></body></html>\n`);
+  }
+  return list.length;
+}
+
 /* ----------------------------- driver ------------------------------------- */
 const TR = {};
 function build() {
-  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 }); // Windows can briefly lock files in dist/ (ENOTEMPTY/EBUSY): retry instead of crashing the dev server
   mkdir(DIST);
   copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
   const fontsCss = fs.readFileSync(path.join(SRC, 'assets/css/fonts.css'), 'utf8');
@@ -1000,6 +1214,7 @@ function build() {
   ASSET_HASH.fonts = hash(path.join(SRC, 'assets/css/fonts.css'));
   ASSET_HASH.js = hash(path.join(SRC, 'assets/js/site.js'));
   PAGES_OUT.length = 0;
+  REDIRECTS.length = 0;
 
   /* load content */
   CURRENT_POST_SLUGS = {}; POST_CATS = {};
@@ -1018,7 +1233,7 @@ function build() {
   for (const l of LANGS) {
     RES[l] = [
       ...POSTS[l].map((p) => ({ cat: p.category || 'insights', tag: p.tag, title: p.title, description: p.description, date: p.date, read: p.read, href: url('post:' + p.key, l) })),
-      ...CASE_KEYS.map((k) => { const pg = pages[`${l}:${k}`]; return { cat: 'case-studies', tag: pg.sections[0].tag, title: plain(pg.sections[0].h1 || pg.meta.h1), /* the card shows the page's own headline */ description: pg.meta.description, date: pg.published, href: url(k, l) }; }),
+      ...CASE_KEYS.filter((k) => !pages[`${l}:${k}`].meta.unlisted).map((k) => { const pg = pages[`${l}:${k}`]; return { cat: 'case-studies', tag: pg.sections[0].tag, title: plain(pg.sections[0].h1 || pg.meta.h1), /* the card shows the page's own headline */ description: pg.meta.description, date: pg.published, href: url(k, l) }; }),
     ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   }
   PROFILE_FIRST = Object.fromEntries(LANGS.map((l) => [l, pages[`${l}:cebg`].sections.find((s) => s.type === 'role-nav')?.items[0]?.path]));
@@ -1046,6 +1261,7 @@ function build() {
       });
       // the bare profile URL is not a page of its own: it forwards to the first tab (keeps older links and the About page working)
       const first = tabUrl(nav.items[0], 0, l);
+      REDIRECTS.push({ from: profileBase(l), to: first });
       write(path.join(DIST, profileBase(l).slice(BASE.length), 'index.html'), `<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${abs(first)}"><meta http-equiv="refresh" content="0; url=${first}"><title>${esc(page.meta.h1 || '')}</title></head>
 <body><script>location.replace(${JSON.stringify(first)} + location.hash)</script><p><a href="${first}">${esc(nav.items[0].label)}</a></p></body></html>
@@ -1054,6 +1270,7 @@ function build() {
     for (const m of MOVED) {
       if (!m.post && RES_CATS[l].some((cat) => cat.slug === m.from[l] && RES[l].some((p) => p.cat === cat.key))) continue;
       const to = m.post ? url('post:' + m.post, l) : url(m.to, l);
+      REDIRECTS.push({ from: `${BASE}/${l}/${m.from[l]}/${m.post ? CURRENT_POST_SLUGS[m.post][l] + '/' : ''}`, to });
       write(path.join(DIST, l, m.from[l], m.post ? CURRENT_POST_SLUGS[m.post][l] : '', 'index.html'), `<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${abs(to)}"><meta http-equiv="refresh" content="0; url=${to}"><title>Viesigners</title></head>
 <body><script>location.replace(${JSON.stringify(to)} + location.hash)</script><p><a href="${to}">${to}</a></p></body></html>
@@ -1076,35 +1293,26 @@ function build() {
     }
   }
 
-  /* root "/" — no language screen: send each visitor to the language of their browser.
-     1) hosting rules (_redirects / .htaccess, generated below) redirect server-side using Accept-Language;
-     2) this tiny page is the fallback on hosts without such rules: it redirects instantly with JS
-        (saved choice → browser languages → English) and still offers plain links for crawlers/no-JS. */
-  const rootAlt = [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs('/' + l + '/')}">`), `<link rel="alternate" hreflang="x-default" href="${abs('/')}">`].join('\n');
+  /* root "/": a permanent 301 to /en/ belongs to the host (rules below, or a redirect rule in front of GitHub Pages).
+     This file is only what a host without redirects serves: no JS, no meta refresh, never indexed, canonical = /en/. */
   write(path.join(DIST, 'index.html'), `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viesigners | Agence web Québec — Web agency</title>
-<meta name="description" content="Viesigners — UX/UI, CRO, sites web, landing pages et design de produit. / UX/UI, CRO, websites, landing pages and product design.">
-<link rel="canonical" href="${abs('/')}">
-${rootAlt}
-<meta name="theme-color" content="#101421"><meta name="color-scheme" content="dark"><meta name="robots" content="${NOINDEX ? 'noindex, follow' : 'index, follow'}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viesigners</title>
+<link rel="canonical" href="${abs('/en/')}">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="${BASE}/assets/img/favicon.png">
 <style>html{background:#101421;color:#fff;font-family:system-ui,sans-serif}body{margin:0;min-height:100dvh;display:grid;place-items:center}a{color:#ff488b;margin:0 .75rem}p{text-align:center}</style>
-<script>(function(){var l;try{l=localStorage.getItem('vz-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];l='en';for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().slice(0,2);if(c==='fr'||c==='en'){l=c;break}}}location.replace('${BASE}/'+l+'/'+location.search+location.hash)})();</script>
-</head><body><p><a href="${BASE}/fr/" hreflang="fr" lang="fr">Viesigners — Français</a><a href="${BASE}/en/" hreflang="en" lang="en">Viesigners — English</a></p></body></html>`);
+</head><body><p><a href="${BASE}/en/" hreflang="en" lang="en">Viesigners — English</a><a href="${BASE}/fr/" hreflang="fr" lang="fr">Viesigners — Français</a></p></body></html>`);
 
   /* 404 */
   write(path.join(DIST, '404.html'), `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 | Viesigners</title><meta name="robots" content="noindex"><link rel="stylesheet" href="${BASE}/assets/css/fonts.css"><link rel="stylesheet" href="${BASE}/assets/css/site.css"></head><body><div class="page-bg"></div><main class="chooser"><div><h1 class="display">404.<br><em class="acc">Cette page a pris un détour.</em></h1><p class="lead" style="margin:0 auto 2rem">This page took a detour.</p><div class="opts"><a class="pill" href="${BASE}/fr/">Accueil</a><a class="pill pill--ghost" href="${BASE}/en/">Home</a></div></div></main></body></html>`);
 
   /* sitemap with hreflang alternates */
-  const urls = [{ loc: abs('/'), alts: LANGS.map((l) => ({ l, href: abs('/' + l + '/') })).concat([{ l: 'x-default', href: abs('/') }]) }];
-  for (const p of PAGES_OUT.filter((x) => !x.hidden)) {
-    const alts = LANGS.filter((l) => p.altUrls[l]).map((l) => ({ l, href: abs(p.altUrls[l]) })).concat([{ l: 'x-default', href: abs('/') }]);
-    urls.push({ loc: abs(p.selfUrl), alts });
-  }
+  const urls = PAGES_OUT.filter((x) => !x.hidden).map((p) => ({ loc: abs(p.selfUrl), alts: hreflangs(p.altUrls) })); // "/" is a redirect, not a page
   write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map((u) => `<url><loc>${u.loc}</loc><lastmod>${BUILD_DATE}</lastmod>${u.alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a.l}" href="${a.href}"/>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 
   write(path.join(DIST, '.nojekyll'), ''); // GitHub Pages: serve files as-is
+  const toolCount = buildTools(); // internal tools at /tools/ (noindex, unlinked)
   /* robots: everything open, AI crawlers explicitly welcome */
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot', 'cohere-ai', 'Meta-ExternalAgent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User'];
   if (NOINDEX) write(path.join(DIST, 'robots.txt'), `# staging build — do not index\nUser-agent: *\nDisallow: /\n`);
@@ -1121,12 +1329,15 @@ ${rootAlt}
   write(path.join(DIST, 'llms.txt'), llms.join('\n'));
   write(path.join(DIST, 'llms-full.txt'), `# Viesigners — full content\n\n` + PAGES_OUT.filter((x) => !x.hidden).map((p) => `<!-- ${p.selfUrl} -->\n` + p.md).join('\n---\n\n'));
 
-  /* hosting rules: server-side language redirect for "/" (302 + Vary so caches/crawlers stay correct) */
-  write(path.join(DIST, '_redirects'), `/  /fr/  302!  Language=fr\n/  /en/  302!\n`);
-  write(path.join(DIST, '.htaccess'), `# Apache: send "/" to the browser language (English by default)\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{HTTP:Accept-Language} ^fr [NC]\nRewriteRule ^$ /fr/ [R=302,L]\nRewriteRule ^$ /en/ [R=302,L]\n</IfModule>\n<IfModule mod_headers.c>\nHeader append Vary Accept-Language\n</IfModule>\n`);
+  /* hosting rules: "/" → /en/ and every moved address → its new page, as permanent 301s, for hosts that read them.
+     GitHub Pages reads none of these: in front of it, Cloudflare applies redirects.csv (Bulk Redirects list). */
+  const hostRedirects = [{ from: `${BASE}/`, to: `${BASE}/en/` }, ...REDIRECTS.filter((r, i, a) => r.from !== r.to && a.findIndex((x) => x.from === r.from) === i)];
+  write(path.join(DIST, '_redirects'), hostRedirects.map((r) => `${r.from}  ${r.to}  301`).join('\n') + '\n'); // Cloudflare Pages / Netlify
+  write(path.join(DIST, '.htaccess'), `# Apache: permanent redirects ("/" → English site, moved addresses → their new page)\n<IfModule mod_rewrite.c>\nRewriteEngine On\n${hostRedirects.map((r) => `RewriteRule ^${r.from.slice(1).replace(/[.]/g, '\\.')}$ ${r.to} [R=301,L]`).join('\n')}\n</IfModule>\n`);
+  write(path.join(DIST, 'redirects.csv'), hostRedirects.map((r) => `${abs(r.from).replace(/^https?:\/\//, '')},${abs(r.to)},301`).join('\n') + '\n'); // Cloudflare → Bulk Redirects → import list
   /* hosting hints */
-  write(path.join(DIST, '_headers'), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/\n  Vary: Accept-Language\n  Cache-Control: no-store\n`);
-  console.log(`✓ built ${PAGES_OUT.length} pages (${PAGES_OUT.filter((x) => x.hidden).length} hidden: noindex, unlinked) (${LANGS.join(' + ')}) → dist/  [${new Date().toLocaleTimeString()}]`);
+  write(path.join(DIST, '_headers'), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/\n  Vary: Accept-Language\n  Cache-Control: no-store\n/tools/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Cache-Control: no-store\n`);
+  console.log(`✓ built ${PAGES_OUT.length} pages (${PAGES_OUT.filter((x) => x.hidden).length} hidden: noindex, unlinked) (${LANGS.join(' + ')}) + ${toolCount} tools → dist/  [${new Date().toLocaleTimeString()}]`);
 }
 
 build();

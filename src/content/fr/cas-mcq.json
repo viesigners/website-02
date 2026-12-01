@@ -1,0 +1,698 @@
+{
+ "meta": {
+  "title": "Étude de cas Musée de la civilisation : lancement de « Collections » | Viesigners",
+  "description": "Comment Charles-Erick BG a accompagné le Musée de la civilisation dans le lancement de « Collections », une application web pour explorer plus de 54 000 objets et archives. Finaliste aux prix OCTAS.",
+  "h1": "Mettre les collections du Musée de la civilisation à la portée de tous"
+ },
+ "article": true,
+ "author": "charles-erick",
+ "image": "work/mcq-hero.jpg",
+ "ogImage": "og-mcq.jpg",
+ "about": [
+  "UX design",
+  "User research",
+  "User personas",
+  "User story mapping",
+  "Product roadmap",
+  "Museum collections online"
+ ],
+ "sections": [
+  {
+   "type": "cd-hero",
+   "tag": "Étude de cas · Culture",
+   "h1": "Mettre les collections du Musée de la civilisation *à la portée de tous*",
+   "img": "work/mcq-hero.jpg",
+   "alt": "La page Découvrir de « Collections » : une recherche dans 9 600 objets et 45 000 documents d’archives, et des thèmes mis en vedette",
+   "glance": [
+    {
+     "k": "Expert",
+     "v": "Charles-Erick BG"
+    },
+    {
+     "k": "Rôle",
+     "v": "Conseil et direction UX."
+    },
+    {
+     "k": "Client",
+     "v": "Musée de la civilisation, à Québec."
+    },
+    {
+     "k": "Défi",
+     "v": "Mettre en ligne plus de 9 600 objets et 45 000 documents d’archives et livres, alors que la façon de les présenter et d’interagir avec eux restait à définir."
+    },
+    {
+     "k": "Activités",
+     "v": "Recherche utilisateur, personas, user story mapping, recommandations d’architecture de l’information et de structure des pages",
+     "more": {
+      "n": 5,
+      "to": "ce-que-jai-fait",
+      "label": "Voir toutes les activités"
+     }
+    },
+    {
+     "k": "Résultat",
+     "v": "*Finaliste aux prix OCTAS*, catégorie Ministères et sociétés d’État (4 000 employés et moins)."
+    }
+   ],
+   "cta": {
+    "label": "Contacter Charles-Erick"
+   }
+  },
+  {
+   "type": "cd-facts",
+   "caption": "La page Découvrir de « Collections ».",
+   "lead": "Le Musée de la civilisation voulait une expérience engageante et fluide qui incite les gens à *découvrir ses collections, à jouer avec elles et à y contribuer*. Il voulait aussi une vision claire du parcours dans l’application pour prioriser le développement dans le temps. C’est pour cet accompagnement qu’il a fait appel à nous.",
+   "byline": "Par Charles-Erick BG",
+   "items": [
+    {
+     "b": "Rôle",
+     "t": "Conseil et direction UX"
+    },
+    {
+     "b": "Client",
+     "tags": [
+      "Musée",
+      "Culture",
+      "Société d’État"
+     ]
+    },
+    {
+     "b": "Objectifs",
+     "list": [
+      "Donner accès",
+      "Charmer les utilisateurs",
+      "Bâtir des relations qui favorisent la contribution mutuelle"
+     ]
+    },
+    {
+     "b": "Ce que j’ai fait",
+     "wide": true,
+     "tags": [
+      "Recherche utilisateur",
+      "Personas",
+      "User story mapping",
+      "Parcours utilisateur",
+      "Architecture de l’information",
+      "Structure des pages",
+      "Recommandations UX",
+      "Priorisation du développement",
+      "Conseil UX",
+      {
+       "t": "Design graphique",
+       "label": "À propos du design graphique",
+       "info": "J’ai moi-même rafraîchi le design visuel de ces écrans pour cette étude de cas. Le design d’origine peut être différent."
+      }
+     ],
+     "id": "ce-que-jai-fait"
+    },
+    {
+     "b": "Collaborateurs",
+     "bullets": [
+      "Direction de projet du Musée de la civilisation",
+      "Équipe de développement du Musée de la civilisation",
+      "Directeur artistique"
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "n": "54 000+",
+     "t": "objets, documents d’archives et livres à rendre faciles à consulter et utiles pour le public."
+    },
+    {
+     "n": "2",
+     "t": "profils d’utilisateurs, chacun avec sa propre carte des user stories."
+    },
+    {
+     "n": "Finaliste",
+     "t": "aux prix OCTAS, catégorie Ministères et sociétés d’État (4 000 employés et moins)."
+    }
+   ]
+  },
+  {
+   "type": "cd-text",
+   "label": "Le contexte",
+   "h2": "Donner accès, charmer, *bâtir des relations*",
+   "prose": [
+    "Le Musée de la civilisation est un lieu de recherche, d’étude et de documentation qui cherche à comprendre et à interpréter le monde. Ses activités de recherche en font une référence nationale.",
+    "Ses collections sont conservées dans deux réserves. Pour ce projet, plus de 9 600 objets et 45 000 documents d’archives et livres devaient être numérisés et présentés en ligne, pour que le public puisse les consulter, les examiner et jouer virtuellement avec eux. La façon de présenter les objets, et la façon dont les gens interagiraient avec eux, n’étaient pas encore définies."
+   ]
+  },
+  {
+   "type": "cd-text",
+   "theme": "dark",
+   "label": "L’approche",
+   "h2": "Miser d’abord *sur les gens*",
+   "prose": [
+    "Toute application ou tout site web devrait commencer par son public cible.",
+    "Avec l’équipe du Musée, nous avons défini deux profils d’utilisateurs aux parcours et aux besoins différents : *Nicole, chercheuse amateur*, et *Jérôme, membre du grand public*. Nous avons ensuite créé ensemble, pour chacun, une carte séquentielle des user stories qui vise à approfondir sa relation avec le Musée au fil du temps.",
+    "L’équipe du Musée voyait ainsi clairement ce qui comptait le plus, et ce qui pouvait attendre une phase de développement ultérieure sans perdre l’intérêt des gens."
+   ]
+  },
+  {
+   "type": "cd-personas",
+   "items": [
+    {
+     "name": "Nicole",
+     "role": "Chercheuse amateur",
+     "img": "work/mcq-persona-nicole.jpg",
+     "alt": "Silhouette de Nicole",
+     "meta": [
+      {
+       "k": "Âge",
+       "v": "58 ans"
+      },
+      {
+       "k": "Profil",
+       "v": "Enseignante à la retraite, passionnée d’histoire locale et de généalogie"
+      },
+      {
+       "k": "Appareil",
+       "v": "Ordinateur, longues sessions"
+      },
+      {
+       "k": "Aisance numérique",
+       "v": "Élevée"
+      }
+     ],
+     "quote": "Quand je trouve un objet, je veux tout savoir : d’où il vient, qui l’a fait, et si je peux réutiliser son image.",
+     "groups": [
+      {
+       "h": "Objectifs",
+       "list": [
+        "Trouver vite une information précise sur un objet",
+        "Consulter des fiches complètes et les objets reliés",
+        "Comprendre ce qu’elle a le droit de faire avec les images",
+        "Partager ses connaissances et contribuer aux collections"
+       ]
+      },
+      {
+       "h": "Frustrations",
+       "list": [
+        "Des recherches qui renvoient trop de résultats, sans filtres",
+        "Des fiches incomplètes ou sans source",
+        "Ne pas savoir pourquoi un objet n’est pas en ligne"
+       ]
+      },
+      {
+       "h": "Habitudes",
+       "list": [
+        "Arrive souvent par une recherche Google",
+        "Prend des notes et garde des favoris",
+        "Échange dans des groupes d’histoire et de généalogie"
+       ]
+      },
+      {
+       "h": "Ce dont elle a besoin",
+       "list": [
+        "Recherche avancée et filtres",
+        "Fiches détaillées, droits d’utilisation clairs",
+        "Des moyens de contribuer, et d’être reconnue"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Jérôme",
+     "role": "Membre du grand public",
+     "img": "work/mcq-persona-jerome.jpg",
+     "alt": "Silhouette de Jérôme",
+     "meta": [
+      {
+       "k": "Âge",
+       "v": "34 ans"
+      },
+      {
+       "k": "Profil",
+       "v": "Travailleur et jeune parent, visite le Musée une ou deux fois par année"
+      },
+      {
+       "k": "Appareil",
+       "v": "Téléphone, courtes sessions le soir"
+      },
+      {
+       "k": "Aisance numérique",
+       "v": "Moyenne à élevée"
+      }
+     ],
+     "quote": "Je ne sais pas ce que je cherche, mais montrez-moi quelque chose qui me surprend.",
+     "groups": [
+      {
+       "h": "Objectifs",
+       "list": [
+        "Satisfaire sa curiosité, sans effort",
+        "Découvrir des histoires autour des objets",
+        "Partager ses trouvailles avec ses proches"
+       ]
+      },
+      {
+       "h": "Frustrations",
+       "list": [
+        "Des catalogues austères, pensés pour les spécialistes",
+        "Trop de texte d’un coup",
+        "Ne pas savoir par où commencer"
+       ]
+      },
+      {
+       "h": "Habitudes",
+       "list": [
+        "Découvre du contenu par les médias sociaux et la publicité",
+        "Navigue sur son téléphone, entre deux tâches",
+        "Aime et partage ce qui le fait sourire"
+       ]
+      },
+      {
+       "h": "Ce dont il a besoin",
+       "list": [
+        "Des albums et des récits faciles à parcourir",
+        "Des suggestions pour continuer d’explorer",
+        "Une infolettre qui lui donne envie de revenir"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-storymap",
+   "label": "User story mapping",
+   "h2": "Deux parcours, *étape par étape*",
+   "legend": {
+    "a": "Activité",
+    "t": "Tâche",
+    "s": "User story"
+   },
+   "want": "Je veux",
+   "so": "pour",
+   "rows": [
+    {
+     "name": "Jérôme",
+     "role": "membre du grand public",
+     "activities": [
+      {
+       "h": "Intérêt envers un contenu",
+       "tasks": [
+        {
+         "h": "Voir une publicité",
+         "stories": [
+          [
+           "Voir des publicités du MCQ",
+           "être informé des contenus intéressants des collections en ligne"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Exploration",
+       "tasks": [
+        {
+         "h": "Explorer",
+         "stories": [
+          [
+           "Explorer les albums disponibles",
+           "satisfaire ma curiosité"
+          ],
+          [
+           "Explorer les albums d’une catégorie",
+           "découvrir des contenus liés à la catégorie qui m’intéresse"
+          ],
+          [
+           "Explorer les thèmes et les histoires disponibles",
+           "découvrir des récits liés aux sujets qui m’intéressent"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Consultation",
+       "tasks": [
+        {
+         "h": "Consulter des regroupements d’objets",
+         "stories": [
+          [
+           "Consulter des récits qui racontent l’histoire des objets qu’ils regroupent",
+           "découvrir des faits historiques intéressants liés aux objets des collections"
+          ],
+          [
+           "Consulter des collections d’objets sur un même thème",
+           "découvrir la beauté des objets"
+          ]
+         ]
+        },
+        {
+         "h": "Consulter des regroupements reliés",
+         "stories": [
+          [
+           "Consulter d’autres récits liés à ce que je viens de lire",
+           "approfondir mes connaissances sur un sujet qui me rejoint"
+          ],
+          [
+           "Consulter des collections d’autres thèmes",
+           "découvrir des objets auxquels je n’aurais pas pensé"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Entrer en relation",
+       "tasks": [
+        {
+         "h": "Recevoir des contenus intéressants",
+         "stories": [
+          [
+           "M’inscrire à une liste d’envoi courriel",
+           "recevoir des histoires intéressantes dans mes courriels"
+          ],
+          [
+           "M’inscrire à une liste qui présente la plateforme",
+           "être informé des nouvelles fonctionnalités"
+          ],
+          [
+           "Suivre le MCQ sur les médias sociaux",
+           "recevoir dans mes fils d’actualité des contenus préparés par l’équipe"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Interactions sociales",
+       "tasks": [
+        {
+         "h": "Donner son avis",
+         "stories": [
+          [
+           "Dire qu’une histoire ou un album me plaît",
+           "influencer les contenus mis de l’avant par le MCQ"
+          ]
+         ]
+        },
+        {
+         "h": "Partager",
+         "stories": [
+          [
+           "Partager les histoires et les albums que j’aime",
+           "informer les gens de mon réseau qui pourraient être intéressés"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nicole",
+     "role": "chercheuse amateur",
+     "activities": [
+      {
+       "h": "Intérêt envers un contenu",
+       "tasks": [
+        {
+         "h": "Voir un sujet précis",
+         "stories": [
+          [
+           "Trouver l’objet qui m’intéresse par une recherche web",
+           "trouver de l’information complémentaire à ce que je sais déjà"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Recherche",
+       "tasks": [
+        {
+         "h": "Chercher un sujet précis",
+         "stories": [
+          [
+           "Lancer une recherche par mots clés",
+           "trouver rapidement l’information sur un sujet"
+          ],
+          [
+           "Lancer une recherche avancée",
+           "trouver une information précise"
+          ],
+          [
+           "Voir la liste de mes résultats",
+           "savoir si un résultat correspond à ce que je cherche"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Consultation",
+       "tasks": [
+        {
+         "h": "Consulter le détail d’un objet",
+         "stories": [
+          [
+           "Consulter les fiches d’objets",
+           "en savoir plus sur leur historique et leurs caractéristiques"
+          ]
+         ]
+        },
+        {
+         "h": "Consulter les objets reliés",
+         "stories": [
+          [
+           "Consulter des fiches liées à l’objet que je viens de voir",
+           "approfondir mes connaissances sur un sujet qui me rejoint"
+          ]
+         ]
+        },
+        {
+         "h": "Connaître les droits et restrictions",
+         "stories": [
+          [
+           "Connaître les conditions d’utilisation des images et les droits qui s’y rattachent",
+           "comprendre quel usage est permis"
+          ],
+          [
+           "Connaître les restrictions sur certaines images et certains objets",
+           "comprendre pourquoi ils ne sont pas accessibles en ligne"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Interactions sociales",
+       "tasks": [
+        {
+         "h": "Partager une fiche",
+         "stories": [
+          [
+           "Partager les fiches d’objets que je trouve intéressantes",
+           "informer les gens de mon réseau qui pourraient être intéressés"
+          ]
+         ]
+        },
+        {
+         "h": "Donner son avis",
+         "stories": [
+          [
+           "Dire qu’un objet m’intéresse ou me plaît",
+           "influencer les contenus mis de l’avant par le MCQ"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Contribution",
+       "tasks": [
+        {
+         "h": "Corriger et enrichir les contenus",
+         "stories": [
+          [
+           "Devenir contributrice",
+           "contribuer à un domaine qui me tient à cœur"
+          ],
+          [
+           "Suggérer un ajout ou une modification",
+           "mettre mes connaissances à contribution"
+          ]
+         ]
+        },
+        {
+         "h": "Signaler un abus ou une erreur",
+         "stories": [
+          [
+           "Signaler au MCQ un abus que j’ai vu",
+           "contribuer à la qualité des contenus que j’utilise moi aussi"
+          ]
+         ]
+        },
+        {
+         "h": "Club des documentalistes",
+         "stories": [
+          [
+           "Être désignée super documentaliste",
+           "avoir envie de continuer à contribuer"
+          ],
+          [
+           "Que ma contribution soit reconnue",
+           "sentir que je compte pour le MCQ"
+          ]
+         ]
+        },
+        {
+         "h": "Offrir un objet",
+         "stories": [
+          [
+           "Proposer en don des objets que je possède",
+           "enrichir les collections du MCQ"
+          ]
+         ]
+        },
+        {
+         "h": "Faire un don",
+         "stories": [
+          [
+           "Faire un don en argent",
+           "contribuer à la culture et au rayonnement du MCQ"
+          ],
+          [
+           "Financer un projet lié à mes intérêts (restauration, numérisation, acquisition, exposition)",
+           "contribuer à la culture et au rayonnement du MCQ"
+          ],
+          [
+           "Parrainer un objet",
+           "assurer la pérennité d’un objet (documentation, conservation, restauration)"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "label": "La solution",
+   "h2": "Des choix qui *donnent envie d’explorer*",
+   "groups": [
+    {
+     "h": "",
+     "items": [
+      {
+       "h": "Des tiroirs d’information structurés",
+       "p": "Ils utilisent des témoins (cookies) pour retenir les derniers blocs d’information affichés, afin d’adapter l’expérience aux besoins et au contexte de la plupart des utilisateurs.",
+       "icon": "drawers"
+      },
+      {
+       "h": "Des contenus liés",
+       "p": "Pour encourager la découverte, l’apprentissage et l’engagement.",
+       "icon": "related"
+      },
+      {
+       "h": "Des gabarits souples",
+       "p": "Des gabarits de médias et de texte qui donnent de la latitude aux créateurs de contenu, tout en gardant une apparence cohérente et attrayante.",
+       "icon": "templates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-gallery",
+   "label": "Les écrans",
+   "h2": "L’application *en images*",
+   "shots": [
+    {
+     "label": "Découvrir",
+     "alt": "Page d’accueil : recherche, thèmes et albums en vedette, suggestions pour continuer d’explorer",
+     "img": "work/mcq-ui-home-top.jpg",
+     "full": "work/mcq-ui-home.jpg"
+    },
+    {
+     "label": "Recherche",
+     "alt": "Recherche avec filtres par type d’objet, période, lieu d’origine et matériau",
+     "img": "work/mcq-ui-search-top.jpg",
+     "full": "work/mcq-ui-search.jpg"
+    },
+    {
+     "label": "Fiche d’objet",
+     "alt": "Fiche d’un objet : galerie, carte d’origine, ligne du temps, sections à déplier et contenus liés",
+     "img": "work/mcq-ui-item-top.jpg",
+     "full": "work/mcq-ui-item.jpg"
+    },
+    {
+     "label": "Récit",
+     "alt": "Récit d’une guide du Musée, avec l’objet présenté et des chapitres à parcourir",
+     "img": "work/mcq-ui-story-top.jpg",
+     "full": "work/mcq-ui-story.jpg"
+    }
+   ],
+   "shotsCls": "cd-shots--grid2"
+  },
+  {
+   "type": "cd-gallery",
+   "label": "Sur mobile",
+   "h2": "La même expérience, *dans votre poche*",
+   "sub": "Mobile et ordinateur ont été conçus en parallèle, pour une excellente expérience sur chaque appareil : les filtres glissent du bas de l’écran, les résultats passent sur deux colonnes et chaque zone tactile mesure au moins 44 px.",
+   "shots": [
+    {
+     "label": "Découvrir",
+     "alt": "Accueil mobile : recherche, thèmes et albums en vedette",
+     "phone": true,
+     "img": "work/mcq-m-home-top.jpg",
+     "full": "work/mcq-m-home.jpg"
+    },
+    {
+     "label": "Recherche",
+     "alt": "Résultats de recherche mobiles sur deux colonnes, avec un bouton Filtres",
+     "phone": true,
+     "img": "work/mcq-m-search-top.jpg",
+     "full": "work/mcq-m-search.jpg"
+    },
+    {
+     "label": "Filtres",
+     "alt": "Filtres dans un panneau qui glisse du bas : type d’objet, période, lieu d’origine et matériau",
+     "phone": true,
+     "img": "work/mcq-m-filters.jpg"
+    },
+    {
+     "label": "Fiche d’objet",
+     "alt": "Fiche d’objet mobile : galerie de photos, informations clés, carte d’origine et ligne du temps",
+     "phone": true,
+     "img": "work/mcq-m-item-top.jpg",
+     "full": "work/mcq-m-item.jpg"
+    },
+    {
+     "label": "Récit",
+     "alt": "Récit mobile : l’introduction de la guide, une citation et l’objet en vedette",
+     "phone": true,
+     "img": "work/mcq-m-story-top.jpg",
+     "full": "work/mcq-m-story.jpg"
+    }
+   ]
+  },
+  {
+   "type": "cd-text",
+   "label": "La reconnaissance",
+   "h2": "Une bonne UX *se remarque*",
+   "prose": [
+    "L’application web « Collections » a été finaliste aux prix OCTAS, dans la catégorie Ministères et sociétés d’État (4 000 employés et moins). Cette nomination confirme la place du Musée de la civilisation comme institution créative et originale, qui continue de repousser les limites."
+   ],
+   "split": true,
+   "award": {
+    "title": "Finaliste",
+    "name": "OCTAS",
+    "cat": "Catégorie Ministères et sociétés d’État (4 000 employés et moins)"
+   }
+  },
+  {
+   "type": "cta-final",
+   "h2": "Besoin d’un coup de main pour lancer une plateforme *qui donne envie d’explorer?*",
+   "p": "Vous êtes au bon endroit!",
+   "cta": "Contacter Charles-Erick"
+  }
+ ],
+ "faq": []
+}

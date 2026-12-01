@@ -1,19 +1,20 @@
 {
+ "author": "organization",
  "meta": {
-  "title": "B2B SaaS Case Study: +31% MRR, −24% Churn | Viesigners",
-  "description": "How we lifted a B2B AI SaaS's MRR by 31% and cut churn by 24% in 90 days: a rewritten value proposition, faster onboarding and a redesigned feature page.",
-  "h1": "How a B2B AI SaaS lifted MRR by 31% and cut churn by 24% in 90 days"
+  "title": "B2B SaaS Case Study: +30% Conversions, −24% Churn | Viesigners",
+  "description": "How we lifted conversions on a B2B AI SaaS's main revenue page by 30% and cut its churn by 24% in 90 days: a rewritten value proposition, faster onboarding and a redesigned feature page.",
+  "h1": "How an AI SaaS gained 30% more conversions and cut churn by 24%"
  },
  "sections": [
   {
    "type": "page-hero",
    "tag": "Case study",
-   "h1": "How a B2B AI SaaS lifted *MRR by 31%* and cut churn by 24% in 90 days",
+   "h1": "How an AI SaaS gained *30% more conversions* and cut churn by 24%",
    "lead": "Steady traffic, but revenue was leaking through poor free-to-paid conversion and high onboarding churn. By re-aligning the value proposition, shortening time-to-value and [redesigning a key feature page](@landing-pages), we delivered measurable growth within weeks.",
    "brief": [
     {
      "b": "Client:",
-     "t": "a B2B AI SaaS in game design (name under NDA)."
+     "t": "a B2B AI SaaS (name under NDA)."
     },
     {
      "b": "Problem:",
@@ -21,36 +22,36 @@
     },
     {
      "b": "Results:",
-     "t": "+31% MRR in 4 days, −24% churn in 90 days, +30% feature-page conversions in 4 days."
+     "t": "+30% conversions on the main revenue feature page in 4 days, −24% churn in 90 days (up to −40% on key segments)."
     },
     {
      "b": "Execution:",
-     "t": "100% senior, by co-founder Jean-François (Toptal Top 3%)."
+     "t": "100% senior, by Viesigners, led by co-founder Jean-François BG."
     }
    ],
    "ctas": [
     {
-     "label": "Book a free 15-minute teardown",
-     "to": "https://cal.com/viesigners/user-journey-teardown-call"
+     "label": "Get my free diagnostic",
+     "to": "@audit"
     }
    ],
-   "byline": "By Jean-François BG (Toptal Top 3%)"
+   "byline": "By Viesigners · project led by Jean-François BG"
   },
   {
    "type": "casestudy",
-   "h2": "From *leaking revenue* to +31% MRR",
+   "h2": "From *leaking revenue* to +30% conversions",
    "results": [
     {
-     "n": "+31%",
-     "t": "monthly recurring revenue (MRR), 4 days after launch"
+     "n": "+30%",
+     "t": "conversions on the feature page that drives the most revenue, in 4 days"
     },
     {
      "n": "−24%",
-     "t": "churn in 90 days, up to −40% on key user segments"
+     "t": "churn in 90 days"
     },
     {
-     "n": "+30%",
-     "t": "conversions on the core revenue feature page, in 4 days"
+     "n": "−40%",
+     "t": "churn on the most improved user segments"
     }
    ],
    "problem": {
@@ -84,16 +85,17 @@
     "name": "CEO, B2B AI SaaS",
     "role": "Name under NDA"
    },
-   "note": "100% of the UX/UI redesign and CRO strategy was executed directly by co-founder Jean-François (Toptal Top 3%), with no delegation to junior staff.",
-   "cta": "Book a free 15-minute teardown",
-   "ctaNote": "No sales pitch: just actionable feedback on your user journey.",
+   "note": "100% of the UX/UI redesign and CRO strategy was executed by Viesigners, directly by co-founder Jean-François, with no delegation to junior staff.",
+   "cta": "Get my free diagnostic",
+   "ctaNote": "No sales pitch: your top 3–4 UX priorities, in writing.",
    "theme": "light",
-   "ctaHref": "https://cal.com/viesigners/user-journey-teardown-call"
+   "ctaTo": "audit"
   },
   {
    "type": "work",
    "even": true,
-   "h2": "More great *SaaS results*",
+   "h2": "More SaaS results *from our founders' careers*",
+   "lead": "Before Viesigners, our founders designed these products, at agencies and in-house.",
    "items": [
     {
      "img": "assassins-creed.jpg",
@@ -103,11 +105,11 @@
      "desc": "Led the UX of the Quest Creator to transform millions of passive users into engaged creators across a 10M+ user base."
     },
     {
-     "img": "musee-civilisation.jpg",
-     "alt": "\"Collections\" SaaS platform for the Musée de la civilisation: 54,000+ museum archives turned into a searchable web app, OCTAS finalist",
+     "img": "mcq-card.jpg",
+     "alt": "\"Collections\" SaaS platform for the Musée de la civilisation: 54,000+ museum archives turned into a searchable web app, OCTAS award finalist",
      "title": "\"Collections\": Musée de la civilisation",
-     "result": "54,000+ archives · OCTAS finalist",
-     "desc": "UX consulting that turned 54,000+ museum archives into a seamless, searchable web app, earning an OCTAS finalist nomination."
+     "result": "54,000+ archives · OCTAS award finalist",
+     "desc": "UX consulting that turned 54,000+ museum archives into a seamless, searchable web app, earning an OCTAS award finalist nomination."
     },
     {
      "img": "spin-master.jpg",
@@ -117,14 +119,14 @@
      "desc": "Engineered the information architecture and UX to flatten the learning curve, making navigation intuitive and driving rapid adoption with 500K+ downloads."
     },
     {
-     "img": "pharmy-hub.jpg",
+     "img": "pharmy-card.jpg",
      "alt": "Pharmy clinical trial search platform: 48% more visitors moving toward sign-up",
      "title": "Pharmy: clinical trial search platform",
      "result": "+48% more visitors toward sign-up",
      "desc": "Optimization of the clinical trial search platform: 48% more visitors moving toward sign-up."
     },
     {
-     "img": "trouve-un-stage.jpg",
+     "img": "trouve-un-stage-card.jpg",
      "alt": "Launch of the SaaS platform \"Trouve un stage\", Osentreprendre prize winner",
      "title": "\"Trouve un stage\"",
      "result": "SaaS launch · Osentreprendre winner",
@@ -201,12 +203,12 @@
    "img": "charles-erick-jean-francois-bg-viesigners-founders.jpg",
    "imgName": "Charles-Erick and Jean-François BG, co-founders of Viesigners",
    "checks": [
-    "Toptal Top 3% experts",
+    "32+ combined years of experience",
     "100% senior execution on every project",
     "Your account is never delegated"
    ],
    "names": "Charles-Erick & Jean-François BG",
-   "caption": "Co-founders · Toptal Top 3%"
+   "caption": "Co-founders of Viesigners"
   },
   {
    "type": "faq",
@@ -227,15 +229,15 @@
    "type": "cta-final",
    "h2": "Want to spot the leaks in your *funnel and onboarding?*",
    "p": "If your product has steady traffic but conversion or retention is lagging, let's review your flow together.",
-   "cta": "Book a free 15-minute teardown",
-   "href": "https://cal.com/viesigners/user-journey-teardown-call"
+   "cta": "Get my free diagnostic",
+   "to": "audit"
   }
  ],
  "faq": [
   {
    "q": "What results did this SaaS case study achieve?",
    "a": [
-    "+31% monthly recurring revenue within 4 days of launch, −24% churn over 90 days (up to −40% on key user segments) and +30% conversions on the core revenue feature page within 4 days."
+    "+30% conversions on the feature page that drives the most revenue, within 4 days, and −24% churn over 90 days (up to −40% on key user segments)."
    ]
   },
   {
@@ -247,12 +249,12 @@
   {
    "q": "Can you do the same for my SaaS?",
    "a": [
-    "Results depend on each product, but the method applies. We start with a user-journey teardown to spot the leaks in your funnel, onboarding and key feature pages. [Book a free 15-minute teardown](https://cal.com/viesigners/user-journey-teardown-call)."
+    "Results depend on each product, but the method applies. We start with a free UX diagnostic to spot the leaks in your funnel, onboarding and key feature pages. [Get my free diagnostic](@audit)."
    ]
   }
  ],
  "article": true,
  "published": "2026-10-23",
  "ogImage": "og-case-study-en.jpg",
- "ogAlt": "Case study: a B2B AI SaaS lifted MRR by 31% in 4 days and cut churn by 24% in 90 days, by Viesigners"
+ "ogAlt": "Case study: a B2B AI SaaS gained 30% more conversions in 4 days and cut churn by 24% in 90 days, by Viesigners"
 }

@@ -1,7 +1,7 @@
 {
  "meta": {
-  "title": "Professional Website Design | Viesigners — UX/UI & CRO",
-  "description": "Professional websites that build your authority and convert: structure, UX/UI design and strategic copywriting. 600+ projects delivered.",
+  "title": "Web Design Agency in Quebec City & Vancouver | Viesigners",
+  "description": "Web design agency in Quebec City and Vancouver: professional websites that build your authority and convert. Structure, UX/UI design and strategic copywriting. 600+ projects completed by our founders.",
   "h1": "Website design and development"
  },
  "service": {
@@ -15,7 +15,7 @@
    "tagH1": true,
    "tag": "Website design and development",
    "h1": "Root your *reputation* and take the place you deserve",
-   "lead": "We have delivered more than 600 digital projects and advised giants like Dell, Nerf and HP over our 30 combined years of experience. The quality of our sites has been recognized by Awwwards.",
+   "lead": "Over 32 combined years of experience, our founders have completed more than 600 digital projects, some for giants like Dell, Nerf and HP. Sites they designed have been recognized by Awwwards.",
    "guarantee": "Performance increase guaranteed!",
    "ctas": [
     {
@@ -40,7 +40,7 @@
     },
     {
      "b": "Proof:",
-     "t": "more than 600 digital projects delivered; quality recognized by Awwwards."
+     "t": "more than 600 digital projects completed by our founders, some recognized by Awwwards."
     },
     {
      "b": "Approach:",
@@ -77,7 +77,7 @@
     },
     {
      "h": "Web development",
-     "p": "Fast, scalable pages strategically adapted to mobile platforms, built so you can keep evolving them."
+     "p": "Fast, scalable pages strategically adapted to mobile platforms, built so you can keep evolving them with the technology that fits you."
     },
     {
      "h": "SEO and GEO foundations",
@@ -87,7 +87,64 @@
      "h": "Measurement and optimization",
      "p": "Conversion tracking in place at launch, so friction points are fixed with data rather than hunches."
     }
-   ]
+   ],
+   "tech": {
+    "label": "Technologies we work with",
+    "items": [
+     {
+      "id": "claude",
+      "name": "Claude Code"
+     },
+     {
+      "id": "nextdotjs",
+      "name": "Next.js"
+     },
+     {
+      "id": "react",
+      "name": "React"
+     },
+     {
+      "id": "astro",
+      "name": "Astro"
+     },
+     {
+      "id": "sanity",
+      "name": "Sanity"
+     },
+     {
+      "id": "contentful",
+      "name": "Contentful"
+     },
+     {
+      "id": "strapi",
+      "name": "Strapi"
+     },
+     {
+      "id": "wordpress",
+      "name": "WordPress"
+     },
+     {
+      "id": "shopify",
+      "name": "Shopify"
+     },
+     {
+      "id": "wix",
+      "name": "Wix"
+     },
+     {
+      "id": "squarespace",
+      "name": "Squarespace"
+     },
+     {
+      "id": "webflow",
+      "name": "Webflow"
+     },
+     {
+      "id": "framer",
+      "name": "Framer"
+     }
+    ]
+   }
   },
   {
    "type": "process",
@@ -143,7 +200,7 @@
    "items": [
     {
      "n": "600+",
-     "t": "digital projects delivered for companies of all sizes"
+     "t": "digital projects completed by our founders, for companies of all sizes"
     },
     {
      "n": "5×",
@@ -199,6 +256,13 @@
    "q": "What's the difference between a website and a landing page?",
    "a": [
     "A website presents your whole business and answers many intentions. A [landing page](@landing-pages) is a single page designed for one action (request a quote, book a call). They complement each other."
+   ]
+  },
+  {
+   "q": "Which technologies do you build websites with?",
+   "a": [
+    "We build with the technology that fits you: Claude Code, Next.js / React, Astro, Sanity, Contentful and Strapi, WordPress, Shopify, Wix, Squarespace, Webflow and Framer.",
+    "We recommend the right one based on what your team needs to update on its own, your budget and your growth plans."
    ]
   },
   {

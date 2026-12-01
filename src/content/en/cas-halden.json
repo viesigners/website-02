@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "title": "Halden Wealth Case Study: Making Personal Finance Simple | Viesigners",
+  "description": "How Charles-Erick BG, UX/UI & product design consultant, designed a fintech product built to be simple and understandable, even with no financial background. Client under NDA.",
+  "h1": "Making personal finance simple for everyday people"
+ },
+ "article": true,
+ "published": "2026-11-23",
+ "author": "charles-erick",
+ "image": "work/halden-hero.jpg",
+ "sections": [
+  {
+   "type": "cd-hero",
+   "tag": "Case study · Fintech",
+   "h1": "Making personal finance *simple for everyday people*",
+   "glance": [
+    {
+     "k": "Expert",
+     "v": "Charles-Erick BG"
+    },
+    {
+     "k": "Client",
+     "v": "Fintech, under NDA"
+    },
+    {
+     "k": "Role",
+     "v": "UX/UI & Product design consultant."
+    },
+    {
+     "k": "Problem",
+     "v": "Interfaces and journeys too complex for everyday people, across several products and platforms, including mobile apps."
+    },
+    {
+     "k": "Activities",
+     "v": "UX audit, insight synthesis, information architecture, wireframing, form design",
+     "more": {
+      "n": 4,
+      "to": "what-i-did",
+      "label": "See all activities"
+     }
+    },
+    {
+     "k": "Result",
+     "v": "*Improvements shipped* across several SaaS and mobile platforms, and *faster delivery* for the product team."
+    }
+   ],
+   "cta": {
+    "label": "Contact Charles-Erick"
+   },
+   "img": "work/halden-hero.jpg",
+   "alt": "Halden Wealth client portal: welcome screen with the total market value, the household split across accounts, an AI insight and the portfolio growth chart"
+  },
+  {
+   "type": "cd-facts",
+   "caption": "The client portal: total market value, the household split across accounts and portfolio growth, with an AI insight. Visuals refreshed by me and modified to respect the NDA.",
+   "lead": "I was hired by the company to *make its UI and UX simpler*. They needed my help on multiple products and platforms, including mobile apps. Here are some examples of the kind of work I did.",
+   "byline": "By Charles-Erick BG",
+   "items": [
+    {
+     "b": "Role",
+     "t": "UX/UI & Product design consultant"
+    },
+    {
+     "b": "Client",
+     "tags": [
+      "Fintech",
+      "Personal finance",
+      "Financial services"
+     ],
+     "note": "Halden Wealth is a fictional name; the client is under NDA."
+    },
+    {
+     "b": "Goals",
+     "list": [
+      "Personal finance that everyday people find simple",
+      "Win more market share"
+     ]
+    },
+    {
+     "b": "What I did",
+     "wide": true,
+     "id": "what-i-did",
+     "tags": [
+      "UX audit",
+      "Insight synthesis",
+      "Information architecture",
+      "Wireframing",
+      "Design system improvement recommendations",
+      "Form design",
+      "Copywriting",
+      {
+       "t": "Graphic design",
+       "label": "About the graphic design",
+       "info": "I refreshed the look and feel of these screens myself and modified them to respect the NDA. The original visual design may differ."
+      },
+      "Stakeholder communication"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-gallery",
+   "theme": "dark",
+   "id": "work",
+   "label": "Work",
+   "h2": "The product *in pictures*",
+   "bento": [
+    {
+     "text": [
+      "Personal finance is built around experts, not users: most people understand very little of their own plan. I’d felt it myself planning projects with my financial advisor, so I set out to *make personal finance accessible* through simple, highly visual interfaces.",
+      "One way I did this was the project timeline: people see what they need to save and by when, move a goal to another year, split it into smaller steps and compare scenarios, with AI suggesting a plan A and a backup plan B."
+     ]
+    },
+    {
+     "img": "work/halden-overview-rest.jpg",
+     "full": "work/halden-overview.jpg",
+     "alt": "Rest of the Halden Wealth client portal: AI assistant, smart alerts, household accounts, an RRSP reminder and the advisory team",
+     "label": "Rest of the Halden Wealth client portal: AI assistant, smart alerts, household accounts, an RRSP reminder and the advisory team"
+    },
+    {
+     "label": "Halden Wealth project timeline on mobile: savings projects grouped by horizon, with the years along a vertical line",
+     "phone": true,
+     "img": "work/halden-m-projects.jpg",
+     "full": "work/halden-m-projects-full.jpg",
+     "alt": "Halden Wealth project timeline on mobile: savings projects grouped by horizon, with the years along a vertical line"
+    },
+    {
+     "label": "Halden Wealth client portal on mobile: welcome screen with an AI insight, the total market value and the Ask Halden button",
+     "phone": true,
+     "img": "work/halden-m-home.jpg",
+     "full": "work/halden-m-overview-full.jpg",
+     "alt": "Halden Wealth client portal on mobile: welcome screen with an AI insight, the total market value and the Ask Halden button"
+    },
+    {
+     "img": "work/halden-projects.jpg",
+     "full": "work/halden-projects.jpg",
+     "alt": "Halden Wealth project timeline: savings projects grouped by horizon, with the total needed and an AI insight",
+     "label": "Halden Wealth project timeline: savings projects grouped by horizon, with the total needed and an AI insight"
+    }
+   ],
+   "bentoLayout": "duo"
+  },
+  {
+   "type": "cta-final",
+   "h2": "Is your digital product *hard for your users to understand?*",
+   "p": "You’re in the right place!",
+   "cta": "Contact Charles-Erick"
+  }
+ ]
+}

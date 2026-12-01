@@ -1,0 +1,698 @@
+{
+ "meta": {
+  "title": "Musée de la civilisation Case Study: Launching Collections | Viesigners",
+  "description": "How Charles-Erick BG helped the Musée de la civilisation launch Collections, a web app to explore 54,000+ objects and archives. OCTAS award finalist.",
+  "h1": "Putting the Musée de la civilisation’s collections within everyone’s reach"
+ },
+ "article": true,
+ "author": "charles-erick",
+ "image": "work/mcq-hero.jpg",
+ "ogImage": "og-mcq.jpg",
+ "about": [
+  "UX design",
+  "User research",
+  "User personas",
+  "User story mapping",
+  "Product roadmap",
+  "Museum collections online"
+ ],
+ "sections": [
+  {
+   "type": "cd-hero",
+   "tag": "Case study · Culture",
+   "h1": "Putting the Musée de la civilisation’s collections *within everyone’s reach*",
+   "img": "work/mcq-hero.jpg",
+   "alt": "The Collections Discover page: a search across 9,600 objects and 45,000 archive documents, and featured themes",
+   "glance": [
+    {
+     "k": "Expert",
+     "v": "Charles-Erick BG"
+    },
+    {
+     "k": "Role",
+     "v": "UX consulting and direction."
+    },
+    {
+     "k": "Client",
+     "v": "Musée de la civilisation, Quebec City."
+    },
+    {
+     "k": "Challenge",
+     "v": "Put more than 9,600 objects and 45,000 archive documents and books online, while how to present them and how people would interact with them was still undefined."
+    },
+    {
+     "k": "Activities",
+     "v": "User research, personas, user story mapping, information architecture and page structure recommendations",
+     "more": {
+      "n": 5,
+      "to": "what-i-did",
+      "label": "See all activities"
+     }
+    },
+    {
+     "k": "Result",
+     "v": "*OCTAS award finalist*, Ministry and State Society category (4,000 employees and less)."
+    }
+   ],
+   "cta": {
+    "label": "Contact Charles-Erick"
+   }
+  },
+  {
+   "type": "cd-facts",
+   "caption": "The Collections Discover page.",
+   "lead": "The Musée de la civilisation wanted an engaging, fluid experience that encourages people to *discover its collections, play with them and contribute to them*. It also wanted a clear view of the user journey within the app, to prioritize development over time. That’s what it hired us to guide.",
+   "byline": "By Charles-Erick BG",
+   "items": [
+    {
+     "b": "Role",
+     "t": "UX consulting and direction"
+    },
+    {
+     "b": "Client",
+     "tags": [
+      "Museum",
+      "Culture",
+      "State society"
+     ]
+    },
+    {
+     "b": "Goals",
+     "list": [
+      "Give access",
+      "Delight users",
+      "Build relationships that foster mutual contribution"
+     ]
+    },
+    {
+     "b": "What I did",
+     "wide": true,
+     "tags": [
+      "User research",
+      "Personas",
+      "User story mapping",
+      "User journey",
+      "Information architecture",
+      "Page structure",
+      "UX recommendations",
+      "Development prioritization",
+      "UX consulting",
+      {
+       "t": "Graphic design",
+       "label": "About the graphic design",
+       "info": "I refreshed the look and feel of these screens myself for this case study. The original visual design may differ."
+      }
+     ],
+     "id": "what-i-did"
+    },
+    {
+     "b": "Worked with",
+     "bullets": [
+      "Musée de la civilisation project lead",
+      "Musée de la civilisation development team",
+      "Art director"
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "n": "54,000+",
+     "t": "objects, archive documents and books to make easy to browse and useful to the public."
+    },
+    {
+     "n": "2",
+     "t": "user profiles, each with its own user story map."
+    },
+    {
+     "n": "Finalist",
+     "t": "at the OCTAS awards, Ministry and State Society category (4,000 employees and less)."
+    }
+   ]
+  },
+  {
+   "type": "cd-text",
+   "label": "The context",
+   "h2": "Give access, delight, *build relationships*",
+   "prose": [
+    "The Musée de la civilisation is a place of inquiry, study and documentation that seeks to understand and interpret the world. Its research activities make the institution a national reference.",
+    "Its collections are kept in two different storage facilities. For this project, more than 9,600 objects and 45,000 archive documents and books were to be digitized and presented online for the public to consult, inspect and virtually play with. How the objects would be presented, and how people would interact with them, was not clearly defined yet."
+   ]
+  },
+  {
+   "type": "cd-text",
+   "theme": "dark",
+   "label": "The approach",
+   "h2": "Focusing on *people first*",
+   "prose": [
+    "Every app or website should start with the target audience in mind.",
+    "With the museum team, we developed two main user profiles with different backgrounds and needs: *Nicole, an amateur researcher*, and *Jérôme, a member of the general public*. Together, we then created a sequential user story map for each one, aimed at deepening their relationship with the museum along the way.",
+    "This let the museum team clearly see what mattered most, and what could come in later development phases without losing people’s interest."
+   ]
+  },
+  {
+   "type": "cd-personas",
+   "items": [
+    {
+     "name": "Nicole",
+     "role": "Amateur researcher",
+     "img": "work/mcq-persona-nicole.jpg",
+     "alt": "Silhouette of Nicole",
+     "meta": [
+      {
+       "k": "Age",
+       "v": "58"
+      },
+      {
+       "k": "Background",
+       "v": "Retired teacher, passionate about local history and genealogy"
+      },
+      {
+       "k": "Device",
+       "v": "Desktop, long sessions"
+      },
+      {
+       "k": "Digital comfort",
+       "v": "High"
+      }
+     ],
+     "quote": "When I find an object, I want to know everything: where it comes from, who made it, and whether I can reuse its image.",
+     "groups": [
+      {
+       "h": "Goals",
+       "list": [
+        "Quickly find precise information about an object",
+        "Browse complete records and related objects",
+        "Understand what she’s allowed to do with the images",
+        "Share her knowledge and contribute to the collections"
+       ]
+      },
+      {
+       "h": "Frustrations",
+       "list": [
+        "Searches that return too many results, with no filters",
+        "Incomplete records with no sources",
+        "Not knowing why an object isn’t online"
+       ]
+      },
+      {
+       "h": "Habits",
+       "list": [
+        "Often arrives from a Google search",
+        "Takes notes and keeps favourites",
+        "Swaps findings in history and genealogy groups"
+       ]
+      },
+      {
+       "h": "What she needs",
+       "list": [
+        "Advanced search and filters",
+        "Detailed records with clear usage rights",
+        "Ways to contribute, and to be recognized for it"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Jérôme",
+     "role": "Member of the general public",
+     "img": "work/mcq-persona-jerome.jpg",
+     "alt": "Silhouette of Jérôme",
+     "meta": [
+      {
+       "k": "Age",
+       "v": "34"
+      },
+      {
+       "k": "Background",
+       "v": "Working parent who visits the museum once or twice a year"
+      },
+      {
+       "k": "Device",
+       "v": "Phone, short evening sessions"
+      },
+      {
+       "k": "Digital comfort",
+       "v": "Medium to high"
+      }
+     ],
+     "quote": "I don’t know what I’m looking for, but show me something that surprises me.",
+     "groups": [
+      {
+       "h": "Goals",
+       "list": [
+        "Satisfy his curiosity, effortlessly",
+        "Discover the stories behind the objects",
+        "Share his finds with friends and family"
+       ]
+      },
+      {
+       "h": "Frustrations",
+       "list": [
+        "Dry catalogues built for specialists",
+        "Too much text at once",
+        "Not knowing where to start"
+       ]
+      },
+      {
+       "h": "Habits",
+       "list": [
+        "Discovers content through social media and ads",
+        "Browses on his phone, between two tasks",
+        "Likes and shares what makes him smile"
+       ]
+      },
+      {
+       "h": "What he needs",
+       "list": [
+        "Albums and stories that are easy to browse",
+        "Suggestions to keep exploring",
+        "A newsletter that makes him want to come back"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-storymap",
+   "label": "User story mapping",
+   "h2": "Two journeys, *step by step*",
+   "legend": {
+    "a": "Activity",
+    "t": "Task",
+    "s": "User story"
+   },
+   "want": "I want to",
+   "so": "so that I can",
+   "rows": [
+    {
+     "name": "Jérôme",
+     "role": "member of the general public",
+     "activities": [
+      {
+       "h": "Interest in content",
+       "tasks": [
+        {
+         "h": "Seeing an ad",
+         "stories": [
+          [
+           "See MCQ ads",
+           "hear about interesting content in the online collections"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Exploration",
+       "tasks": [
+        {
+         "h": "Exploring",
+         "stories": [
+          [
+           "Explore the available albums",
+           "satisfy my curiosity"
+          ],
+          [
+           "Explore the albums in a category",
+           "discover content related to the category I’m interested in"
+          ],
+          [
+           "Explore the available themes and stories",
+           "discover stories about topics I care about"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Browsing",
+       "tasks": [
+        {
+         "h": "Browsing object groupings",
+         "stories": [
+          [
+           "Read stories that tell the history of the objects they group",
+           "discover interesting historical facts about objects in the collections"
+          ],
+          [
+           "Browse collections of objects on one theme",
+           "discover the beauty of the objects"
+          ]
+         ]
+        },
+        {
+         "h": "Browsing related groupings",
+         "stories": [
+          [
+           "Read other stories related to what I just read",
+           "deepen my knowledge of a topic that speaks to me"
+          ],
+          [
+           "Browse collections on other themes",
+           "discover objects I wouldn’t have thought of"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Building a relationship",
+       "tasks": [
+        {
+         "h": "Receiving interesting content",
+         "stories": [
+          [
+           "Sign up for an email list",
+           "get interesting stories in my inbox"
+          ],
+          [
+           "Sign up for platform updates",
+           "hear about new features"
+          ],
+          [
+           "Follow the MCQ on social media",
+           "get content prepared by the team in my feeds"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Social interactions",
+       "tasks": [
+        {
+         "h": "Giving feedback",
+         "stories": [
+          [
+           "Say that I like a story or an album",
+           "influence the content the MCQ puts forward"
+          ]
+         ]
+        },
+        {
+         "h": "Sharing",
+         "stories": [
+          [
+           "Share the stories and albums I like",
+           "let people in my network who might be interested know"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nicole",
+     "role": "amateur researcher",
+     "activities": [
+      {
+       "h": "Interest in content",
+       "tasks": [
+        {
+         "h": "Seeing a specific topic",
+         "stories": [
+          [
+           "Find the object I’m interested in through a web search",
+           "find information that adds to what I already know"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Search",
+       "tasks": [
+        {
+         "h": "Searching a specific topic",
+         "stories": [
+          [
+           "Run a keyword search",
+           "quickly find information on a topic"
+          ],
+          [
+           "Run an advanced search",
+           "find specific information"
+          ],
+          [
+           "See the list of my results",
+           "tell whether a result matches what I’m looking for"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Browsing",
+       "tasks": [
+        {
+         "h": "Viewing an object’s details",
+         "stories": [
+          [
+           "View object records",
+           "learn more about their history and features"
+          ]
+         ]
+        },
+        {
+         "h": "Viewing related objects",
+         "stories": [
+          [
+           "View records related to the object I just saw",
+           "deepen my knowledge of a topic that speaks to me"
+          ]
+         ]
+        },
+        {
+         "h": "Checking rights and restrictions",
+         "stories": [
+          [
+           "Know the terms of use and rights attached to the images",
+           "understand what use is allowed"
+          ],
+          [
+           "Know the restrictions on some images and objects",
+           "understand why they aren’t available online"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Social interactions",
+       "tasks": [
+        {
+         "h": "Sharing a record",
+         "stories": [
+          [
+           "Share the object records I find interesting",
+           "let people in my network who might be interested know"
+          ]
+         ]
+        },
+        {
+         "h": "Giving feedback",
+         "stories": [
+          [
+           "Say that an object interests me or that I like it",
+           "influence the content the MCQ puts forward"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Contribution",
+       "tasks": [
+        {
+         "h": "Correcting and enriching content",
+         "stories": [
+          [
+           "Become a contributor",
+           "contribute to a field I care about"
+          ],
+          [
+           "Suggest an addition or a change",
+           "put my knowledge to use"
+          ]
+         ]
+        },
+        {
+         "h": "Reporting abuse or an error",
+         "stories": [
+          [
+           "Report abuse I’ve seen to the MCQ",
+           "help keep the content I use accurate"
+          ]
+         ]
+        },
+        {
+         "h": "Documenters’ club",
+         "stories": [
+          [
+           "Be named a super documenter",
+           "want to keep contributing"
+          ],
+          [
+           "Have my contribution recognized",
+           "feel that I matter to the MCQ"
+          ]
+         ]
+        },
+        {
+         "h": "Offering an object",
+         "stories": [
+          [
+           "Offer objects I own as a donation",
+           "enrich the MCQ’s collections"
+          ]
+         ]
+        },
+        {
+         "h": "Donating",
+         "stories": [
+          [
+           "Make a financial donation",
+           "support culture and the MCQ’s reach"
+          ],
+          [
+           "Fund a project tied to my interests (restoration, digitization, acquisition, exhibition)",
+           "support culture and the MCQ’s reach"
+          ],
+          [
+           "Sponsor an object",
+           "secure an object’s future (documentation, conservation, restoration)"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "label": "The solution",
+   "h2": "Choices that *make people want to explore*",
+   "groups": [
+    {
+     "h": "",
+     "items": [
+      {
+       "h": "Logically structured information drawers",
+       "p": "They use cookies to remember the last chunks of information displayed, to tailor the experience to the needs and context of most users.",
+       "icon": "drawers"
+      },
+      {
+       "h": "Related content",
+       "p": "To encourage discovery, learning and engagement.",
+       "icon": "related"
+      },
+      {
+       "h": "Flexible templates",
+       "p": "Media and text templates that give content creators flexibility while keeping a consistent, appealing look and feel.",
+       "icon": "templates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-gallery",
+   "label": "The screens",
+   "h2": "The app *in pictures*",
+   "shots": [
+    {
+     "label": "Discover",
+     "alt": "Home page: search, featured themes and albums, and suggestions to keep exploring",
+     "img": "work/mcq-ui-home-top.jpg",
+     "full": "work/mcq-ui-home.jpg"
+    },
+    {
+     "label": "Search",
+     "alt": "Search with filters by object type, period, place of origin and material",
+     "img": "work/mcq-ui-search-top.jpg",
+     "full": "work/mcq-ui-search.jpg"
+    },
+    {
+     "label": "Object record",
+     "alt": "An object record: gallery, map of origin, timeline, expandable sections and related content",
+     "img": "work/mcq-ui-item-top.jpg",
+     "full": "work/mcq-ui-item.jpg"
+    },
+    {
+     "label": "Story",
+     "alt": "A museum guide’s story, with the featured object and chapters to browse",
+     "img": "work/mcq-ui-story-top.jpg",
+     "full": "work/mcq-ui-story.jpg"
+    }
+   ],
+   "shotsCls": "cd-shots--grid2"
+  },
+  {
+   "type": "cd-gallery",
+   "label": "On mobile",
+   "h2": "Same experience, *in your pocket*",
+   "sub": "Mobile and desktop were designed in parallel, for a great experience on every device: filters slide up in a sheet, results switch to two columns, and every touch target is at least 44 px.",
+   "shots": [
+    {
+     "label": "Discover",
+     "alt": "Mobile home page: search, featured themes and albums",
+     "phone": true,
+     "img": "work/mcq-m-home-top.jpg",
+     "full": "work/mcq-m-home.jpg"
+    },
+    {
+     "label": "Search",
+     "alt": "Mobile search results in two columns, with a Filters button",
+     "phone": true,
+     "img": "work/mcq-m-search-top.jpg",
+     "full": "work/mcq-m-search.jpg"
+    },
+    {
+     "label": "Filters",
+     "alt": "Filters in a sheet that slides up: object type, period, place of origin and material",
+     "phone": true,
+     "img": "work/mcq-m-filters.jpg"
+    },
+    {
+     "label": "Object record",
+     "alt": "Mobile object record: photo gallery, key details, map of origin and timeline",
+     "phone": true,
+     "img": "work/mcq-m-item-top.jpg",
+     "full": "work/mcq-m-item.jpg"
+    },
+    {
+     "label": "Story",
+     "alt": "Mobile story: the museum guide’s introduction, a quote and the featured object",
+     "phone": true,
+     "img": "work/mcq-m-story-top.jpg",
+     "full": "work/mcq-m-story.jpg"
+    }
+   ]
+  },
+  {
+   "type": "cd-text",
+   "label": "Recognition",
+   "h2": "Great UX *gets noticed*",
+   "prose": [
+    "The Collections web app was an OCTAS award finalist in the Ministry and State Society category (4,000 employees and less), solidifying the Musée de la civilisation’s position as a creative, original institution that keeps pushing limits."
+   ],
+   "split": true,
+   "award": {
+    "title": "Finalist",
+    "name": "OCTAS",
+    "cat": "Ministry and State Society category (4,000 employees and less)"
+   }
+  },
+  {
+   "type": "cta-final",
+   "h2": "Need a hand launching a platform *people want to explore?*",
+   "p": "You’re in the right place!",
+   "cta": "Contact Charles-Erick"
+  }
+ ],
+ "faq": []
+}

@@ -281,28 +281,44 @@
    "h2": "Featured *projects*",
    "items": [
     {
-     "img": "musee-civilisation.jpg",
-     "url": "https://www.behance.net/gallery/158595591/MCQ-Online-Collections-Launch-of-a-New-Web-App",
-     "alt": "Collections SaaS platform for the Musée de la civilisation",
-     "title": "“Collections” — Musée de la civilisation",
-     "result": "SaaS launch · OCTAS finalist",
-     "text": "Launch of the SaaS platform for the museum."
+     "img": "market-hero.webp",
+     "alt": "Campaign statistics dashboard in the Market Inc. platform",
+     "title": "Market Inc.",
+     "result": "Legacy SaaS redesign · almost no support requests at the menu overhaul",
+     "text": "A complex marketing SaaS platform made simple for experts and newcomers alike. Client name under NDA.",
+     "to": "cas-market"
     },
     {
-     "img": "trouve-un-stage.jpg",
+     "img": "halden-hero.jpg",
+     "alt": "Halden Wealth client portal: total market value, split across accounts and portfolio growth",
+     "title": "Halden Wealth",
+     "result": "Fintech · improvements shipped on web and mobile",
+     "text": "Personal finance made simple for everyone, even with no financial background. Client name under NDA.",
+     "to": "cas-halden"
+    },
+    {
+     "img": "mcq-card.jpg",
+     "alt": "Collections SaaS platform for the Musée de la civilisation",
+     "title": "“Collections” — Musée de la civilisation",
+     "result": "SaaS launch · OCTAS award finalist",
+     "text": "Launch of the SaaS platform for the museum.",
+     "to": "cas-mcq"
+    },
+    {
+     "img": "pharmy-card.jpg",
+     "alt": "Pharmy clinical trial search platform",
+     "title": "Pharmy",
+     "result": "+48% more visitors toward sign-up",
+     "text": "Scattered study microsites brought together into a single search platform. Client name under NDA.",
+     "to": "cas-pharmy"
+    },
+    {
+     "img": "trouve-un-stage-card.jpg",
      "url": "https://www.behance.net/gallery/158180737/Watson-Trouveunstagecom-New-Webapp-Launch",
      "alt": "Trouve un stage SaaS platform",
      "title": "“Trouve un stage”",
      "result": "SaaS launch · Osentreprendre prize winner",
      "text": "Launch of the internship search SaaS platform."
-    },
-    {
-     "img": "portfolio/logo-dialog-insight.png",
-     "logo": true,
-     "alt": "Dialog Insight logo",
-     "title": "Dialog Insight",
-     "result": "25+ customer interviews",
-     "text": "Information architecture redesign for a digital marketing SaaS platform. Despite the scale of the change, adoption was smooth: the customer support team received very few complaint calls."
     }
    ],
    "withAwards": true
@@ -350,7 +366,7 @@
    "h2": "Featured *projects*",
    "items": [
     {
-     "img": "pharmy-hub.jpg",
+     "img": "pharmy-card.jpg",
      "alt": "Pharmy clinical trial search platform",
      "title": "Pharmy",
      "result": "+48% more visitors toward sign-up",

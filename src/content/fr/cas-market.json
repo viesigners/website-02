@@ -1,0 +1,482 @@
+{
+ "meta": {
+  "title": "Étude de cas Market Inc. : réinventer un SaaS legacy | Viesigners",
+  "description": "Comment Charles-Erick BG a rendu une plateforme marketing SaaS legacy plus simple pour les experts comme pour les novices : refonte de fonctionnalités clés, architecture de l’information, visualisation de données et design system.",
+  "h1": "Rendre une plateforme marketing SaaS complexe simple pour les experts et les novices"
+ },
+ "article": true,
+ "published": "2026-11-17",
+ "author": "charles-erick",
+ "image": "work/market-hero.webp",
+ "ogImage": "og-market.jpg",
+ "about": [
+  "UX design",
+  "SaaS",
+  "Information architecture",
+  "Design systems",
+  "Data visualization"
+ ],
+ "sections": [
+  {
+   "type": "cd-hero",
+   "tag": "Étude de cas · SaaS",
+   "h1": "Rendre une plateforme marketing SaaS complexe *simple pour les experts et les novices*",
+   "img": "work/market-hero.webp",
+   "alt": "Tableau de bord des statistiques d’une campagne RCS : retour sur investissement, livraison, ouvertures, clics, conversion et attrition",
+   "glance": [
+    {
+     "k": "Expert",
+     "v": "Charles-Erick BG"
+    },
+    {
+     "k": "Rôle",
+     "v": "Product Designer senior"
+    },
+    {
+     "k": "Problème",
+     "v": "Une plateforme legacy difficile à apprendre, coûteuse en soutien et lourde à faire évoluer, utilisée autant par des experts de longue date que par des novices."
+    },
+    {
+     "k": "Activités",
+     "v": "Visualisation de données, architecture de l’information, design de produit, design system",
+     "more": {
+      "n": 8,
+      "to": "ce-que-jai-fait",
+      "label": "Voir toutes les activités"
+     }
+    },
+    {
+     "k": "Résultats",
+     "v": "Des clients *beaucoup plus faciles à intégrer* selon les CSM, des fonctions clés *saluées par les experts à l’interne*, et *presque aucune demande au soutien* au changement complet du menu."
+    }
+   ],
+   "cta": {
+    "label": "Contacter Charles-Erick"
+   }
+  },
+  {
+   "type": "cd-facts",
+   "caption": "Le tableau de bord de campagne, premier des quatre piliers. Visuels refaits par mes soins pour respecter l’entente de confidentialité.",
+   "lead": [
+    "Chez Market Inc., j’ai contribué à mettre une plateforme marketing SaaS legacy, complexe et difficile à prendre en main, *sur la voie d’un SaaS de classe mondiale*, capable de rivaliser avec les grands comme Adobe.",
+    "Parmi tous mes projets, quatre en ont été les piliers, de la recherche jusqu’au lancement : un système de visualisation de données, la refonte de l’architecture de l’information, la refonte de fonctionnalités clés et le leadership du design system et des outils. Un seul fil les relie : servir les experts sans décourager les novices."
+   ],
+   "byline": "Par Charles-Erick BG",
+   "items": [
+    {
+     "b": "Rôle",
+     "t": "Product Designer senior"
+    },
+    {
+     "b": "Client",
+     "tags": [
+      "SaaS",
+      "Marketing multicanal",
+      "B2B"
+     ],
+     "note": "Market Inc. est un nom fictif; le client est protégé par une entente de confidentialité."
+    },
+    {
+     "b": "Objectifs",
+     "list": [
+      "Une plateforme plus facile à apprendre",
+      "Moins de demandes au soutien et aux CSM",
+      "Des nouveautés plus rapides à livrer"
+     ]
+    },
+    {
+     "b": "Ce que j’ai fait",
+     "wide": true,
+     "tags": [
+      "Recherche utilisateur",
+      "Tests utilisateurs",
+      "Analyse concurrentielle",
+      "Architecture de l’information",
+      "Design de produit",
+      "Wireframes",
+      "Design system",
+      "Copywriting",
+      "Analytics produit",
+      "Communication produit",
+      "Visualisation de données",
+      {
+       "t": "Design graphique",
+       "label": "À propos du design graphique",
+       "info": "J’ai moi-même refait le design visuel de ces écrans pour cette étude de cas. Le design d’origine peut être différent."
+      }
+     ],
+     "id": "ce-que-jai-fait"
+    },
+    {
+     "b": "Outils",
+     "tags": [
+      "Figma",
+      "Storybook",
+      "Miro",
+      "Microsoft Clarity",
+      "Adobe XD"
+     ]
+    },
+    {
+     "b": "Collaborateurs",
+     "bullets": [
+      "Fondateurs",
+      "Product managers",
+      "Développeurs",
+      "CSM",
+      "Équipe marketing",
+      "Équipe des services professionnels",
+      "Équipe de soutien"
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "n": "~80 %",
+     "t": "du tableau de bord réutilisable pour chaque nouveau canal ajouté, ce qui accélère drastiquement sa livraison."
+    },
+    {
+     "n": "4+",
+     "t": "grands chantiers menés de la recherche jusqu’au lancement."
+    },
+    {
+     "n": "25+",
+     "t": "entrevues clients pour préparer la transition vers la nouvelle navigation."
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "theme": "light",
+   "label": "Les frictions",
+   "h2": "Une plateforme *difficile à apprendre et à faire évoluer*",
+   "lead": "Des clients de longue date qui connaissaient chaque écran côtoyaient des nouveaux clients, parfois peu à l’aise avec la technologie, et des profils de développeurs. Chaque refonte devait servir les deux extrêmes.",
+   "groups": [
+    {
+     "h": "",
+     "items": [
+      {
+       "h": "Des tableaux de bord conçus un à un",
+       "p": "Chaque nouveau tableau de bord partait du plus récent, mais tout était à réévaluer : structure de page, graphiques, contenu. Les designers devaient d’abord analyser le canal en profondeur, puis refaire une bonne partie de la page, sans système pour uniformiser ni accélérer le travail.",
+       "icon": "templates"
+      },
+      {
+       "h": "Une navigation qui intimidait",
+       "p": "Le menu principal affichait beaucoup de fonctionnalités au premier niveau, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur.",
+       "icon": "menu"
+      },
+      {
+       "h": "Des fonctionnalités centrales confuses",
+       "p": "Des fonctionnalités utilisées au quotidien étaient confondantes et frustrantes : options cachées dans des modes « avancés », erreurs sans explication.",
+       "icon": "sliders"
+      },
+      {
+       "h": "Des composants réinventés",
+       "p": "Sans design system arrimé au code, les développeurs recréaient des composants, difficiles à maintenir ensuite.",
+       "icon": "copies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "theme": "light",
+   "label": "Le coût pour l’entreprise",
+   "h2": "Du temps perdu *au soutien, à l’onboarding et en développement*",
+   "groups": [
+    {
+     "h": "",
+     "items": [
+      {
+       "h": "Des nouveautés lentes à livrer",
+       "p": "Chaque canal demandait beaucoup d’analyse en amont et de nombreux allers-retours entre design et développement. Pour un produit de cette taille, sans financement externe, ce manque de capacité freinait l’évolution."
+      },
+      {
+       "h": "Un onboarding laborieux",
+       "p": "La courbe d’apprentissage était abrupte : il fallait poser beaucoup de questions aux équipes internes avant de savoir se servir de la plateforme."
+      },
+      {
+       "h": "Beaucoup de demandes au soutien",
+       "p": "Faute d’erreurs claires, le débogage d’un import passait souvent par le soutien et les CSM."
+      },
+      {
+       "h": "Une dette technique à porter",
+       "p": "Des pages legacy en ASPX, avec un ancien design system, cohabitaient avec la nouvelle technologie, ce qui imposait des compromis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "theme": "light",
+   "label": "Le plan",
+   "h2": "Quatre piliers *pour devenir une plateforme de classe mondiale*",
+   "groups": [
+    {
+     "h": "",
+     "steps": true,
+     "items": [
+      {
+       "h": "Un système de visualisation de données",
+       "to": "tableaux-de-bord",
+       "p": "Créer un modèle de tableau de bord réutilisable pour tous les canaux, surtout les nouveaux, qui partent avec ~80 % du travail déjà fait."
+      },
+      {
+       "h": "La refonte de l’architecture de l’information",
+       "to": "navigation",
+       "p": "Reprendre une réflexion entamée par d’autres et la mener jusqu’au retrait de l’ancien menu."
+      },
+      {
+       "h": "La refonte de fonctionnalités clés",
+       "to": "import",
+       "p": "Par exemple, remplacer un outil d’import générique par un parcours en étapes qui guide et enseigne la plateforme pendant qu’on l’utilise."
+      },
+      {
+       "h": "Le leadership du design system et des outils",
+       "to": "design-system",
+       "p": "Implanter Figma, structurer le design system et le faire évoluer en synergie avec le Storybook des développeurs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-decisions",
+   "label": "Les piliers",
+   "h2": "Quatre piliers, *en bref*",
+   "items": [
+    {
+     "id": "tableaux-de-bord",
+     "tag": "Pilier 1 · Système de visualisation de données",
+     "h": "Un modèle de tableau de bord pour tous les canaux",
+     "parts": [
+      {
+       "h": "Les problèmes",
+       "p": [
+        "Chaque nouveau tableau de bord repartait du plus récent, et tout était à réévaluer : structure, graphiques, contenu. Aucun système pour uniformiser ni accélérer le travail."
+       ]
+      },
+      {
+       "h": "La solution",
+       "p": [
+        "*Un modèle moderne et réutilisable* qui fixe la logique commune à tous les canaux : en-tête, onglets, résumé, graphiques et composants. Les designers ne traitent plus que ce qui diffère d’un canal à l’autre."
+       ]
+      },
+      {
+       "h": "Les résultats",
+       "p": [
+        "~80 % d’un nouveau tableau de bord vient du modèle, ce qui compte surtout pour les nouveaux canaux. *Moins d’allers-retours, moins de questionnements, plus de vélocité pour l’équipe.*"
+       ]
+      }
+     ],
+     "shots": [
+      {
+       "label": "Vue d’ensemble d’une campagne RCS. Seuls l’aperçu du carrousel, le type de message et les données du SMS de repli sont propres au canal ; tout le reste vient du modèle commun. À gauche, la nouvelle navigation par cas d’usage.",
+       "alt": "Vue d’ensemble des statistiques d’une campagne RCS : en-tête de la campagne avec l’aperçu du carrousel, retour sur investissement, cartes de performance dont le SMS de repli, et tableau des résultats par segment.",
+       "img": "work/market-hero.webp",
+       "full": "work/market-hero.webp"
+      },
+      {
+       "label": "Les mêmes cartes s’adaptent aux différents cas d’usage : ici, les résultats en volume plutôt qu’en taux.",
+       "alt": "La même vue d’ensemble, avec les résultats exprimés en volume plutôt qu’en taux",
+       "img": "work/market-volume.webp",
+       "full": "work/market-volume.webp",
+       "crop": "16 / 10",
+       "pos": "center bottom"
+      },
+      {
+       "label": "Clics d’un carrousel : une partie propre au canal, mais le pattern d’interface reste le même que partout ailleurs.",
+       "alt": "Onglet des clics : détail des clics, clics par carte du carrousel, clics du SMS de repli, par segment et dans le temps",
+       "img": "work/market-clicks.webp",
+       "full": "work/market-clicks.webp",
+       "crop": "16 / 10",
+       "pos": "center 36%"
+      }
+     ],
+     "shotsCls": "cd-shots--feature"
+    },
+    {
+     "id": "navigation",
+     "tag": "Pilier 2 · Refonte de l’architecture de l’information",
+     "h": "Organiser le menu par cas d’usage : penser marketeur, pas développeur",
+     "parts": [
+      {
+       "h": "Les problèmes",
+       "p": [
+        "Le menu principal affichait beaucoup de fonctionnalités au premier niveau, y compris des actions. Les nouveaux utilisateurs ne savaient pas où aller, et la courbe d’apprentissage faisait peur."
+       ]
+      },
+      {
+       "h": "La solution",
+       "p": [
+        "*Un menu par cas d’usage* (par exemple, contacts, segments et tables de données regroupés sous Audience), avec les actions (exemples : Ajouter, Rechercher, Importer) déplacées dans l’en-tête des pages. Validé avec toutes les équipes et par des tests de tâches avec plus de 25 utilisateurs, puis lancé en parallèle de l’ancien menu pendant plusieurs mois."
+       ]
+      },
+      {
+       "h": "Les résultats",
+       "p": [
+        "Au retrait de l’ancien menu, *le soutien n’a reçu pratiquement aucune demande*."
+       ]
+      }
+     ],
+     "shots": [
+      {
+       "label": "Un exemple de changement à fort impact sur la navigation : les actions quittent le menu pour l’en-tête des pages.",
+       "alt": "Croquis avant / après. Avant : ajouter, importer et rechercher sont mêlés au menu. Après : sur la page Contacts, rechercher, importer et ajouter sont dans l’en-tête ; sur la page Tables de données, importer est à côté de créer une table. La recherche est aussi dans la barre du haut.",
+       "img": "work/market-nav-actions-fr.webp",
+       "full": "work/market-nav-actions-fr.webp"
+      }
+     ]
+    },
+    {
+     "id": "import",
+     "tag": "Pilier 3 · Refonte de fonctionnalités clés · Exemple : l’import",
+     "h": "Remplacer un import générique par un parcours optimisé qui enseigne la plateforme",
+     "parts": [
+      {
+       "h": "Les problèmes",
+       "p": [
+        "Peu importe ce qu’on importait, on tombait sur le même écran, avec des options qui ne s’appliquaient pas toujours et d’autres cachées dans un mode « avancé ». Les nouveaux usagers ne savaient pas quoi choisir et, faute d’erreurs claires, devaient passer par le soutien pour se débloquer."
+       ]
+      },
+      {
+       "h": "La solution",
+       "p": [
+        "*Un assistant en étapes guidées* qui s’adapte à ce qu’on importe et enseigne la plateforme à chaque étape, déployé en parallèle de l’ancien import, par itérations."
+       ]
+      },
+      {
+       "h": "Les résultats",
+       "p": [
+        "*Les super-utilisateurs préfèrent le nouvel import* (message interne, août 2024) et, selon les CSM, l’intégration des nouveaux clients est beaucoup plus facile."
+       ]
+      }
+     ],
+     "quote": {
+      "text": "Good job, j’aime vraiment l’interface. Tu pourras féliciter aussi l’équipe de dev qui a travaillé dessus. J’en discutais avec [un collègue], il trouve aussi que c’est vraiment plus facile d’utilisation.",
+      "name": "Directeur des services professionnels",
+      "role": "Market Inc., à propos du nouvel import",
+      "testimonial": true
+     },
+     "shots": [
+      {
+       "label": "1. Type d’import",
+       "alt": "Étape 1 de l’assistant d’import : choisir le type d’import, présenté sous forme de cartes",
+       "img": "work/market-import-1.webp",
+       "full": "work/market-import-1.webp"
+      },
+      {
+       "label": "2. Données",
+       "alt": "Étape 2 : choisir les données à importer",
+       "img": "work/market-import-2.webp",
+       "full": "work/market-import-2.webp"
+      },
+      {
+       "label": "3. Fichier",
+       "alt": "Étape 3 : téléverser le fichier",
+       "img": "work/market-import-3.webp",
+       "full": "work/market-import-3.webp"
+      },
+      {
+       "label": "4. Correspondance des champs",
+       "alt": "Étape 4 : faire correspondre les colonnes du fichier aux champs de la plateforme, avec les champs détectés et ceux à choisir",
+       "img": "work/market-import-4.webp",
+       "full": "work/market-import-4.webp"
+      },
+      {
+       "label": "5. Révision",
+       "alt": "Étape 5 : réviser l’import avant de le lancer",
+       "img": "work/market-import-5.webp",
+       "full": "work/market-import-5.webp"
+      },
+      {
+       "label": "6. Import en cours",
+       "alt": "Étape 6 : import en cours, avec la progression, les nouveaux contacts, les mises à jour et les erreurs",
+       "img": "work/market-import-6.webp",
+       "full": "work/market-import-6.webp"
+      }
+     ],
+     "shotsCls": "cd-shots--rail",
+     "shotsLabel": "Les six étapes de l’assistant d’import"
+    },
+    {
+     "id": "design-system",
+     "tag": "Pilier 4 · Leadership du design system et des outils",
+     "h": "Faire évoluer Figma et Storybook en synergie pour que design et code parlent le même langage",
+     "parts": [
+      {
+       "h": "Les problèmes",
+       "p": [
+        "Sans design system arrimé au code, les développeurs recréaient des composants, difficiles à maintenir ensuite. Le design se faisait encore dans Adobe XD."
+       ]
+      },
+      {
+       "h": "La solution",
+       "p": [
+        "*Le passage d’Adobe XD à Figma*, un design system structuré avec l’équipe et un Storybook remis en ordre (documentation des composants, tokens standards d’espacement et de tailles), pour que les deux évoluent en synergie."
+       ]
+      },
+      {
+       "h": "Les résultats",
+       "p": [
+        "*Moins d’allers-retours lors du handoff aux développeurs*, et une adoption fluide de leur côté : ils ont exprimé leur appréciation à plusieurs reprises."
+       ]
+      }
+     ],
+     "shots": [
+      {
+       "label": "Le design system : fondations, composants et patterns d’affichage de données",
+       "alt": "Le design system de Market Inc. en perspective : fondations (couleurs, typographie), composants (boutons, étiquettes, onglets) et patterns d’affichage de données",
+       "img": "work/market-ds-perspective.webp",
+       "full": "work/market-ds-perspective.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cd-cards",
+   "label": "Ce que les utilisateurs ont dit",
+   "h2": "Les *résultats*",
+   "lead": "Les deux extrêmes ont adopté les nouveaux écrans : les super-utilisateurs les préfèrent, et les CSM intègrent plus facilement les nouveaux clients.",
+   "groups": [
+    {
+     "h": "",
+     "items": [
+      {
+       "h": "Un onboarding plus simple",
+       "p": "Selon les CSM, l’intégration des nouveaux clients est beaucoup plus facile depuis le nouvel import, une étape importante et très utilisée de l’onboarding. Les super-utilisateurs, eux, préfèrent le nouvel import (message interne, août 2024).",
+       "icon": "onboard"
+      },
+      {
+       "h": "Presque aucune demande au soutien",
+       "p": "Grâce à la transition graduelle, le retrait de l’ancien menu n’a généré pratiquement aucune demande au soutien.",
+       "icon": "support"
+      },
+      {
+       "h": "Une plateforme plus facile à vendre",
+       "p": "En octobre 2024, l’équipe des ventes a souligné que la plateforme était devenue « beaucoup plus facile à vendre », un résultat collectif de l’équipe produit.",
+       "icon": "growth"
+      }
+     ]
+    }
+   ],
+   "quote": {
+    "text": "L’onboarding des nouveaux clients est vraiment plus facile avec le nouvel import. C’est quelque chose qu’on montre dans les premières rencontres et ça prenait plusieurs rencontres pour rendre nos clients autonomes. Maintenant, c’est vraiment rapide!",
+    "name": "Gestionnaire du succès client (CSM)",
+    "role": "Market Inc., à propos du nouvel import",
+    "testimonial": true
+   },
+   "foot": "Résultats qualitatifs, rapportés par les équipes internes."
+  },
+  {
+   "type": "cta-final",
+   "h2": "Votre SaaS est puissant, mais *difficile à prendre en main?*",
+   "p": "Parlons de la façon de le rendre simple pour vos experts comme pour vos nouveaux clients.",
+   "cta": "Contacter Charles-Erick"
+  }
+ ],
+ "faq": []
+}

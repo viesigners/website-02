@@ -32,7 +32,7 @@
     },
     {
      "b": "Recognition:",
-     "t": "Awwwards, OCTAS, Osentreprendre, Gartner."
+     "t": "Awwwards, OCTAS, Osentreprendre, Gartner, GDC, Best Mobile App Awards, Communicator Awards, Indie Prize, Tillywig, Boomerang."
     }
    ]
   },
@@ -59,13 +59,13 @@
      "result": "Game interface"
     },
     {
-     "img": "musee-civilisation.jpg",
-     "alt": "Launch of the SaaS platform \"Collections\" for the Musée de la civilisation — OCTAS finalist",
+     "img": "mcq-card.jpg",
+     "alt": "Launch of the SaaS platform \"Collections\" for the Musée de la civilisation — OCTAS award finalist",
      "title": "\"Collections\" — Musée de la civilisation",
-     "result": "SaaS launch · OCTAS finalist"
+     "result": "SaaS launch · OCTAS award finalist"
     },
     {
-     "img": "pharmy-hub.jpg",
+     "img": "pharmy-card.jpg",
      "alt": "Pharmy clinical trial search platform — 48% more visitors moving toward sign-up",
      "title": "Pharmy",
      "result": "+48% more visitors toward sign-up"
@@ -83,7 +83,7 @@
      "result": "App interface"
     },
     {
-     "img": "trouve-un-stage.jpg",
+     "img": "trouve-un-stage-card.jpg",
      "alt": "Launch of the SaaS platform \"Trouve un stage\" — Osentreprendre prize winner",
      "title": "\"Trouve un stage\"",
      "result": "SaaS launch · Osentreprendre prize winner"

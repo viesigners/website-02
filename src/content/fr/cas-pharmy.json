@@ -2,14 +2,26 @@
  "meta": {
   "title": "Étude de cas Pharmy : une plateforme d’essais cliniques | Viesigners",
   "description": "Comment Charles-Erick BG a dirigé l’UX d’une plateforme de recherche d’essais cliniques et testé un formulaire en deux étapes auprès de vrais visiteurs.",
-  "h1": "Étude de cas Pharmy"
+  "h1": "Transformer des microsites d’études éparpillés en une plateforme de recherche pensée pour recruter plus de participants"
  },
+ "article": true,
+ "published": "2026-11-12",
+ "author": "charles-erick",
+ "image": "work/pharmy-search.jpg",
+ "ogImage": "og-pharmy.jpg",
+ "about": [
+  "UX design",
+  "Conversion rate optimization (CRO)",
+  "A/B testing",
+  "Information architecture",
+  "Clinical trial recruitment"
+ ],
  "sections": [
   {
    "type": "cd-hero",
    "tag": "Étude de cas · Santé",
    "h1": "Transformer des microsites d’études éparpillés en une plateforme de recherche *pensée pour recruter plus de participants*",
-   "img": "work/pharmy-hub.jpg",
+   "img": "work/pharmy-search.jpg",
    "alt": "Interface de recherche d’essais cliniques, avec les résultats à côté d’une carte",
    "glance": [
     {
@@ -28,7 +40,7 @@
      "k": "Activités",
      "v": "Audit UX, synthèse des constats, test A/B, architecture de l’information, conception de formulaire",
      "more": {
-      "n": 6,
+      "n": 7,
       "to": "ce-que-jai-fait",
       "label": "Voir toutes les activités"
      }
@@ -83,7 +95,12 @@
       "Architecture de l’information",
       "Wireframes",
       "Conception de formulaires",
-      "Direction artistique"
+      "Copywriting",
+      {
+       "t": "Design graphique",
+       "label": "À propos du design graphique",
+       "info": "J’ai moi-même rafraîchi le design visuel de ces écrans pour cette étude de cas. Le design d’origine peut être différent."
+      }
      ],
      "id": "ce-que-jai-fait"
     },
@@ -228,9 +245,9 @@
      ],
      "shots": [
       {
-       "label": "Wireframe mobile : étape 1 du formulaire",
-       "alt": "Wireframe mobile de la première étape du formulaire : un indicateur d’étapes, des questions d’admissibilité et un bouton Voir si je suis admissible",
-       "img": "work/pharmy-wf-form-fr.jpg",
+       "label": "Maquette mobile : étape 1 du formulaire",
+       "alt": "Maquette mobile de la première étape du formulaire : quatre questions d’admissibilité sans renseignement personnel, une barre de progression et un bouton pour vérifier son admissibilité",
+       "img": "work/pharmy-form-en.jpg",
        "phone": true
       }
      ]
@@ -260,9 +277,10 @@
      ],
      "shots": [
       {
-       "label": "Invitation à la communauté",
-       "alt": "Invitation à se joindre à la communauté",
-       "img": "work/pharmy-community.jpg"
+       "label": "Maquette mobile : invitation à la communauté",
+       "alt": "Maquette mobile de l’invitation à la communauté : un message pour les personnes non admissibles, puis l’invitation à rejoindre la communauté et ses avantages",
+       "img": "work/pharmy-community-m-en.jpg",
+       "phone": true
       }
      ]
     },
@@ -292,18 +310,18 @@
      "shots": [
       {
        "label": "Page d’accueil",
-       "alt": "Page d’accueil de la plateforme, avec les raisons de participer",
-       "img": "work/pharmy-home.jpg"
+       "alt": "Page d’accueil de la plateforme : la recherche d’essais, les raisons de participer, l’invitation à la communauté et les dernières études",
+       "img": "work/pharmy-home-new.jpg"
       },
       {
-       "label": "Comment ça fonctionne",
-       "alt": "Page qui explique le déroulement des études cliniques",
-       "img": "work/pharmy-how.jpg"
+       "label": "Conditions",
+       "alt": "Page des maladies : un index de A à Z et, pour chaque maladie, une courte définition avec des liens vers la fiche et les essais liés",
+       "img": "work/pharmy-conditions-new.jpg"
       },
       {
-       "label": "Maladies",
-       "alt": "Page des maladies, avec une navigation de A à Z",
-       "img": "work/pharmy-conditions.jpg"
+       "label": "Glossaire",
+       "alt": "Page du glossaire, avec des termes à déplier",
+       "img": "work/pharmy-glossary.jpg"
       }
      ],
      "shotsCls": "cd-shots--stack"
@@ -333,15 +351,15 @@
      ],
      "shots": [
       {
-       "label": "Carte avec regroupements",
-       "alt": "Carte du Canada et des États-Unis avec des regroupements de 23, 12 et 6 essais",
-       "img": "work/pharmy-map-clusters.jpg",
+       "label": "Maquette mobile : mode Liste",
+       "alt": "Maquette mobile des résultats : six essais trouvés dans trois cliniques, des fiches d’essai et un bouton pour afficher la carte",
+       "img": "work/pharmy-m-results.jpg",
        "phone": true
       },
       {
-       "label": "Wireframe mobile : clic sur un marqueur",
-       "alt": "Wireframe mobile d’un clic sur un marqueur : la clinique et ses essais s’affichent au-dessus du repère",
-       "img": "work/pharmy-wf-map-fr.jpg",
+       "label": "Maquette mobile : mode Carte",
+       "alt": "Maquette mobile d’un clic sur un marqueur : la clinique, son adresse et ses essais s’affichent au-dessus du repère",
+       "img": "work/pharmy-map-m-en.jpg",
        "phone": true
       }
      ]
@@ -377,21 +395,21 @@
    "h2": "Le même parcours *sur téléphone*",
    "shots": [
     {
-     "label": "Dernières études",
-     "alt": "Liste mobile des dernières études",
-     "img": "work/pharmy-m-studies.jpg",
+     "label": "Page d’accueil",
+     "alt": "Maquette mobile du haut de la page d’accueil : le titre, les chiffres clés, la recherche d’essais et le début de « Why participate »",
+     "img": "work/pharmy-m-home.jpg",
      "phone": true
     },
     {
-     "label": "Maladies de A à Z",
-     "alt": "Navigation mobile des maladies de A à Z",
-     "img": "work/pharmy-m-conditions.jpg",
+     "label": "Conditions de A à Z",
+     "alt": "Maquette mobile de la page des maladies : un index de A à Z, puis les fiches des maladies classées par lettre",
+     "img": "work/pharmy-m-conditions-new.jpg",
      "phone": true
     },
     {
      "label": "Glossaire",
-     "alt": "Page du glossaire sur mobile",
-     "img": "work/pharmy-m-glossary.jpg",
+     "alt": "Maquette mobile du glossaire : une recherche dans le glossaire et des termes à déplier, dont « Auto-immune disease » ouvert avec sa définition",
+     "img": "work/pharmy-m-glossary-new.jpg",
      "phone": true
     }
    ]

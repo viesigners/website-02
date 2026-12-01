@@ -15,7 +15,7 @@
    "tagH1": true,
    "tag": "Business advisory",
    "h1": "Speed up the launch of *new services*",
-   "lead": "We built funnels from scratch generating up to $15,000/month in recurring revenue, and helped clients like Sébastien and Julie sign $12,000 in 6 weeks on a new consulting offer or land their first 3 Premium clients in 14 days for a coaching offer.",
+   "lead": "Our funnels built from scratch generate up to $15,000/month in recurring revenue. With our support, Tomy signed $75,000 in 13 weeks, Sébastien $12,000 in 6 weeks, and Julie's first 3 Premium clients came in 14 days.",
    "guarantee": "Results guaranteed!",
    "ctas": [
     {
@@ -35,7 +35,7 @@
     },
     {
      "b": "Proof:",
-     "t": "up to $15,000/month in recurring revenue; $12,000 signed in 6 weeks; 3 Premium clients in 14 days."
+     "t": "up to $15,000/month in recurring revenue; $75,000 signed in 13 weeks; $12,000 signed in 6 weeks; 3 Premium clients in 14 days."
     },
     {
      "b": "Approach:",
@@ -56,29 +56,41 @@
    "type": "deliverables",
    "id": "inclus",
    "h2": "What we *build* with you",
-   "lead": "The pillars that take you from concept to first sale.",
+   "lead": "The pillars that take you from concept to clients who come back.",
    "items": [
     {
-     "h": "Offer design and business models",
-     "p": "An offer that's hard to refuse and profitable: promise, content, format, price and a business model that hold together."
+     "h": "Irresistible offer and business model",
+     "p": "We clarify your niche, set your price and craft your pitch. We guide you in defining your program or service and designing a value ladder (e.g. course, group, 1-on-1) that grows your revenue without multiplying your hours."
     },
     {
-     "h": "Launch strategy and market validation",
-     "p": "We test real interest before you invest months of work, then plan a launch that accelerates your success."
+     "h": "Market validation and launch strategy",
+     "p": "We test real interest before you sink months of work into the void, then plan a launch that avoids the classic pitfalls."
     },
     {
-     "h": "Online sales funnel creation",
-     "p": "Landing page, form, confirmation and follow-up: a simple, authentic journey from interest to decision."
+     "h": "Client funnels and lead magnets",
+     "p": "Landing page, lead magnet, automated follow-ups: the simplest journey from interest to decision."
     },
     {
-     "h": "Validated action plan",
-     "p": "Clear priorities in the right order, so you know what to do this week instead of trying to do everything."
+     "h": "Authentic visibility and prospecting",
+     "p": "A signature marketing message, content with hooks and stories that sell, and prospecting that never feels intrusive."
+    },
+    {
+     "h": "Pressure-free selling",
+     "p": "What to say on a qualification call and how to inspire the purchase through decision coaching, so your clients decide with confidence."
+    },
+    {
+     "h": "Retention and testimonials",
+     "p": "Re-engagement strategies and video testimonials that turn satisfied clients into a source of new clients."
+    },
+    {
+     "h": "Action plan and ongoing support",
+     "p": "Clear priorities every week, group Q&A calls, a community to connect with other entrepreneurs, and all your tools, templates and courses in one place."
     }
    ]
   },
   {
    "type": "process",
-   "h2": "From concept to *first sale*",
+   "h2": "From concept to *first sales*",
    "lead": "A clear process, with a deliverable at the end of each step.",
    "steps": [
     {
@@ -118,6 +130,10 @@
     {
      "n": "3 clients",
      "t": "Premium clients landed in 14 days for a coaching offer"
+    },
+    {
+     "n": "$75,000",
+     "t": "signed in 13 weeks with an optimized B2B consulting offer"
     }
    ]
   },
