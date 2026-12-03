@@ -1,0 +1,212 @@
+{
+  "key": "ai-generated-ui",
+  "slug": "interface-saas-generee-par-ia",
+  "date": "2026-12-02",
+  "category": "insights",
+  "author": "jean-francois",
+  "authorLine": "Cofondateur de Viesigners — design de produit senior et CRO pour les SaaS.",
+  "tag": "Design de produit · IA",
+  "read": "9 min de lecture",
+  "h1": "Pourquoi votre interface SaaS a l'air générée par l'IA (et *ce que ça coûte à votre conversion*)",
+  "title": "Pourquoi votre interface SaaS a l'air générée par l'IA (et ce que ça coûte à votre conversion)",
+  "metaTitle": "Interface SaaS générée par l'IA : pourquoi ça se voit et comment corriger",
+  "lead": "L'IA vous permet de livrer des écrans en quelques heures. Sans direction produit senior, elle donne aussi à votre produit l'air de centaines d'autres, et les acheteurs le remarquent en quelques secondes.",
+  "description": "Pourquoi une interface SaaS qui a l'air générée par l'IA nuit à la confiance et à la conversion, pourquoi un nouveau thème ne règle pas l'UX, et pourquoi l'IA a besoin d'une expertise produit senior.",
+  "keywords": [
+    "interface générée par IA",
+    "design d'interface SaaS",
+    "application vibecodée",
+    "conversion SaaS",
+    "churn SaaS",
+    "design de produit IA",
+    "UX pour produits IA"
+  ],
+  "brief": [
+    {
+      "b": "Le problème :",
+      "t": "une interface SaaS qui a l'air générée par l'IA donne l'image d'un produit bâclé et peu fiable."
+    },
+    {
+      "b": "Le coût :",
+      "t": "moins de confiance, moins de conversion et plus de churn, alors que les SaaS nés avec l'IA ne conservent déjà qu'environ 40 % de leurs revenus après un an."
+    },
+    {
+      "b": "Ce qui ne règle rien :",
+      "t": "un nouveau thème ou des fonctionnalités IA de plus, à eux seuls."
+    },
+    {
+      "b": "Ce qui fonctionne :",
+      "t": "une direction UX/CRO senior qui guide l'IA, de l'évaluation anti-générique à la refonte des écrans clés."
+    }
+  ],
+  "body": [
+    {
+      "p": "Vous livrez plus vite que jamais. Votre équipe demande à des outils d'IA de générer tableaux de bord, panneaux et composants en quelques heures plutôt qu'en quelques semaines."
+    },
+    {
+      "p": "Puis un prospect se connecte à votre produit, balaie l'écran du regard et remarque aussitôt que votre interface ressemble à des centaines d'autres outils génériques. Il doute que des experts produit y aient touché, et craint les pièges classiques des produits « vibecodés » : parcours confus, bogues cachés et, au bout du compte, de l'argent gaspillé."
+    },
+    {
+      "p": "Ce premier doute alimente le churn, déjà brutal pour les produits IA. Selon l'analyse de ChartMogul sur les entreprises SaaS nées avec l'IA, l'entreprise médiane ne conservait **qu'environ 40 % de ses revenus récurrents après un an** : environ 60 % étaient perdus en annulations et en déclassements ([ChartMogul, The AI Churn Wave](https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/))."
+    },
+    {
+      "quote": "Plus l'IA génère vite écrans et fonctionnalités, plus une équipe sans direction peut livrer vite un fouillis qui a l'air soigné."
+    },
+    {
+      "p": "Quand votre interface SaaS a l'air générée par l'IA, ce n'est pas un simple défaut visuel. C'est un **problème continu de confiance, de différenciation et de conversion**. Les acheteurs SaaS exigeants jugent la maturité, la fiabilité et la clarté d'un produit en quelques secondes. Si l'interface semble générique, comme un projet monté en une fin de semaine, ils remettent en question la profondeur de tout le produit."
+    },
+    {
+      "p": "Charles-Erick et moi cumulons plus de 30 ans d'expérience en design de produit, dont 7 ans à diriger le design de produits IA. Dans ce guide, nous expliquons ce qui donne à une interface SaaS l'air d'avoir été générée par l'IA, pourquoi un nouveau thème ou des fonctionnalités IA de plus ne règlent pas les problèmes de fond, pourquoi les produits propulsés par l'IA ont besoin d'un leadership produit expérimenté, et comment élever systématiquement la qualité de votre UI/UX."
+    },
+    {
+      "h2": "1. Les signes d'une interface SaaS « vibecodée » ou générique"
+    },
+    {
+      "p": "Les outils d'IA optimisent la vitesse et la familiarité statistique. Sans direction produit forte, ils retombent dans les mêmes réflexes visuels par défaut, et les interfaces finissent par toutes se ressembler."
+    },
+    {
+      "img": "work/rolo-ui-before-generic.jpg",
+      "alt": "Tableau de bord d'administration Rolo généré par l'IA : cartes blanches, bordures fines, étiquettes en majuscules et blocs de statut distingués par la couleur",
+      "caption": "*Le tableau de bord de Rolo généré par l'IA, avant notre protocole Anti-Generic UI.*"
+    },
+    {
+      "ul": [
+        "**Un style par défaut, appliqué sans jugement :** de petites étiquettes en majuscules sur chaque élément, des bordures de 1 px partout, un fort contraste entre le fond et les cartes, des pastilles d'icônes carrées aux coins arrondis et toujours les mêmes quelques polices. Aucun de ces choix n'est une erreur en soi. Appliqués par défaut, partout, ils donnent des écrans qui ont l'air générés plutôt que conçus.",
+        "**Des éléments interactifs peu clairs :** les utilisateurs peinent à distinguer ce qui est cliquable de ce qui ne l'est pas quand tout partage le même style.",
+        "**De l'information dense et sans priorité :** les écrans empilent métriques et statuts, souvent distingués surtout par la couleur, si bien que les problèmes critiques ne ressortent pas et que les éléments routiniers ajoutent du bruit.",
+        "**Des murs de texte :** de longs paragraphes et explications noient l'essentiel et ralentissent la lecture en diagonale.",
+        "**Des parcours idéaux et des textes génériques :** l'interface suppose des données propres et utilise des microtextes vagues au lieu de guider l'utilisateur dans les vrais cas limites, exceptions et décisions.",
+        "**De la complexité inutile :** l'IA complique souvent des parcours simples et peine à décider quoi mettre en valeur, garder ou retirer."
+      ]
+    },
+    {
+      "h2": "2. Pourquoi un nouveau guide de style, ou des fonctionnalités IA de plus, ne règle pas l'UX"
+    },
+    {
+      "p": "Beaucoup de fondateurs tentent d'améliorer la performance de leur produit de deux façons : appliquer un nouveau thème visuel avec l'IA, ou greffer de nouvelles fonctionnalités IA « intelligentes » pour stimuler l'engagement, la conversion ou la rétention. Aucune des deux ne règle l'UX de fond à elle seule : ajouter des fonctionnalités sur une base mal raffinée ne fait qu'alourdir la charge cognitive et le fouillis visuel."
+    },
+    {
+      "p": "Dans notre travail d'application du **protocole Anti-Generic UI** à des produits SaaS, le tableau de bord d'administration de **Rolo** (vrai nom sous entente de confidentialité) montre bien comment chaque étape se comporte en pratique :"
+    },
+    {
+      "ul": [
+        "**Un nouveau thème change la peau, pas le jugement.** Passer d'un tableau de bord clair et générique à un guide de style sombre a rendu la palette plus cohérente. Mais quand l'IA a généré des écrans à partir de ce guide, sans intervention produit plus profonde, elle est retombée dans des modèles familiers et a laissé les problèmes d'UX intacts : une carte de compte utilisateur trop visible, des blocs de statut distingués surtout par la couleur, et des problèmes urgents en concurrence avec les états normaux.",
+        "**Les fonctionnalités ajoutées par l'IA créent du fouillis sans priorités.** Quand nous avons demandé à l'IA d'ajouter des pistes et des idées utiles au tableau de bord (prochaines actions recommandées, journaux d'activité, explications par page), le premier jet a donné un panneau dense et sans priorités, où des boîtes, des traits et de longues phrases se faisaient concurrence et ralentissaient la lecture.",
+        "**Une UX axée sur la décision fait de l'IA un levier.** En repensant ces mêmes fonctionnalités autour d'une hiérarchie claire, de priorités faciles à balayer, d'une action évidente par suggestion, d'un raisonnement visible (le « pourquoi ») et du contrôle laissé à l'utilisateur, nous avons transformé le contenu brut de l'IA en une interface qui aide à décider et à agir plus vite."
+      ]
+    },
+    {
+      "p": "C'est la même approche que nous appliquons depuis 6 ans avec un client SaaS sous entente de confidentialité, passé de zéro revenu à des dizaines de milliers de dollars par mois, avec une marque qui reste distinctive et mémorable."
+    },
+    {
+      "quote": "Savoir quoi masquer, quoi mettre en retrait et ce qui doit déclencher une action immédiate est une décision de design, pas une requête de mise en page."
+    },
+    {
+      "h2": "3. Pourquoi les équipes SaaS ambitieuses ont besoin d'une expertise solide au volant"
+    },
+    {
+      "p": "Vous l'avez sûrement vécu : vous vous inscrivez à un produit prometteur, pour vous retrouver dans un outil dont l'interface était visiblement vibecodée et qu'on a bourré de fonctionnalités trop vite, jusqu'à en faire un fouillis confus et bogué."
+    },
+    {
+      "p": "L'IA est un moteur d'exécution rapide, pas un substitut à la stratégie produit, à l'empathie envers les utilisateurs ou au jugement commercial. Plus l'IA génère vite écrans et fonctionnalités, plus une équipe sans direction peut livrer vite un fouillis qui a l'air soigné."
+    },
+    {
+      "p": "Les entreprises SaaS ambitieuses, celles qui visent une meilleure conversion, une valeur perçue plus rapide, moins de churn et une expansion ou des prix entreprise plus solides, ont besoin d'un leadership expérimenté en design de produit et en CRO pour guider l'IA, pour quatre raisons :"
+    },
+    {
+      "ol": [
+        "**Le contexte et l'empathie avant les requêtes :** donner tout le contexte à l'IA reste difficile, parce que les modèles s'appuient sur des schémas préappris et peuvent oublier, halluciner ou inventer des détails. Sans le jugement d'un UX senior pour combler ces écarts et décider quoi changer, les équipes accumulent une dette UX qui dégrade le produit plus vite que jamais.",
+        "**La hiérarchie avant le bruit :** savoir quoi masquer, quoi mettre en retrait et ce qui doit déclencher une action immédiate est une décision de design, pas une requête de mise en page.",
+        "**La confiance et le contrôle dans les parcours IA :** quand un produit propose des actions ou des recommandations IA, l'utilisateur doit comprendre pourquoi une suggestion apparaît, ce qui a changé et comment garder le contrôle.",
+        "**La vitesse sans perdre sa différence :** jumeler une direction UX/CRO senior à l'IA vous permet d'aller vite tout en bâtissant une identité produit reconnaissable plutôt qu'un gabarit de plus."
+      ]
+    },
+    {
+      "img": "work/rolo-ui-after-anti-generic.jpg",
+      "alt": "Tableau de bord Rolo après la refonte : thème vert foncé, hiérarchie claire, alertes de statut priorisées et graphique de prévision d'utilisation",
+      "caption": "*Rolo après notre protocole Anti-Generic UI : une interface mémorable, avec de la personnalité.*"
+    },
+    {
+      "h2": "4. Comment le protocole Anti-Generic UI corrige le tir : 3 étapes (et un bonus)"
+    },
+    {
+      "p": "Plutôt que de deviner quel écran retoucher ensuite, corriger une interface générique fonctionne mieux en suivant une séquence structurée :"
+    },
+    {
+      "ol": [
+        "**Évaluation anti-générique :** auditer vos écrans à partir de signaux clairs d'interface générique (notre évaluation en 11 points) pour repérer les modèles par défaut, le bruit visuel et les frictions UX.",
+        "**Lignes directrices de marque, design system et UI kit :** définir des choix délibérés de couleurs, de typographie, de formes de composants, de styles de graphiques et d'états, pour donner au produit une identité distinctive.",
+        "**Refonte de l'interface :** repenser les écrans clés avec une hiérarchie et des états d'interaction clairs, les raffiner en rondes de révision, puis remettre des maquettes prêtes pour le développement (ou les intégrer)."
+      ]
+    },
+    {
+      "p": "**Bonus : recommandations UX et fonctionnalités IA.** Ce n'est pas à proprement parler une correction de l'interface générique, mais c'est inclus dans l'offre : nous priorisons les améliorations les plus payantes aux parcours, à la hiérarchie et aux fonctionnalités IA, liées directement aux résultats des utilisateurs et à la conversion."
+    },
+    {
+      "table": {
+        "head": [
+          "Volet",
+          "Ce qui dérape avec une IA sans direction",
+          "Ce que change une direction produit senior"
+        ],
+        "rows": [
+          [
+            "**Visuel et mise en page**",
+            "Cartes uniformes, bordures par défaut, toujours les mêmes polices, hiérarchie plate",
+            "Contraste intentionnel, points focaux clairs, structure facile à balayer"
+          ],
+          [
+            "**UX de base et états**",
+            "Écrans encombrés, éléments cliquables peu clairs, erreurs et statuts mal priorisés",
+            "Hiérarchie centrée sur les problèmes, interactions évidentes, parcours sans friction"
+          ],
+          [
+            "**Fonctionnalités IA**",
+            "Un mur de suggestions, ni pourquoi ni quoi faire ensuite, difficile à balayer",
+            "Priorités actionnables, contexte visible, contrôle et confiance pour l'utilisateur"
+          ],
+          [
+            "**Marque et croissance**",
+            "Ressemble à tous les autres outils bâtis avec l'IA, difficile à différencier",
+            "Une identité produit distinctive qui soutient la confiance, l'adoption et la conversion"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "Prochaine étape : diagnostiquez votre interface"
+    },
+    {
+      "p": "Si votre produit fonctionne mais semble générique, ou si les fonctionnalités IA ajoutent du fouillis plutôt que de la valeur, commencez par trouver où votre interface perd en clarté et en conversion."
+    },
+    {
+      "p": "[Réservez un diagnostic UX gratuit](@audit) : en 20 minutes, nous repérons les modèles génériques, les goulots d'étranglement UX et le fouillis visuel qui minent la confiance envers votre produit, et vous repartez avec des prochaines étapes claires et priorisées."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Pourquoi mon interface SaaS a-t-elle l'air générée par l'IA?",
+      "a": [
+        "Généralement parce que les outils d'IA retombent dans les mêmes modèles par défaut quand personne ne prend de décisions de design délibérées : cartes uniformes, bordures partout, petites étiquettes en majuscules, toujours les mêmes polices, et des écrans où tout a le même poids. Le résultat ressemble à des centaines d'autres outils bâtis de la même façon."
+      ]
+    },
+    {
+      "q": "Un nouveau thème ou un design system suffit-il à corriger une interface générée par l'IA?",
+      "a": [
+        "Pas à lui seul. Un nouveau thème rend la palette plus cohérente, mais les problèmes de fond (hiérarchie floue, informations en concurrence, priorités faibles) demeurent tant que quelqu'un ne repense pas les écrans autour des décisions que les utilisateurs doivent prendre."
+      ]
+    },
+    {
+      "q": "Puis-je continuer d'utiliser l'IA pour bâtir mon produit SaaS?",
+      "a": [
+        "Oui. L'IA est un puissant moteur d'exécution. L'idée est de la jumeler à une direction senior en design de produit et en CRO, pour garder la vitesse tout en bâtissant un produit clair, digne de confiance et distinctif."
+      ]
+    }
+  ],
+  "cta": {
+    "h2": "Trouvez où votre interface *perd la confiance*",
+    "p": "Un diagnostic gratuit de 20 minutes pour repérer ce qui donne à votre produit un air générique, et quoi corriger en premier.",
+    "cta": "Réserver un diagnostic UX gratuit",
+    "to": "audit"
+  }
+}
