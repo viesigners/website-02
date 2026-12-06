@@ -159,6 +159,8 @@
         if (!endpoint) throw new Error('no-endpoint');
         const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: form.dataset.subject, _replyto: data.email, _template: 'table', _captcha: 'false' }) });
         if (!res.ok) throw new Error('http');
+        // Google Analytics key event (only when the visitor accepted analytics); waits at most 800 ms before the thank-you page
+        if (window.gtag) await new Promise(done => { const t = setTimeout(done, 800); window.gtag('event', 'generate_lead', { form_need: String(data.need || '').slice(0, 100), event_callback: () => { clearTimeout(t); done(); } }); });
         form.reset(); if (form.dataset.thanks) { location.href = form.dataset.thanks; return; } show(form.dataset.msgOk, false);
       } catch (_) {
         const to = form.dataset.mailto;
@@ -174,10 +176,10 @@
     form.querySelectorAll('[required]').forEach(f => f.addEventListener('blur', () => { f.setAttribute('aria-invalid', String(!f.checkValidity())); }));
   }
 
-  /* cookie consent: Google Tag Manager (which runs Google Analytics) loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
+  /* cookie consent: Google Analytics (gtag.js) loads only after an explicit "accept"; nothing runs without a choice (or without JS) */
   const ck = d.querySelector('.cookie');
   if (ck) {
-    const KEY = 'vz-consent', id = ck.dataset.gtm;
+    const KEY = 'vz-consent', id = ck.dataset.ga;
     const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
     const save = v => { try { localStorage.setItem(KEY, v); } catch (_) {} };
     let loaded = false;
@@ -188,8 +190,10 @@
       () => {
         if (!id) return;
         gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        const t = d.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        gtag('js', new Date());
+        gtag('config', id);
+        window.gtag = gtag; // lets the contact form report a lead (only once analytics is on)
+        const t = d.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
         d.head.appendChild(t);
       },
     ];
