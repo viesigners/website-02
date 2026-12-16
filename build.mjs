@@ -859,6 +859,7 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 function head({ lang, T, page, canonical, alternates, jsonld, type = 'website', image, post, hidden = false }) {
   const art = post ? { date: post.date, modified: post.modified || post.date } : page.article ? { date: page.published, modified: page.updated || BUILD_DATE } : null;
   const title = page.meta.title, desc = page.meta.description;
+  const docTitle = title.length > 60 ? title.replace(/ \| Viesigners$/, '') : title; // Google truncates past ~60 chars and shows the site name anyway
   const css = `${BASE}/assets/css/site.css?v=${ASSET_HASH.css}`;
   return `<!doctype html>
 <html lang="${lang}" dir="ltr">
@@ -866,7 +867,7 @@ function head({ lang, T, page, canonical, alternates, jsonld, type = 'website', 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(sessionStorage.getItem('vz-menu')==='1')document.documentElement.classList.add('menu-restore')}catch(e){}</script>
-<title>${esc(title)}</title>
+<title>${esc(docTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}">`).join('\n')}
