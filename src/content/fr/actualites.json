@@ -10,10 +10,12 @@
    "tag": "Blogue",
    "h1": "Des idées pour faire du web *ton avantage déloyal*",
    "lead": "Des conseils concrets, des études de cas détaillées et les coulisses de Viesigners et du web en {year}.",
-   "ctas": []
+   "ctas": [],
+   "titleNotH1": true
   },
   {
    "type": "posts-list",
+   "headH1": true,
    "filterLabel": "Catégories",
    "all": "Tout",
    "categories": [
@@ -30,8 +32,8 @@
      "key": "case-studies",
      "slug": "etudes-de-cas",
      "label": "Études de cas",
-     "title": "Études de cas UX/UI et CRO | Viesigners",
-     "description": "Études de cas de Viesigners : le problème, ce que nous avons fait et les résultats mesurés.",
+     "title": "Études de cas UX/UI et CRO : résultats mesurables",
+     "description": "Études de cas UX/UI et CRO avec résultats chiffrés : +30 % de conversions pour un SaaS B2B, 2 à 5 fois plus de clients pour des PME de service.",
      "h1": "Études de cas : *le problème, la démarche, les résultats*",
      "lead": "Comment nous avons aidé nos clients, étape par étape."
     },

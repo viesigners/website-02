@@ -10,10 +10,12 @@
       "tag": "Blog",
       "h1": "Ideas to make the web *your unfair advantage*",
       "lead": "Practical insights, in-depth case studies and a behind-the-scenes look at Viesigners and the web in {year}.",
-      "ctas": []
+      "ctas": [],
+      "titleNotH1": true
     },
     {
       "type": "posts-list",
+      "headH1": true,
       "filterLabel": "Categories",
       "all": "All",
       "categories": [
@@ -30,8 +32,8 @@
           "key": "case-studies",
           "slug": "case-studies",
           "label": "Case studies",
-          "title": "UX/UI and CRO case studies | Viesigners",
-          "description": "Viesigners case studies: the problem, what we did and the measured results.",
+          "title": "UX/UI & CRO Case Studies with Measurable Results",
+          "description": "UX/UI and CRO case studies with real numbers: +30% conversions for a B2B SaaS, 2 to 5 times more clients for service businesses.",
           "h1": "Case studies: *the problem, the approach, the results*",
           "lead": "How we helped our clients, step by step."
         },

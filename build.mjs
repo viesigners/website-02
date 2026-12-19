@@ -213,11 +213,12 @@ R['page-hero'] = (s, c) => {
   const trail = trailHtml(c, parents, last);
   const ctas = (s.ctas || []).filter((b) => !(b.to.startsWith('@') && isHidden(b.to.slice(1)))).map((b) => `<a class="pill ${b.style === 'ghost' ? 'pill--ghost' : b.style === 'violet' ? 'pill--violet' : ''}" href="${b.need ? contactUrl(c, b.need) : b.to.startsWith('@') ? url(b.to.slice(1), lang) : b.to}"${/^https?:/.test(b.to) ? ' target="_blank" rel="noopener"' : ''}>${esc(b.label)}</a>`).join('');
   const brief = s.brief ? `<aside class="brief rv" aria-labelledby="brief-t" style="--d:.15s"><h2 id="brief-t">${esc(T.brief)}</h2><ul>${s.brief.map((i) => `<li>${ico('check')}<span>${i.b ? `<strong>${fmt(i.b, lang)}</strong> ` : ''}${fmtT(i.t, lang)}</span></li>`).join('')}</ul>${s.briefCta ? `<p class="brief__cta"><a class="link-arrow" href="${contactUrl(c, s.briefCta.need)}">${esc(s.briefCta.label)} ${ico('arrow')}</a></p>` : ''}<p class="upd">${esc(T.updated)} <time datetime="${page.updated || BUILD_DATE}">${new Date(page.updated || BUILD_DATE).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p></aside>` : '';
-  return `<section class="phero${s.compact ? ' phero--compact' : ''}" aria-labelledby="h1"><div class="wrap">
+  /* titleNotH1: the hero headline stays the same on every tab of a tabbed page; the H1 sits under the tabs (posts-list headH1) and changes per tab */
+  return `<section class="phero${s.compact ? ' phero--compact' : ''}"${s.titleNotH1 ? '' : ' aria-labelledby="h1"'}><div class="wrap">
   <div class="phero__grid">
     <div>
       ${trail}
-      ${s.tagH1 && s.tag && !isArticle ? `<h2 class="display phero__title">${fmt(s.h1, lang)}</h2>` : `<h1 id="h1" class="display phero__title">${fmt(s.h1, lang)}</h1>`}
+      ${s.titleNotH1 ? `<p class="display phero__title">${fmt(s.h1, lang)}</p>` : s.tagH1 && s.tag && !isArticle ? `<h2 class="display phero__title">${fmt(s.h1, lang)}</h2>` : `<h1 id="h1" class="display phero__title">${fmt(s.h1, lang)}</h1>`}
       <p class="lead">${fmt(s.lead, lang)}</p>
       ${s.byline ? `<p class="byline">${esc(s.byline)}</p>` : ''}
       ${s.guarantee ? `<p class="guar" style="margin-bottom:1.6rem">${ico('shield')}${esc(s.guarantee)}</p><br>` : ''}
@@ -702,7 +703,7 @@ R['posts-list'] = (s, c) => {
   const cats = (s.categories || []).filter((k) => all.some((p) => p.cat === k.key)); // a category with no item stays hidden
   const filters = cats.length > 1 ? `<nav class="filters rv" aria-label="${esc(s.filterLabel)}"><a href="${url('actualites', c.lang)}"${c.activeTab ? '' : ' aria-current="page"'}>${esc(s.all)}</a>${cats.map((k) => `<a href="${catUrl(k, c.lang)}"${c.activeTab === k.key ? ' aria-current="page"' : ''}>${esc(k.label)}</a>`).join('')}</nav>` : '';
   const cur = c.activeTab ? cats.find((k) => k.key === c.activeTab) : { h1: s.allTitle, lead: s.allLead };
-  const head = cur?.h1 ? `<div class="posts-head rv"><h2>${fmt(cur.h1, c.lang)}</h2>${cur.lead ? `<p>${fmt(cur.lead, c.lang)}</p>` : ''}</div>` : '';
+  const head = cur?.h1 ? `<div class="posts-head rv">${s.headH1 ? `<h1 id="h1">${fmt(cur.h1, c.lang)}</h1>` : `<h2>${fmt(cur.h1, c.lang)}</h2>`}${cur.lead ? `<p>${fmt(cur.lead, c.lang)}</p>` : ''}</div>` : '';
   return `<section class="section"><div class="wrap">${filters}${head}<div class="posts">${list.map((p, k) => `<article class="post-card rv" style="--d:${(k % 2) * .08}s"><span class="tag">${esc(p.tag)}</span><h3><a class="more" href="${p.href}" aria-label="${esc(p.title)}"></a>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="meta">${p.date ? `<time datetime="${p.date}">${new Date(p.date).toLocaleDateString(c.lang === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>` : ''}${p.read ? `<span>${esc(p.read)}</span>` : ''}</div></article>`).join('')}</div></div></section>`;
 };
 
