@@ -85,6 +85,7 @@ const ROUTES = {
   'a-propos': { fr: 'a-propos', en: 'about' },
   'charles-erick': { fr: 'a-propos/charles-erick-bg', en: 'about/charles-erick-bg' },
   'jean-francois': { fr: 'a-propos/jean-francois-bg', en: 'about/jean-francois-bg' },
+  'nouveau-nom': { fr: 'a-propos/ux-for-the-planet-devient-viesigners', en: 'about/ux-for-the-planet-is-now-viesigners' }, // rebrand announcement (proof for directories such as Clutch)
   realisations: { fr: 'realisations', en: 'work' },
   contact: { fr: 'contact', en: 'contact' },
   copywriting: { fr: 'copywriting', en: 'copywriting' },
@@ -1085,7 +1086,7 @@ function buildPage({ lang, key, page, post, tab }) {
   const crumbs = [{ name: T.nav.home, url: url('home', lang) }];
   const resCrumbs = !isHidden('actualites') && (key === 'post' || CASE_KEYS.includes(key)); // Home > Blog > Type > Page (the address skips /blog/: /fr/conseils/…; the type links to the blog pre-filtered on it)
   if (SERVICE_KEYS.includes(key) || (CASE_KEYS.includes(key) && !resCrumbs)) crumbs.push({ name: T.nav.services, url: url('services', lang) }); // Home > Services > Service
-  if (['charles-erick', 'jean-francois', 'cebg'].includes(key)) crumbs.push({ name: T.nav['a-propos'], url: url('a-propos', lang) });
+  if (['charles-erick', 'jean-francois', 'cebg', 'nouveau-nom'].includes(key)) crumbs.push({ name: T.nav['a-propos'], url: url('a-propos', lang) });
   if (key === 'cas-saas' && !resCrumbs) crumbs.push({ name: T.nav['design-produit'], url: url('design-produit', lang) });
   if (key === 'post' || resCrumbs) { const cat = resCrumbs && RES_CATS[lang]?.find((k) => k.key === (key === 'post' ? post.category || 'insights' : 'case-studies')); crumbs.push({ name: T.nav.actualites, url: url('actualites', lang) }); if (cat) crumbs.push({ name: cat.label, url: catUrl(cat, lang) }); }
   if (key !== 'home') crumbs.push({ name: key === 'post' ? post.title : T.nav[key], url: tab ? url(key, lang) : selfUrl });
